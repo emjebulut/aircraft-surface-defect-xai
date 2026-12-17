@@ -1,0 +1,101 @@
+{
+  "toplam_goruntu": 1800,
+  "orijinal_kume": {
+    "train": {
+      "crazing": 240,
+      "inclusion": 240,
+      "patches": 240,
+      "pitted_surface": 240,
+      "rolled-in_scale": 240,
+      "scratches": 240
+    },
+    "validation": {
+      "crazing": 60,
+      "inclusion": 60,
+      "patches": 60,
+      "pitted_surface": 60,
+      "rolled-in_scale": 60,
+      "scratches": 60
+    }
+  },
+  "bizim_bolme": {
+    "dogrulama": {
+      "crazing": 45,
+      "inclusion": 44,
+      "patches": 44,
+      "pitted_surface": 45,
+      "rolled-in_scale": 45,
+      "scratches": 45
+    },
+    "egitim": {
+      "crazing": 210,
+      "inclusion": 211,
+      "patches": 211,
+      "pitted_surface": 210,
+      "rolled-in_scale": 210,
+      "scratches": 210
+    },
+    "test": {
+      "crazing": 45,
+      "inclusion": 45,
+      "patches": 45,
+      "pitted_surface": 45,
+      "rolled-in_scale": 45,
+      "scratches": 45
+    }
+  },
+  "goruntu_boyutlari": {
+    "200x200": 1800
+  },
+  "renk_modlari": {
+    "RGB": 1800
+  },
+  "birebir_ayni_dosya_grubu": 1,
+  "yakin_kopya_grubu_ahash": 39,
+  "farkli_bolumlere_dusen_yakin_kopya_grubu": 27,
+  "parlaklik_ort_std": {
+    "crazing": [
+      141.1,
+      28.6
+    ],
+    "inclusion": [
+      106.4,
+      33.8
+    ],
+    "patches": [
+      132.5,
+      43.0
+    ],
+    "pitted_surface": [
+      176.7,
+      49.3
+    ],
+    "rolled-in_scale": [
+      117.9,
+      24.6
+    ],
+    "scratches": [
+      95.1,
+      29.0
+    ]
+  },
+  "etiketsiz_goruntuler": [
+    "crazing_240.jpg"
+  ],
+  "goruntu_basina_kutu_ort": {
+    "crazing": 2.31,
+    "inclusion": 2.95,
+    "patches": 2.91,
+    "pitted_surface": 1.63,
+    "rolled-in_scale": 2.09,
+    "scratches": 2.07
+  },
+  "kutu_goreli_alan_medyan": {
+    "crazing": 0.211,
+    "inclusion": 0.045,
+    "patches": 0.092,
+    "pitted_surface": 0.512,
+    "rolled-in_scale": 0.123,
+    "scratches": 0.07
+  }
+}

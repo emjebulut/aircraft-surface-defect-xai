@@ -1,0 +1,74 @@
+{"n_kesit": 3379, "n_foto": 306, "sinif_sayisi": {"missing-head": 1202, "dent": 862, "paint-peel-off": 794, "scratch": 348, "crack": 173}, "dosya_oneki_foto": {"IMG": 189, "hunter": 117}, "boyut_medyan": [41.0, 33.0], "kat_boyutlari": [{"egitim": 2368, "dogrulama": 312, "test": 699, "test_sinif": {"missing-head": 275, "paint-peel-off": 136, "crack": 32, "scratch": 80, "dent": 176}}, {"egitim": 2396, "dogrulama": 347, "test": 636, "test_sinif": {"missing-head": 152, "crack": 34, "paint-peel-off": 244, "scratch": 59, "dent": 147}}, {"egitim": 2289, "dogrulama": 383, "test": 707, "test_sinif": {"crack": 28, "paint-peel-off": 187, "missing-head": 254, "dent": 155, "scratch": 83}}, {"egitim": 2283, "dogrulama": 411, "test": 685, "test_sinif": {"paint-peel-off": 132, "crack": 41, "scratch": 60, "dent": 211, "missing-head": 241}}, {"egitim": 2310, "dogrulama": 417, "test": 652, "test_sinif": {"scratch": 66, "paint-peel-off": 95, "missing-head": 280, "dent": 173, "crack": 38}}]}
+scratch_p010_k4        n=  243 val=0.486 test macro-F1=0.458 (111s)
+imagenet_p010_k0       n=  209 val=0.542 test macro-F1=0.462 (111s)
+imagenet_p010_k1       n=  192 val=0.559 test macro-F1=0.516 (124s)
+imagenet_p010_k2       n=  134 val=0.511 test macro-F1=0.525 (111s)
+imagenet_p010_k3       n=  365 val=0.576 test macro-F1=0.532 (86s)
+imagenet_p010_k4       n=  243 val=0.550 test macro-F1=0.508 (106s)
+neu_p010_k0            n=  209 val=0.506 test macro-F1=0.420 (91s)
+neu_p010_k1            n=  192 val=0.568 test macro-F1=0.481 (115s)
+neu_p010_k2            n=  134 val=0.518 test macro-F1=0.473 (110s)
+neu_p010_k3            n=  365 val=0.575 test macro-F1=0.494 (85s)
+neu_p010_k4            n=  243 val=0.568 test macro-F1=0.464 (107s)
+scratch_p025_k0        n=  707 val=0.438 test macro-F1=0.419 (64s)
+scratch_p025_k1        n=  614 val=0.422 test macro-F1=0.452 (70s)
+scratch_p025_k2        n=  519 val=0.416 test macro-F1=0.406 (74s)
+scratch_p025_k3        n=  489 val=0.518 test macro-F1=0.552 (79s)
+scratch_p025_k4        n=  559 val=0.551 test macro-F1=0.466 (78s)
+imagenet_p025_k0       n=  707 val=0.605 test macro-F1=0.573 (66s)
+imagenet_p025_k1       n=  614 val=0.503 test macro-F1=0.585 (70s)
+imagenet_p025_k2       n=  519 val=0.571 test macro-F1=0.615 (74s)
+imagenet_p025_k3       n=  489 val=0.645 test macro-F1=0.637 (80s)
+imagenet_p025_k4       n=  559 val=0.659 test macro-F1=0.579 (78s)
+neu_p025_k0            n=  707 val=0.611 test macro-F1=0.542 (65s)
+neu_p025_k1            n=  614 val=0.502 test macro-F1=0.638 (70s)
+neu_p025_k2            n=  519 val=0.563 test macro-F1=0.579 (75s)
+neu_p025_k3            n=  489 val=0.620 test macro-F1=0.603 (80s)
+neu_p025_k4            n=  559 val=0.628 test macro-F1=0.524 (78s)
+scratch_p100_k0        n= 2368 val=0.555 test macro-F1=0.527 (106s)
+scratch_p100_k1        n= 2396 val=0.499 test macro-F1=0.537 (109s)
+scratch_p100_k2        n= 2289 val=0.500 test macro-F1=0.524 (106s)
+scratch_p100_k3        n= 2283 val=0.557 test macro-F1=0.570 (107s)
+scratch_p100_k4        n= 2310 val=0.522 test macro-F1=0.456 (109s)
+imagenet_p100_k0       n= 2368 val=0.684 test macro-F1=0.668 (108s)
+imagenet_p100_k1       n= 2396 val=0.622 test macro-F1=0.719 (109s)
+imagenet_p100_k2       n= 2289 val=0.648 test macro-F1=0.660 (105s)
+imagenet_p100_k3       n= 2283 val=0.733 test macro-F1=0.688 (106s)
+imagenet_p100_k4       n= 2310 val=0.711 test macro-F1=0.650 (108s)
+neu_p100_k0            n= 2368 val=0.704 test macro-F1=0.653 (108s)
+neu_p100_k1            n= 2396 val=0.645 test macro-F1=0.724 (109s)
+neu_p100_k2            n= 2289 val=0.648 test macro-F1=0.684 (106s)
+neu_p100_k3            n= 2283 val=0.681 test macro-F1=0.635 (107s)
+neu_p100_k4            n= 2310 val=0.685 test macro-F1=0.638 (108s)
+imagenet_dondur_p100_k0 n= 2368 val=0.610 test macro-F1=0.539 (87s)
+imagenet_dondur_p100_k1 n= 2396 val=0.570 test macro-F1=0.593 (84s)
+imagenet_dondur_p100_k2 n= 2289 val=0.555 test macro-F1=0.587 (80s)
+imagenet_dondur_p100_k3 n= 2283 val=0.580 test macro-F1=0.592 (80s)
+imagenet_dondur_p100_k4 n= 2310 val=0.613 test macro-F1=0.573 (81s)
+neu_dondur_p100_k0     n= 2368 val=0.535 test macro-F1=0.468 (79s)
+neu_dondur_p100_k1     n= 2396 val=0.511 test macro-F1=0.566 (80s)
+neu_dondur_p100_k2     n= 2289 val=0.517 test macro-F1=0.536 (78s)
+neu_dondur_p100_k3     n= 2283 val=0.582 test macro-F1=0.567 (78s)
+neu_dondur_p100_k4     n= 2310 val=0.539 test macro-F1=0.520 (80s)
+imagenet_p010          macro-F1 0.509 ± 0.028  sınıf F1 [0.22, 0.66, 0.84, 0.43, 0.41]
+neu_p010               macro-F1 0.466 ± 0.028  sınıf F1 [0.16, 0.65, 0.81, 0.4, 0.31]
+scratch_p010           macro-F1 0.416 ± 0.063  sınıf F1 [0.1, 0.62, 0.77, 0.38, 0.21]
+imagenet_p025          macro-F1 0.598 ± 0.027  sınıf F1 [0.29, 0.74, 0.87, 0.5, 0.58]
+neu_p025               macro-F1 0.577 ± 0.046  sınıf F1 [0.29, 0.73, 0.87, 0.49, 0.51]
+scratch_p025           macro-F1 0.459 ± 0.057  sınıf F1 [0.18, 0.65, 0.8, 0.39, 0.28]
+imagenet_p100          macro-F1 0.677 ± 0.027  sınıf F1 [0.38, 0.81, 0.9, 0.6, 0.71]
+neu_p100               macro-F1 0.667 ± 0.037  sınıf F1 [0.35, 0.81, 0.89, 0.59, 0.69]
+scratch_p100           macro-F1 0.523 ± 0.042  sınıf F1 [0.22, 0.71, 0.82, 0.45, 0.41]
+imagenet_dondur_p100   macro-F1 0.577 ± 0.023  sınıf F1 [0.26, 0.73, 0.87, 0.48, 0.55]
+neu_dondur_p100        macro-F1 0.532 ± 0.041  sınıf F1 [0.28, 0.67, 0.83, 0.42, 0.46]
+neu_p010 vs imagenet_p010: yalnız A doğru 234, yalnız B doğru 332, p=0.0000, A daha iyi kat 0/5
+neu_p025 vs imagenet_p025: yalnız A doğru 225, yalnız B doğru 305, p=0.0006, A daha iyi kat 1/5
+neu_p100 vs imagenet_p100: yalnız A doğru 207, yalnız B doğru 225, p=0.4134, A daha iyi kat 2/5
+imagenet_p010 vs scratch_p010: yalnız A doğru 542, yalnız B doğru 290, p=0.0000, A daha iyi kat 5/5
+imagenet_p025 vs scratch_p025: yalnız A doğru 644, yalnız B doğru 219, p=0.0000, A daha iyi kat 5/5
+imagenet_p100 vs scratch_p100: yalnız A doğru 650, yalnız B doğru 206, p=0.0000, A daha iyi kat 5/5
+neu_p010 vs scratch_p010: yalnız A doğru 488, yalnız B doğru 334, p=0.0000, A daha iyi kat 5/5
+neu_p025 vs scratch_p025: yalnız A doğru 618, yalnız B doğru 273, p=0.0000, A daha iyi kat 5/5
+neu_p100 vs scratch_p100: yalnız A doğru 629, yalnız B doğru 203, p=0.0000, A daha iyi kat 5/5
+neu_dondur_p100 vs imagenet_dondur_p100: yalnız A doğru 234, yalnız B doğru 409, p=0.0000
+BİTTİ

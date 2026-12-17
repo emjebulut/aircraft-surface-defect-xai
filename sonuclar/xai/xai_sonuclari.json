@@ -1,0 +1,1937 @@
+[
+ {
+  "model": "simplecnn",
+  "seed": 0,
+  "yontem": "Grad-CAM",
+  "katman": "son_conv",
+  "iou_esigi": 0.3,
+  "sinif": {
+   "crazing": {
+    "isabet": 0.7333333333333333,
+    "enerji_kazanci": 0.04658447737110986,
+    "iou": 0.5024676708348333
+   },
+   "inclusion": {
+    "isabet": 0.2222222222222222,
+    "enerji_kazanci": -0.033121985557476676,
+    "iou": 0.16806134645519857
+   },
+   "patches": {
+    "isabet": 0.9555555555555556,
+    "enerji_kazanci": 0.14184498587184485,
+    "iou": 0.5023390646287718
+   },
+   "pitted_surface": {
+    "isabet": 0.9555555555555556,
+    "enerji_kazanci": 0.04885485990100436,
+    "iou": 0.7543694451829661
+   },
+   "rolled-in_scale": {
+    "isabet": 0.7555555555555555,
+    "enerji_kazanci": 0.06534800387938818,
+    "iou": 0.3611367386335612
+   },
+   "scratches": {
+    "isabet": 0.9333333333333333,
+    "enerji_kazanci": 0.21235576822201407,
+    "iou": 0.5206262789579651
+   }
+  },
+  "isabet": 0.7592592592592593,
+  "enerji": 0.4789611108739067,
+  "sans": 0.3986500925925926,
+  "iou": 0.4681667574488827
+ },
+ {
+  "model": "simplecnn",
+  "seed": 0,
+  "yontem": "LayerCAM",
+  "katman": "son_conv",
+  "iou_esigi": 0.1,
+  "sinif": {
+   "crazing": {
+    "isabet": 0.5333333333333333,
+    "enerji_kazanci": 0.03800964853445689,
+    "iou": 0.48113956231386595
+   },
+   "inclusion": {
+    "isabet": 0.1111111111111111,
+    "enerji_kazanci": 0.02005034479386277,
+    "iou": 0.23567378610193998
+   },
+   "patches": {
+    "isabet": 0.9777777777777777,
+    "enerji_kazanci": 0.16239324906402167,
+    "iou": 0.3868992726093476
+   },
+   "pitted_surface": {
+    "isabet": 0.9333333333333333,
+    "enerji_kazanci": 0.05009567164633008,
+    "iou": 0.6377200599237408
+   },
+   "rolled-in_scale": {
+    "isabet": 0.6888888888888889,
+    "enerji_kazanci": 0.05991757387108273,
+    "iou": 0.3243602414039167
+   },
+   "scratches": {
+    "isabet": 0.9777777777777777,
+    "enerji_kazanci": 0.2690315737046136,
+    "iou": 0.4108194307369751
+   }
+  },
+  "isabet": 0.7037037037037037,
+  "enerji": 0.4985664361949872,
+  "sans": 0.3986500925925926,
+  "iou": 0.41276872551496435
+ },
+ {
+  "model": "simplecnn",
+  "seed": 1,
+  "yontem": "Grad-CAM",
+  "katman": "son_conv",
+  "iou_esigi": 0.3,
+  "sinif": {
+   "crazing": {
+    "isabet": 0.8,
+    "enerji_kazanci": 0.056535652458137936,
+    "iou": 0.5107893427217479
+   },
+   "inclusion": {
+    "isabet": 0.044444444444444446,
+    "enerji_kazanci": -0.10385745553536548,
+    "iou": 0.08498363030617136
+   },
+   "patches": {
+    "isabet": 0.8444444444444444,
+    "enerji_kazanci": 0.1328458173301485,
+    "iou": 0.5148815960776515
+   },
+   "pitted_surface": {
+    "isabet": 1.0,
+    "enerji_kazanci": 0.06363229840914407,
+    "iou": 0.7582749747761958
+   },
+   "rolled-in_scale": {
+    "isabet": 0.4888888888888889,
+    "enerji_kazanci": 0.00457153460237715,
+    "iou": 0.3028984634972115
+   },
+   "scratches": {
+    "isabet": 0.9333333333333333,
+    "enerji_kazanci": 0.2087989512798521,
+    "iou": 0.48564750281960845
+   }
+  },
+  "isabet": 0.6851851851851852,
+  "enerji": 0.4590712256833083,
+  "sans": 0.3986500925925926,
+  "iou": 0.4429125850330977
+ },
+ {
+  "model": "simplecnn",
+  "seed": 1,
+  "yontem": "LayerCAM",
+  "katman": "son_conv",
+  "iou_esigi": 0.1,
+  "sinif": {
+   "crazing": {
+    "isabet": 0.5777777777777777,
+    "enerji_kazanci": 0.04593286316871643,
+    "iou": 0.4921002514325286
+   },
+   "inclusion": {
+    "isabet": 0.08888888888888889,
+    "enerji_kazanci": 0.010557000640895634,
+    "iou": 0.23200716663362375
+   },
+   "patches": {
+    "isabet": 0.7777777777777778,
+    "enerji_kazanci": 0.14974224003420938,
+    "iou": 0.4141001170943779
+   },
+   "pitted_surface": {
+    "isabet": 0.8888888888888888,
+    "enerji_kazanci": 0.05576463828404744,
+    "iou": 0.6689663193017539
+   },
+   "rolled-in_scale": {
+    "isabet": 0.28888888888888886,
+    "enerji_kazanci": 0.02922992614428202,
+    "iou": 0.32369089707970494
+   },
+   "scratches": {
+    "isabet": 0.8888888888888888,
+    "enerji_kazanci": 0.26562873195118375,
+    "iou": 0.4115783825203226
+   }
+  },
+  "isabet": 0.5851851851851851,
+  "enerji": 0.49145932596314834,
+  "sans": 0.3986500925925926,
+  "iou": 0.42374052234371856
+ },
+ {
+  "model": "simplecnn",
+  "seed": 2,
+  "yontem": "Grad-CAM",
+  "katman": "son_conv",
+  "iou_esigi": 0.3,
+  "sinif": {
+   "crazing": {
+    "isabet": 0.6888888888888889,
+    "enerji_kazanci": 0.04351023801114824,
+    "iou": 0.5035923414624692
+   },
+   "inclusion": {
+    "isabet": 0.08888888888888889,
+    "enerji_kazanci": -0.06812210955537307,
+    "iou": 0.12122498720586224
+   },
+   "patches": {
+    "isabet": 0.9111111111111111,
+    "enerji_kazanci": 0.15297371876504687,
+    "iou": 0.5178311114039557
+   },
+   "pitted_surface": {
+    "isabet": 0.9777777777777777,
+    "enerji_kazanci": 0.05868060082117716,
+    "iou": 0.708882497059791
+   },
+   "rolled-in_scale": {
+    "isabet": 0.7333333333333333,
+    "enerji_kazanci": 0.035810697650114694,
+    "iou": 0.3333603827608566
+   },
+   "scratches": {
+    "isabet": 0.9555555555555556,
+    "enerji_kazanci": 0.23911697355084952,
+    "iou": 0.5189584948112237
+   }
+  },
+  "isabet": 0.725925925925926,
+  "enerji": 0.47564511246641983,
+  "sans": 0.3986500925925926,
+  "iou": 0.4506416357840264
+ },
+ {
+  "model": "simplecnn",
+  "seed": 2,
+  "yontem": "LayerCAM",
+  "katman": "son_conv",
+  "iou_esigi": 0.1,
+  "sinif": {
+   "crazing": {
+    "isabet": 0.4888888888888889,
+    "enerji_kazanci": 0.0336788921019766,
+    "iou": 0.49252678667021255
+   },
+   "inclusion": {
+    "isabet": 0.3111111111111111,
+    "enerji_kazanci": 0.03763410781376892,
+    "iou": 0.23407943813761034
+   },
+   "patches": {
+    "isabet": 0.8,
+    "enerji_kazanci": 0.1647799521578683,
+    "iou": 0.4108243281188743
+   },
+   "pitted_surface": {
+    "isabet": 0.8,
+    "enerji_kazanci": 0.04860907683690388,
+    "iou": 0.6550333722053435
+   },
+   "rolled-in_scale": {
+    "isabet": 0.6444444444444445,
+    "enerji_kazanci": 0.04472280317730373,
+    "iou": 0.3253322935355899
+   },
+   "scratches": {
+    "isabet": 1.0,
+    "enerji_kazanci": 0.2998575820244683,
+    "iou": 0.4289467033985955
+   }
+  },
+  "isabet": 0.674074074074074,
+  "enerji": 0.5035304949446409,
+  "sans": 0.3986500925925926,
+  "iou": 0.42445715367770437
+ },
+ {
+  "model": "simplecnn",
+  "seed": 3,
+  "yontem": "Grad-CAM",
+  "katman": "son_conv",
+  "iou_esigi": 0.2,
+  "sinif": {
+   "crazing": {
+    "isabet": 0.6222222222222222,
+    "enerji_kazanci": 0.040263423005210026,
+    "iou": 0.4968339865337194
+   },
+   "inclusion": {
+    "isabet": 0.044444444444444446,
+    "enerji_kazanci": -0.10562970862650209,
+    "iou": 0.10229202526100731
+   },
+   "patches": {
+    "isabet": 0.9555555555555556,
+    "enerji_kazanci": 0.15051067867808873,
+    "iou": 0.48193322355197665
+   },
+   "pitted_surface": {
+    "isabet": 0.9333333333333333,
+    "enerji_kazanci": 0.0842910563606686,
+    "iou": 0.5601844587224699
+   },
+   "rolled-in_scale": {
+    "isabet": 0.6444444444444445,
+    "enerji_kazanci": 0.03995275157213211,
+    "iou": 0.31702991044453505
+   },
+   "scratches": {
+    "isabet": 0.9111111111111111,
+    "enerji_kazanci": 0.1904184848451614,
+    "iou": 0.4135921524857712
+   }
+  },
+  "isabet": 0.6851851851851852,
+  "enerji": 0.46528454023171906,
+  "sans": 0.3986500925925926,
+  "iou": 0.39531095949991324
+ },
+ {
+  "model": "simplecnn",
+  "seed": 3,
+  "yontem": "LayerCAM",
+  "katman": "son_conv",
+  "iou_esigi": 0.1,
+  "sinif": {
+   "crazing": {
+    "isabet": 0.5333333333333333,
+    "enerji_kazanci": 0.03132144064982732,
+    "iou": 0.44887162134573383
+   },
+   "inclusion": {
+    "isabet": 0.044444444444444446,
+    "enerji_kazanci": 0.012466270157562364,
+    "iou": 0.2315426534185955
+   },
+   "patches": {
+    "isabet": 0.9777777777777777,
+    "enerji_kazanci": 0.1822956869893604,
+    "iou": 0.3631896452064383
+   },
+   "pitted_surface": {
+    "isabet": 0.6666666666666666,
+    "enerji_kazanci": 0.0332913361316257,
+    "iou": 0.5996222763392713
+   },
+   "rolled-in_scale": {
+    "isabet": 0.7111111111111111,
+    "enerji_kazanci": 0.043875990386009214,
+    "iou": 0.31607356523148944
+   },
+   "scratches": {
+    "isabet": 0.8888888888888888,
+    "enerji_kazanci": 0.2668930262708664,
+    "iou": 0.39588175298213835
+   }
+  },
+  "isabet": 0.6370370370370371,
+  "enerji": 0.49367405102346784,
+  "sans": 0.3986500925925926,
+  "iou": 0.3925302524206111
+ },
+ {
+  "model": "simplecnn",
+  "seed": 4,
+  "yontem": "Grad-CAM",
+  "katman": "son_conv",
+  "iou_esigi": 0.2,
+  "sinif": {
+   "crazing": {
+    "isabet": 0.6888888888888889,
+    "enerji_kazanci": 0.04769056639353434,
+    "iou": 0.50031990485729
+   },
+   "inclusion": {
+    "isabet": 0.044444444444444446,
+    "enerji_kazanci": -0.07400172377901669,
+    "iou": 0.13881347530374136
+   },
+   "patches": {
+    "isabet": 0.9111111111111111,
+    "enerji_kazanci": 0.14780141875743869,
+    "iou": 0.49445956010357284
+   },
+   "pitted_surface": {
+    "isabet": 0.9111111111111111,
+    "enerji_kazanci": 0.05626896311759948,
+    "iou": 0.7817083003592856
+   },
+   "rolled-in_scale": {
+    "isabet": 0.6444444444444445,
+    "enerji_kazanci": 0.033625803134706284,
+    "iou": 0.32322333636442513
+   },
+   "scratches": {
+    "isabet": 0.9555555555555556,
+    "enerji_kazanci": 0.21542576141330932,
+    "iou": 0.4340328792615797
+   }
+  },
+  "isabet": 0.6925925925925925,
+  "enerji": 0.4697852240988545,
+  "sans": 0.3986500925925926,
+  "iou": 0.44542624270831577
+ },
+ {
+  "model": "simplecnn",
+  "seed": 4,
+  "yontem": "LayerCAM",
+  "katman": "son_conv",
+  "iou_esigi": 0.1,
+  "sinif": {
+   "crazing": {
+    "isabet": 0.5333333333333333,
+    "enerji_kazanci": 0.037641557732688055,
+    "iou": 0.49514007061451515
+   },
+   "inclusion": {
+    "isabet": 0.15555555555555556,
+    "enerji_kazanci": 0.016145656269987426,
+    "iou": 0.22958197921130877
+   },
+   "patches": {
+    "isabet": 0.7777777777777778,
+    "enerji_kazanci": 0.1485340492486954,
+    "iou": 0.3918562423799642
+   },
+   "pitted_surface": {
+    "isabet": 0.8444444444444444,
+    "enerji_kazanci": 0.05145703974617851,
+    "iou": 0.6083208600337616
+   },
+   "rolled-in_scale": {
+    "isabet": 0.5777777777777777,
+    "enerji_kazanci": 0.036856183484395344,
+    "iou": 0.3252634355193826
+   },
+   "scratches": {
+    "isabet": 0.9555555555555556,
+    "enerji_kazanci": 0.28659893543031484,
+    "iou": 0.416974748996209
+   }
+  },
+  "isabet": 0.6407407407407407,
+  "enerji": 0.4948556629113025,
+  "sans": 0.3986500925925926,
+  "iou": 0.4111895561258569
+ },
+ {
+  "model": "resnet18",
+  "seed": 0,
+  "yontem": "Grad-CAM",
+  "katman": "layer4",
+  "iou_esigi": 0.2,
+  "sinif": {
+   "crazing": {
+    "isabet": 0.6,
+    "enerji_kazanci": 0.06464964483790928,
+    "iou": 0.5016517119752659
+   },
+   "inclusion": {
+    "isabet": 0.5555555555555556,
+    "enerji_kazanci": 0.12540061992459828,
+    "iou": 0.29361566618617024
+   },
+   "patches": {
+    "isabet": 0.8222222222222222,
+    "enerji_kazanci": 0.17968001960648433,
+    "iou": 0.4910434338459393
+   },
+   "pitted_surface": {
+    "isabet": 0.9555555555555556,
+    "enerji_kazanci": 0.09395479318088953,
+    "iou": 0.7099460569366537
+   },
+   "rolled-in_scale": {
+    "isabet": 0.4,
+    "enerji_kazanci": 0.053571809571848976,
+    "iou": 0.3473522254184059
+   },
+   "scratches": {
+    "isabet": 0.6888888888888889,
+    "enerji_kazanci": 0.19551643103864455,
+    "iou": 0.35272956544841655
+   }
+  },
+  "isabet": 0.6703703703703704,
+  "enerji": 0.5174456456193217,
+  "sans": 0.3986500925925926,
+  "iou": 0.4493897766351419
+ },
+ {
+  "model": "resnet18",
+  "seed": 0,
+  "yontem": "LayerCAM",
+  "katman": "layer4",
+  "iou_esigi": 0.2,
+  "sinif": {
+   "crazing": {
+    "isabet": 0.6,
+    "enerji_kazanci": 0.06104759608321719,
+    "iou": 0.49819338250004014
+   },
+   "inclusion": {
+    "isabet": 0.5333333333333333,
+    "enerji_kazanci": 0.13001999181562,
+    "iou": 0.3017615075932153
+   },
+   "patches": {
+    "isabet": 0.8222222222222222,
+    "enerji_kazanci": 0.17133216658168368,
+    "iou": 0.4823267891435608
+   },
+   "pitted_surface": {
+    "isabet": 0.9555555555555556,
+    "enerji_kazanci": 0.09119933734258014,
+    "iou": 0.7085898350081112
+   },
+   "rolled-in_scale": {
+    "isabet": 0.4444444444444444,
+    "enerji_kazanci": 0.056258591753111944,
+    "iou": 0.34914536011934927
+   },
+   "scratches": {
+    "isabet": 0.6888888888888889,
+    "enerji_kazanci": 0.17757347494867112,
+    "iou": 0.3434838980867936
+   }
+  },
+  "isabet": 0.674074074074074,
+  "enerji": 0.51322195234674,
+  "sans": 0.3986500925925926,
+  "iou": 0.44725012874184505
+ },
+ {
+  "model": "resnet18",
+  "seed": 0,
+  "yontem": "Grad-CAM",
+  "katman": "layer3",
+  "iou_esigi": 0.1,
+  "sinif": {
+   "crazing": {
+    "isabet": 0.6,
+    "enerji_kazanci": 0.04688247907108731,
+    "iou": 0.3787724140545521
+   },
+   "inclusion": {
+    "isabet": 0.4666666666666667,
+    "enerji_kazanci": 0.17869592529588274,
+    "iou": 0.28286261581449224
+   },
+   "patches": {
+    "isabet": 0.37777777777777777,
+    "enerji_kazanci": 0.14646488294601442,
+    "iou": 0.34612507227119604
+   },
+   "pitted_surface": {
+    "isabet": 0.8,
+    "enerji_kazanci": 0.08104320390277438,
+    "iou": 0.5299924612634198
+   },
+   "rolled-in_scale": {
+    "isabet": 0.4444444444444444,
+    "enerji_kazanci": 0.05249260539001889,
+    "iou": 0.28868058308784045
+   },
+   "scratches": {
+    "isabet": 0.4666666666666667,
+    "enerji_kazanci": 0.21648727974322937,
+    "iou": 0.2249328896812338
+   }
+  },
+  "isabet": 0.5259259259259259,
+  "enerji": 0.5189944886507605,
+  "sans": 0.3986500925925926,
+  "iou": 0.3418943393621224
+ },
+ {
+  "model": "resnet18",
+  "seed": 1,
+  "yontem": "Grad-CAM",
+  "katman": "layer4",
+  "iou_esigi": 0.2,
+  "sinif": {
+   "crazing": {
+    "isabet": 0.4444444444444444,
+    "enerji_kazanci": 0.06507944399727715,
+    "iou": 0.49746434699567543
+   },
+   "inclusion": {
+    "isabet": 0.8666666666666667,
+    "enerji_kazanci": 0.17601679635100895,
+    "iou": 0.3347123271690228
+   },
+   "patches": {
+    "isabet": 0.7555555555555555,
+    "enerji_kazanci": 0.14711924591594275,
+    "iou": 0.4619896524658851
+   },
+   "pitted_surface": {
+    "isabet": 0.9555555555555556,
+    "enerji_kazanci": 0.0850893347454071,
+    "iou": 0.720076682489908
+   },
+   "rolled-in_scale": {
+    "isabet": 0.4888888888888889,
+    "enerji_kazanci": 0.02674916592756907,
+    "iou": 0.3194229703562426
+   },
+   "scratches": {
+    "isabet": 0.7333333333333333,
+    "enerji_kazanci": 0.21150290142006345,
+    "iou": 0.36055251123666193
+   }
+  },
+  "isabet": 0.7074074074074074,
+  "enerji": 0.517242907318804,
+  "sans": 0.3986500925925926,
+  "iou": 0.44903641511889936
+ },
+ {
+  "model": "resnet18",
+  "seed": 1,
+  "yontem": "LayerCAM",
+  "katman": "layer4",
+  "iou_esigi": 0.2,
+  "sinif": {
+   "crazing": {
+    "isabet": 0.4444444444444444,
+    "enerji_kazanci": 0.06409095162762536,
+    "iou": 0.492820359874629
+   },
+   "inclusion": {
+    "isabet": 0.8222222222222222,
+    "enerji_kazanci": 0.18382539340575535,
+    "iou": 0.3511319472922569
+   },
+   "patches": {
+    "isabet": 0.7333333333333333,
+    "enerji_kazanci": 0.14279672833548654,
+    "iou": 0.46001164101474806
+   },
+   "pitted_surface": {
+    "isabet": 0.9555555555555556,
+    "enerji_kazanci": 0.08330796185387504,
+    "iou": 0.7271918305575495
+   },
+   "rolled-in_scale": {
+    "isabet": 0.5111111111111111,
+    "enerji_kazanci": 0.023646321636305916,
+    "iou": 0.3186106008242225
+   },
+   "scratches": {
+    "isabet": 0.7333333333333333,
+    "enerji_kazanci": 0.20223804914792382,
+    "iou": 0.3592488930593004
+   }
+  },
+  "isabet": 0.7,
+  "enerji": 0.5153009935937546,
+  "sans": 0.3986500925925926,
+  "iou": 0.4515025454371177
+ },
+ {
+  "model": "resnet18",
+  "seed": 1,
+  "yontem": "Grad-CAM",
+  "katman": "layer3",
+  "iou_esigi": 0.1,
+  "sinif": {
+   "crazing": {
+    "isabet": 0.044444444444444446,
+    "enerji_kazanci": -0.1364646405682299,
+    "iou": 0.13679371050759045
+   },
+   "inclusion": {
+    "isabet": 0.5555555555555556,
+    "enerji_kazanci": 0.2425095553734567,
+    "iou": 0.28917317578168855
+   },
+   "patches": {
+    "isabet": 0.5777777777777777,
+    "enerji_kazanci": 0.1979588087956111,
+    "iou": 0.19836082053390092
+   },
+   "pitted_surface": {
+    "isabet": 0.4666666666666667,
+    "enerji_kazanci": 0.02683142380502488,
+    "iou": 0.25099037961023607
+   },
+   "rolled-in_scale": {
+    "isabet": 0.13333333333333333,
+    "enerji_kazanci": -0.06314445560985141,
+    "iou": 0.2356765170254277
+   },
+   "scratches": {
+    "isabet": 0.35555555555555557,
+    "enerji_kazanci": 0.1387932531089253,
+    "iou": 0.1968386520483468
+   }
+  },
+  "isabet": 0.35555555555555557,
+  "enerji": 0.4663974167434154,
+  "sans": 0.3986500925925926,
+  "iou": 0.2179722092511984
+ },
+ {
+  "model": "resnet18",
+  "seed": 2,
+  "yontem": "Grad-CAM",
+  "katman": "layer4",
+  "iou_esigi": 0.2,
+  "sinif": {
+   "crazing": {
+    "isabet": 0.5777777777777777,
+    "enerji_kazanci": 0.07817825212690566,
+    "iou": 0.4887762569873933
+   },
+   "inclusion": {
+    "isabet": 0.8,
+    "enerji_kazanci": 0.19530772919840278,
+    "iou": 0.37287683917099085
+   },
+   "patches": {
+    "isabet": 0.8888888888888888,
+    "enerji_kazanci": 0.1826236658520169,
+    "iou": 0.4874567440248073
+   },
+   "pitted_surface": {
+    "isabet": 0.9111111111111111,
+    "enerji_kazanci": 0.08531622048801846,
+    "iou": 0.6885799203006409
+   },
+   "rolled-in_scale": {
+    "isabet": 0.5555555555555556,
+    "enerji_kazanci": 0.06883636124451956,
+    "iou": 0.35171789256201025
+   },
+   "scratches": {
+    "isabet": 0.6,
+    "enerji_kazanci": 0.18956929780218335,
+    "iou": 0.34898568813419717
+   }
+  },
+  "isabet": 0.7222222222222222,
+  "enerji": 0.5319553470446003,
+  "sans": 0.3986500925925926,
+  "iou": 0.4563988901966733
+ },
+ {
+  "model": "resnet18",
+  "seed": 2,
+  "yontem": "LayerCAM",
+  "katman": "layer4",
+  "iou_esigi": 0.2,
+  "sinif": {
+   "crazing": {
+    "isabet": 0.5555555555555556,
+    "enerji_kazanci": 0.07529568309201135,
+    "iou": 0.48513371623026535
+   },
+   "inclusion": {
+    "isabet": 0.7777777777777778,
+    "enerji_kazanci": 0.19650429128328956,
+    "iou": 0.3727596379027641
+   },
+   "patches": {
+    "isabet": 0.8444444444444444,
+    "enerji_kazanci": 0.17552321419715883,
+    "iou": 0.48070410833640104
+   },
+   "pitted_surface": {
+    "isabet": 0.9111111111111111,
+    "enerji_kazanci": 0.0827373208925459,
+    "iou": 0.6774290256144613
+   },
+   "rolled-in_scale": {
+    "isabet": 0.5333333333333333,
+    "enerji_kazanci": 0.06866067258040111,
+    "iou": 0.35236782409309275
+   },
+   "scratches": {
+    "isabet": 0.5777777777777777,
+    "enerji_kazanci": 0.1842706132647726,
+    "iou": 0.34724655748180033
+   }
+  },
+  "isabet": 0.7,
+  "enerji": 0.5291487251442891,
+  "sans": 0.3986500925925926,
+  "iou": 0.45260681160979743
+ },
+ {
+  "model": "resnet18",
+  "seed": 2,
+  "yontem": "Grad-CAM",
+  "katman": "layer3",
+  "iou_esigi": 0.1,
+  "sinif": {
+   "crazing": {
+    "isabet": 0.6,
+    "enerji_kazanci": 0.10172849828614126,
+    "iou": 0.48831015993923227
+   },
+   "inclusion": {
+    "isabet": 0.26666666666666666,
+    "enerji_kazanci": 0.16192385683841176,
+    "iou": 0.24789507186923446
+   },
+   "patches": {
+    "isabet": 0.5555555555555556,
+    "enerji_kazanci": 0.18100638952495324,
+    "iou": 0.1995789928264826
+   },
+   "pitted_surface": {
+    "isabet": 0.7777777777777778,
+    "enerji_kazanci": 0.04030925522168476,
+    "iou": 0.2198724202855043
+   },
+   "rolled-in_scale": {
+    "isabet": 0.3333333333333333,
+    "enerji_kazanci": 0.03494351298464669,
+    "iou": 0.2660123273398594
+   },
+   "scratches": {
+    "isabet": 0.2,
+    "enerji_kazanci": 0.03467297634729598,
+    "iou": 0.11276087039750793
+   }
+  },
+  "isabet": 0.45555555555555555,
+  "enerji": 0.49108084079311487,
+  "sans": 0.3986500925925926,
+  "iou": 0.2557383071096368
+ },
+ {
+  "model": "resnet18",
+  "seed": 3,
+  "yontem": "Grad-CAM",
+  "katman": "layer4",
+  "iou_esigi": 0.2,
+  "sinif": {
+   "crazing": {
+    "isabet": 0.8,
+    "enerji_kazanci": 0.08784259492768182,
+    "iou": 0.5079192970028812
+   },
+   "inclusion": {
+    "isabet": 0.6666666666666666,
+    "enerji_kazanci": 0.16927736423465942,
+    "iou": 0.3383172849604522
+   },
+   "patches": {
+    "isabet": 0.8666666666666667,
+    "enerji_kazanci": 0.2070751819239722,
+    "iou": 0.5105947985548281
+   },
+   "pitted_surface": {
+    "isabet": 0.9555555555555556,
+    "enerji_kazanci": 0.08560032006687587,
+    "iou": 0.761663358525217
+   },
+   "rolled-in_scale": {
+    "isabet": 0.3333333333333333,
+    "enerji_kazanci": 0.03228953935225804,
+    "iou": 0.32622655762118746
+   },
+   "scratches": {
+    "isabet": 0.6222222222222222,
+    "enerji_kazanci": 0.1448515759955512,
+    "iou": 0.29329006662509627
+   }
+  },
+  "isabet": 0.7074074074074074,
+  "enerji": 0.5198061886760924,
+  "sans": 0.3986500925925926,
+  "iou": 0.4563352272149437
+ },
+ {
+  "model": "resnet18",
+  "seed": 3,
+  "yontem": "LayerCAM",
+  "katman": "layer4",
+  "iou_esigi": 0.2,
+  "sinif": {
+   "crazing": {
+    "isabet": 0.8444444444444444,
+    "enerji_kazanci": 0.08577988198677698,
+    "iou": 0.5047475016041444
+   },
+   "inclusion": {
+    "isabet": 0.6,
+    "enerji_kazanci": 0.1694500400495529,
+    "iou": 0.33837731146208105
+   },
+   "patches": {
+    "isabet": 0.8888888888888888,
+    "enerji_kazanci": 0.2003176775137583,
+    "iou": 0.5080887573141564
+   },
+   "pitted_surface": {
+    "isabet": 0.9555555555555556,
+    "enerji_kazanci": 0.08546757257567511,
+    "iou": 0.7605971718575221
+   },
+   "rolled-in_scale": {
+    "isabet": 0.4222222222222222,
+    "enerji_kazanci": 0.03018238684389326,
+    "iou": 0.32615980927152344
+   },
+   "scratches": {
+    "isabet": 0.6222222222222222,
+    "enerji_kazanci": 0.13324518389675352,
+    "iou": 0.28344924086184936
+   }
+  },
+  "isabet": 0.7222222222222222,
+  "enerji": 0.516057216403661,
+  "sans": 0.3986500925925926,
+  "iou": 0.45356996539521277
+ },
+ {
+  "model": "resnet18",
+  "seed": 3,
+  "yontem": "Grad-CAM",
+  "katman": "layer3",
+  "iou_esigi": 0.1,
+  "sinif": {
+   "crazing": {
+    "isabet": 0.4666666666666667,
+    "enerji_kazanci": 0.04680334546115663,
+    "iou": 0.37575999082046246
+   },
+   "inclusion": {
+    "isabet": 0.4888888888888889,
+    "enerji_kazanci": 0.2304778684879673,
+    "iou": 0.29260435330389967
+   },
+   "patches": {
+    "isabet": 0.4222222222222222,
+    "enerji_kazanci": 0.09569945110035027,
+    "iou": 0.155068126954388
+   },
+   "pitted_surface": {
+    "isabet": 0.7111111111111111,
+    "enerji_kazanci": -0.00528294553438823,
+    "iou": 0.12738657927686128
+   },
+   "rolled-in_scale": {
+    "isabet": 0.2222222222222222,
+    "enerji_kazanci": -0.03346095342583127,
+    "iou": 0.10743225457738195
+   },
+   "scratches": {
+    "isabet": 0.26666666666666666,
+    "enerji_kazanci": 0.17480308549775017,
+    "iou": 0.22148852570810024
+   }
+  },
+  "isabet": 0.42962962962962964,
+  "enerji": 0.4834900678570934,
+  "sans": 0.3986500925925926,
+  "iou": 0.21328997177351564
+ },
+ {
+  "model": "resnet18",
+  "seed": 4,
+  "yontem": "Grad-CAM",
+  "katman": "layer4",
+  "iou_esigi": 0.2,
+  "sinif": {
+   "crazing": {
+    "isabet": 0.6222222222222222,
+    "enerji_kazanci": 0.07131602732287513,
+    "iou": 0.4804536978724145
+   },
+   "inclusion": {
+    "isabet": 0.5555555555555556,
+    "enerji_kazanci": 0.13985210223714512,
+    "iou": 0.31881442567147333
+   },
+   "patches": {
+    "isabet": 0.6666666666666666,
+    "enerji_kazanci": 0.13891592090924582,
+    "iou": 0.4408005997439588
+   },
+   "pitted_surface": {
+    "isabet": 0.9555555555555556,
+    "enerji_kazanci": 0.08778533097691005,
+    "iou": 0.7133194853831997
+   },
+   "rolled-in_scale": {
+    "isabet": 0.2,
+    "enerji_kazanci": 0.01087750634405348,
+    "iou": 0.32823718728026285
+   },
+   "scratches": {
+    "isabet": 0.6222222222222222,
+    "enerji_kazanci": 0.1694053686708874,
+    "iou": 0.3225083275987036
+   }
+  },
+  "isabet": 0.6037037037037037,
+  "enerji": 0.5016754686694455,
+  "sans": 0.3986500925925926,
+  "iou": 0.4340222872583354
+ },
+ {
+  "model": "resnet18",
+  "seed": 4,
+  "yontem": "LayerCAM",
+  "katman": "layer4",
+  "iou_esigi": 0.2,
+  "sinif": {
+   "crazing": {
+    "isabet": 0.6222222222222222,
+    "enerji_kazanci": 0.06563942880709966,
+    "iou": 0.47683785188392924
+   },
+   "inclusion": {
+    "isabet": 0.6,
+    "enerji_kazanci": 0.1441276657619741,
+    "iou": 0.3237138224741225
+   },
+   "patches": {
+    "isabet": 0.6444444444444445,
+    "enerji_kazanci": 0.12689390512572396,
+    "iou": 0.43320372550058667
+   },
+   "pitted_surface": {
+    "isabet": 0.9555555555555556,
+    "enerji_kazanci": 0.07943023068957858,
+    "iou": 0.710902991356994
+   },
+   "rolled-in_scale": {
+    "isabet": 0.2222222222222222,
+    "enerji_kazanci": 0.010005972029632992,
+    "iou": 0.32276349938054466
+   },
+   "scratches": {
+    "isabet": 0.6222222222222222,
+    "enerji_kazanci": 0.16244040433406828,
+    "iou": 0.3204398187664764
+   }
+  },
+  "isabet": 0.6111111111111112,
+  "enerji": 0.49673969371727217,
+  "sans": 0.3986500925925926,
+  "iou": 0.4313102848937755
+ },
+ {
+  "model": "resnet18",
+  "seed": 4,
+  "yontem": "Grad-CAM",
+  "katman": "layer3",
+  "iou_esigi": 0.1,
+  "sinif": {
+   "crazing": {
+    "isabet": 0.37777777777777777,
+    "enerji_kazanci": -0.043167316073046795,
+    "iou": 0.25825661693593005
+   },
+   "inclusion": {
+    "isabet": 0.13333333333333333,
+    "enerji_kazanci": 0.008453962746709584,
+    "iou": 0.15328190954393872
+   },
+   "patches": {
+    "isabet": 0.4888888888888889,
+    "enerji_kazanci": 0.14196645881334943,
+    "iou": 0.23923847065751697
+   },
+   "pitted_surface": {
+    "isabet": 0.5777777777777777,
+    "enerji_kazanci": -0.1325330000544257,
+    "iou": 0.15137411503055756
+   },
+   "rolled-in_scale": {
+    "isabet": 0.3333333333333333,
+    "enerji_kazanci": -0.03547445687031581,
+    "iou": 0.24323930008046743
+   },
+   "scratches": {
+    "isabet": 0.3111111111111111,
+    "enerji_kazanci": 0.11946765378620888,
+    "iou": 0.2052252025191727
+   }
+  },
+  "isabet": 0.37037037037037035,
+  "enerji": 0.40843564298400586,
+  "sans": 0.3986500925925926,
+  "iou": 0.20843593579459724
+ },
+ {
+  "model": "efficientnet_b0",
+  "seed": 0,
+  "yontem": "Grad-CAM",
+  "katman": "conv_head",
+  "iou_esigi": 0.2,
+  "sinif": {
+   "crazing": {
+    "isabet": 0.6,
+    "enerji_kazanci": 0.04567442057477103,
+    "iou": 0.49458161463484474
+   },
+   "inclusion": {
+    "isabet": 0.2222222222222222,
+    "enerji_kazanci": 0.06124567220992512,
+    "iou": 0.2582911830093958
+   },
+   "patches": {
+    "isabet": 0.7333333333333333,
+    "enerji_kazanci": 0.1179753058380551,
+    "iou": 0.42400305841381675
+   },
+   "pitted_surface": {
+    "isabet": 0.6,
+    "enerji_kazanci": 0.04334913846439785,
+    "iou": 0.774049495724629
+   },
+   "rolled-in_scale": {
+    "isabet": 0.17777777777777778,
+    "enerji_kazanci": 0.004538520583046808,
+    "iou": 0.3020528537521707
+   },
+   "scratches": {
+    "isabet": 0.4,
+    "enerji_kazanci": 0.12331441330088509,
+    "iou": 0.27597834582994424
+   }
+  },
+  "isabet": 0.45555555555555555,
+  "enerji": 0.46466633775443944,
+  "sans": 0.3986500925925926,
+  "iou": 0.42149275856080026
+ },
+ {
+  "model": "efficientnet_b0",
+  "seed": 0,
+  "yontem": "LayerCAM",
+  "katman": "conv_head",
+  "iou_esigi": 0.1,
+  "sinif": {
+   "crazing": {
+    "isabet": 0.37777777777777777,
+    "enerji_kazanci": 0.001742095595730675,
+    "iou": 0.47549953602319117
+   },
+   "inclusion": {
+    "isabet": 0.26666666666666666,
+    "enerji_kazanci": 0.07680293604287836,
+    "iou": 0.2568362715538844
+   },
+   "patches": {
+    "isabet": 0.7111111111111111,
+    "enerji_kazanci": 0.12333701748583054,
+    "iou": 0.3868307617749662
+   },
+   "pitted_surface": {
+    "isabet": 0.28888888888888886,
+    "enerji_kazanci": 0.004347874951892422,
+    "iou": 0.7277966778053242
+   },
+   "rolled-in_scale": {
+    "isabet": 0.1111111111111111,
+    "enerji_kazanci": -0.04229114793221156,
+    "iou": 0.2710735180042708
+   },
+   "scratches": {
+    "isabet": 0.2,
+    "enerji_kazanci": 0.10841843382027413,
+    "iou": 0.2329382049754334
+   }
+  },
+  "isabet": 0.32592592592592595,
+  "enerji": 0.4440429609199917,
+  "sans": 0.3986500925925926,
+  "iou": 0.3918291616895117
+ },
+ {
+  "model": "efficientnet_b0",
+  "seed": 0,
+  "yontem": "Grad-CAM",
+  "katman": "bn2",
+  "iou_esigi": 0.1,
+  "sinif": {
+   "crazing": {
+    "isabet": 0.4222222222222222,
+    "enerji_kazanci": 0.03332585925473107,
+    "iou": 0.48399309192592216
+   },
+   "inclusion": {
+    "isabet": 0.26666666666666666,
+    "enerji_kazanci": 0.08895547523650858,
+    "iou": 0.26405280066965947
+   },
+   "patches": {
+    "isabet": 0.7555555555555555,
+    "enerji_kazanci": 0.17609048981401657,
+    "iou": 0.4409566030059761
+   },
+   "pitted_surface": {
+    "isabet": 0.4444444444444444,
+    "enerji_kazanci": 0.03113371355586581,
+    "iou": 0.7130530614687651
+   },
+   "rolled-in_scale": {
+    "isabet": 0.13333333333333333,
+    "enerji_kazanci": -0.04058162951615122,
+    "iou": 0.26160340027852175
+   },
+   "scratches": {
+    "isabet": 0.4,
+    "enerji_kazanci": 0.17149509129100377,
+    "iou": 0.28846720127190373
+   }
+  },
+  "isabet": 0.40370370370370373,
+  "enerji": 0.47538659253192167,
+  "sans": 0.3986500925925926,
+  "iou": 0.40868769310345804
+ },
+ {
+  "model": "efficientnet_b0",
+  "seed": 0,
+  "yontem": "Grad-CAM",
+  "katman": "blocks[-1]",
+  "iou_esigi": 0.2,
+  "sinif": {
+   "crazing": {
+    "isabet": 0.6,
+    "enerji_kazanci": 0.045673416236506566,
+    "iou": 0.49458870787710313
+   },
+   "inclusion": {
+    "isabet": 0.2222222222222222,
+    "enerji_kazanci": 0.06124541384034687,
+    "iou": 0.2582917000396768
+   },
+   "patches": {
+    "isabet": 0.7333333333333333,
+    "enerji_kazanci": 0.11797574724356336,
+    "iou": 0.42399956913330406
+   },
+   "pitted_surface": {
+    "isabet": 0.6,
+    "enerji_kazanci": 0.043348820572959045,
+    "iou": 0.7740439474159321
+   },
+   "rolled-in_scale": {
+    "isabet": 0.17777777777777778,
+    "enerji_kazanci": 0.004537915016412735,
+    "iou": 0.3020608790539725
+   },
+   "scratches": {
+    "isabet": 0.4,
+    "enerji_kazanci": 0.12331371658881504,
+    "iou": 0.275980775703602
+   }
+  },
+  "isabet": 0.45555555555555555,
+  "enerji": 0.46466593084235985,
+  "sans": 0.3986500925925926,
+  "iou": 0.4214942632039318
+ },
+ {
+  "model": "efficientnet_b0",
+  "seed": 1,
+  "yontem": "Grad-CAM",
+  "katman": "conv_head",
+  "iou_esigi": 0.2,
+  "sinif": {
+   "crazing": {
+    "isabet": 0.6,
+    "enerji_kazanci": 0.037828183352417416,
+    "iou": 0.4840382764655154
+   },
+   "inclusion": {
+    "isabet": 0.28888888888888886,
+    "enerji_kazanci": 0.054280257426007755,
+    "iou": 0.239955826315524
+   },
+   "patches": {
+    "isabet": 0.6666666666666666,
+    "enerji_kazanci": 0.12456742524041071,
+    "iou": 0.41607651358172304
+   },
+   "pitted_surface": {
+    "isabet": 0.5111111111111111,
+    "enerji_kazanci": 0.02325140194680955,
+    "iou": 0.7105121341927436
+   },
+   "rolled-in_scale": {
+    "isabet": 0.4444444444444444,
+    "enerji_kazanci": 0.04071401762485504,
+    "iou": 0.32409774334109986
+   },
+   "scratches": {
+    "isabet": 0.4,
+    "enerji_kazanci": 0.09255278519961567,
+    "iou": 0.2570533162440573
+   }
+  },
+  "isabet": 0.48518518518518516,
+  "enerji": 0.4608491043909453,
+  "sans": 0.3986500925925926,
+  "iou": 0.4052889683567772
+ },
+ {
+  "model": "efficientnet_b0",
+  "seed": 1,
+  "yontem": "LayerCAM",
+  "katman": "conv_head",
+  "iou_esigi": 0.1,
+  "sinif": {
+   "crazing": {
+    "isabet": 0.4444444444444444,
+    "enerji_kazanci": 0.0057347889702849915,
+    "iou": 0.47206957639348474
+   },
+   "inclusion": {
+    "isabet": 0.24444444444444444,
+    "enerji_kazanci": 0.06554727948758338,
+    "iou": 0.24471177876833114
+   },
+   "patches": {
+    "isabet": 0.4,
+    "enerji_kazanci": 0.08808781271775565,
+    "iou": 0.37595390474669066
+   },
+   "pitted_surface": {
+    "isabet": 0.3333333333333333,
+    "enerji_kazanci": -0.004705136783387932,
+    "iou": 0.6975495749004258
+   },
+   "rolled-in_scale": {
+    "isabet": 0.4,
+    "enerji_kazanci": 0.018842504827711312,
+    "iou": 0.3081154681696947
+   },
+   "scratches": {
+    "isabet": 0.24444444444444444,
+    "enerji_kazanci": 0.07097591409756078,
+    "iou": 0.22188765849614756
+   }
+  },
+  "isabet": 0.34444444444444444,
+  "enerji": 0.43939728647884396,
+  "sans": 0.3986500925925926,
+  "iou": 0.38671466024579576
+ },
+ {
+  "model": "efficientnet_b0",
+  "seed": 1,
+  "yontem": "Grad-CAM",
+  "katman": "bn2",
+  "iou_esigi": 0.1,
+  "sinif": {
+   "crazing": {
+    "isabet": 0.4888888888888889,
+    "enerji_kazanci": 0.028867348544597625,
+    "iou": 0.47988197617501754
+   },
+   "inclusion": {
+    "isabet": 0.28888888888888886,
+    "enerji_kazanci": 0.0794432256129798,
+    "iou": 0.24233357296794986
+   },
+   "patches": {
+    "isabet": 0.5555555555555556,
+    "enerji_kazanci": 0.15970684487554765,
+    "iou": 0.418636486080022
+   },
+   "pitted_surface": {
+    "isabet": 0.5111111111111111,
+    "enerji_kazanci": 0.01542877313084072,
+    "iou": 0.6958495809345748
+   },
+   "rolled-in_scale": {
+    "isabet": 0.4888888888888889,
+    "enerji_kazanci": 0.03672802505413691,
+    "iou": 0.3205510231352449
+   },
+   "scratches": {
+    "isabet": 0.4444444444444444,
+    "enerji_kazanci": 0.125876510181427,
+    "iou": 0.26261597666586367
+   }
+  },
+  "isabet": 0.46296296296296297,
+  "enerji": 0.4729918804925142,
+  "sans": 0.3986500925925926,
+  "iou": 0.4033114359931121
+ },
+ {
+  "model": "efficientnet_b0",
+  "seed": 1,
+  "yontem": "Grad-CAM",
+  "katman": "blocks[-1]",
+  "iou_esigi": 0.2,
+  "sinif": {
+   "crazing": {
+    "isabet": 0.6,
+    "enerji_kazanci": 0.03782690532949236,
+    "iou": 0.48403398092642286
+   },
+   "inclusion": {
+    "isabet": 0.28888888888888886,
+    "enerji_kazanci": 0.05428059959392167,
+    "iou": 0.23995530733151263
+   },
+   "patches": {
+    "isabet": 0.6666666666666666,
+    "enerji_kazanci": 0.12456919417381289,
+    "iou": 0.41607997244115064
+   },
+   "pitted_surface": {
+    "isabet": 0.5111111111111111,
+    "enerji_kazanci": 0.023252977496253113,
+    "iou": 0.7105196675222688
+   },
+   "rolled-in_scale": {
+    "isabet": 0.4444444444444444,
+    "enerji_kazanci": 0.04071379874335394,
+    "iou": 0.3240986006184236
+   },
+   "scratches": {
+    "isabet": 0.4,
+    "enerji_kazanci": 0.09255302891638541,
+    "iou": 0.25705592589460846
+   }
+  },
+  "isabet": 0.48518518518518516,
+  "enerji": 0.4608495099681292,
+  "sans": 0.3986500925925926,
+  "iou": 0.40529057578906447
+ },
+ {
+  "model": "efficientnet_b0",
+  "seed": 2,
+  "yontem": "Grad-CAM",
+  "katman": "conv_head",
+  "iou_esigi": 0.3,
+  "sinif": {
+   "crazing": {
+    "isabet": 0.4888888888888889,
+    "enerji_kazanci": 0.024694220900005764,
+    "iou": 0.46450484497788336
+   },
+   "inclusion": {
+    "isabet": 0.5777777777777777,
+    "enerji_kazanci": 0.10727028396778636,
+    "iou": 0.31505983711656765
+   },
+   "patches": {
+    "isabet": 0.8666666666666667,
+    "enerji_kazanci": 0.13527684276898705,
+    "iou": 0.4707904480031171
+   },
+   "pitted_surface": {
+    "isabet": 0.6222222222222222,
+    "enerji_kazanci": 0.03624432176272074,
+    "iou": 0.6827854038587481
+   },
+   "rolled-in_scale": {
+    "isabet": 0.5777777777777777,
+    "enerji_kazanci": 0.05504069435119629,
+    "iou": 0.3451560812135392
+   },
+   "scratches": {
+    "isabet": 0.5333333333333333,
+    "enerji_kazanci": 0.11186687486542596,
+    "iou": 0.2838776547347011
+   }
+  },
+  "isabet": 0.6111111111111112,
+  "enerji": 0.4770489656952796,
+  "sans": 0.3986500925925926,
+  "iou": 0.4270290449840928
+ },
+ {
+  "model": "efficientnet_b0",
+  "seed": 2,
+  "yontem": "LayerCAM",
+  "katman": "conv_head",
+  "iou_esigi": 0.1,
+  "sinif": {
+   "crazing": {
+    "isabet": 0.4666666666666667,
+    "enerji_kazanci": 0.019787849167452912,
+    "iou": 0.4796324765904675
+   },
+   "inclusion": {
+    "isabet": 0.5111111111111111,
+    "enerji_kazanci": 0.10816812156359354,
+    "iou": 0.2530938411262352
+   },
+   "patches": {
+    "isabet": 0.8444444444444444,
+    "enerji_kazanci": 0.11442434124416777,
+    "iou": 0.37832757769764186
+   },
+   "pitted_surface": {
+    "isabet": 0.3333333333333333,
+    "enerji_kazanci": 0.012200900149875212,
+    "iou": 0.7496052468994907
+   },
+   "rolled-in_scale": {
+    "isabet": 0.28888888888888886,
+    "enerji_kazanci": 0.020332235834863453,
+    "iou": 0.3209769287964107
+   },
+   "scratches": {
+    "isabet": 0.3111111111111111,
+    "enerji_kazanci": 0.10310788506110509,
+    "iou": 0.22735547031551293
+   }
+  },
+  "isabet": 0.45925925925925926,
+  "enerji": 0.46165364809610226,
+  "sans": 0.3986500925925926,
+  "iou": 0.40149859023762646
+ },
+ {
+  "model": "efficientnet_b0",
+  "seed": 2,
+  "yontem": "Grad-CAM",
+  "katman": "bn2",
+  "iou_esigi": 0.1,
+  "sinif": {
+   "crazing": {
+    "isabet": 0.4888888888888889,
+    "enerji_kazanci": 0.015075359257857,
+    "iou": 0.474807482734491
+   },
+   "inclusion": {
+    "isabet": 0.5333333333333333,
+    "enerji_kazanci": 0.13984468543251355,
+    "iou": 0.2769288196349053
+   },
+   "patches": {
+    "isabet": 0.8888888888888888,
+    "enerji_kazanci": 0.1803932090494368,
+    "iou": 0.4242414695638893
+   },
+   "pitted_surface": {
+    "isabet": 0.4,
+    "enerji_kazanci": 0.023465830318662846,
+    "iou": 0.7033545104706843
+   },
+   "rolled-in_scale": {
+    "isabet": 0.4222222222222222,
+    "enerji_kazanci": 0.03621585310353173,
+    "iou": 0.3192439515008863
+   },
+   "scratches": {
+    "isabet": 0.37777777777777777,
+    "enerji_kazanci": 0.16107824465142356,
+    "iou": 0.2701000346414859
+   }
+  },
+  "isabet": 0.5185185185185185,
+  "enerji": 0.4913289562281635,
+  "sans": 0.3986500925925926,
+  "iou": 0.4114460447577237
+ },
+ {
+  "model": "efficientnet_b0",
+  "seed": 2,
+  "yontem": "Grad-CAM",
+  "katman": "blocks[-1]",
+  "iou_esigi": 0.3,
+  "sinif": {
+   "crazing": {
+    "isabet": 0.4888888888888889,
+    "enerji_kazanci": 0.024693760288556414,
+    "iou": 0.4645050123147529
+   },
+   "inclusion": {
+    "isabet": 0.5777777777777777,
+    "enerji_kazanci": 0.10727054312381479,
+    "iou": 0.31506019938747326
+   },
+   "patches": {
+    "isabet": 0.8666666666666667,
+    "enerji_kazanci": 0.1352771686077118,
+    "iou": 0.4707815256403145
+   },
+   "pitted_surface": {
+    "isabet": 0.6222222222222222,
+    "enerji_kazanci": 0.03624479528850978,
+    "iou": 0.6827998853008026
+   },
+   "rolled-in_scale": {
+    "isabet": 0.5777777777777777,
+    "enerji_kazanci": 0.05504164968119728,
+    "iou": 0.34514829723445994
+   },
+   "scratches": {
+    "isabet": 0.5333333333333333,
+    "enerji_kazanci": 0.1118667188999388,
+    "iou": 0.28387941129424427
+   }
+  },
+  "isabet": 0.6111111111111112,
+  "enerji": 0.4770491985742141,
+  "sans": 0.3986500925925926,
+  "iou": 0.4270290551953413
+ },
+ {
+  "model": "efficientnet_b0",
+  "seed": 3,
+  "yontem": "Grad-CAM",
+  "katman": "conv_head",
+  "iou_esigi": 0.1,
+  "sinif": {
+   "crazing": {
+    "isabet": 0.28888888888888886,
+    "enerji_kazanci": 0.01823422711372375,
+    "iou": 0.49092963317920724
+   },
+   "inclusion": {
+    "isabet": 0.3333333333333333,
+    "enerji_kazanci": 0.09253624649895562,
+    "iou": 0.23502892332014538
+   },
+   "patches": {
+    "isabet": 0.8444444444444444,
+    "enerji_kazanci": 0.11256434419684942,
+    "iou": 0.37578045554537043
+   },
+   "pitted_surface": {
+    "isabet": 0.4888888888888889,
+    "enerji_kazanci": 0.03643349763340419,
+    "iou": 0.7972943656708958
+   },
+   "rolled-in_scale": {
+    "isabet": 0.6888888888888889,
+    "enerji_kazanci": 0.07603727884610494,
+    "iou": 0.32388852930631373
+   },
+   "scratches": {
+    "isabet": 0.6,
+    "enerji_kazanci": 0.11036249750693639,
+    "iou": 0.2210423383362793
+   }
+  },
+  "isabet": 0.5407407407407407,
+  "enerji": 0.47301144122525496,
+  "sans": 0.3986500925925926,
+  "iou": 0.4073273742263687
+ },
+ {
+  "model": "efficientnet_b0",
+  "seed": 3,
+  "yontem": "LayerCAM",
+  "katman": "conv_head",
+  "iou_esigi": 0.1,
+  "sinif": {
+   "crazing": {
+    "isabet": 0.022222222222222223,
+    "enerji_kazanci": -0.03314542437977261,
+    "iou": 0.46576325985108497
+   },
+   "inclusion": {
+    "isabet": 0.2222222222222222,
+    "enerji_kazanci": 0.11884743684252103,
+    "iou": 0.27784159613077164
+   },
+   "patches": {
+    "isabet": 0.5111111111111111,
+    "enerji_kazanci": 0.09621491431130304,
+    "iou": 0.3768596446831844
+   },
+   "pitted_surface": {
+    "isabet": 0.2222222222222222,
+    "enerji_kazanci": 0.01882241457621256,
+    "iou": 0.7358585744056418
+   },
+   "rolled-in_scale": {
+    "isabet": 0.08888888888888889,
+    "enerji_kazanci": 0.020149101391633353,
+    "iou": 0.3287019718622766
+   },
+   "scratches": {
+    "isabet": 0.37777777777777777,
+    "enerji_kazanci": 0.1198017910504341,
+    "iou": 0.23287183838053918
+   }
+  },
+  "isabet": 0.24074074074074073,
+  "enerji": 0.45543179822464785,
+  "sans": 0.3986500925925926,
+  "iou": 0.4029828142189165
+ },
+ {
+  "model": "efficientnet_b0",
+  "seed": 3,
+  "yontem": "Grad-CAM",
+  "katman": "bn2",
+  "iou_esigi": 0.1,
+  "sinif": {
+   "crazing": {
+    "isabet": 0.1111111111111111,
+    "enerji_kazanci": -0.00338690643893348,
+    "iou": 0.48414348177177174
+   },
+   "inclusion": {
+    "isabet": 0.26666666666666666,
+    "enerji_kazanci": 0.1442134104376369,
+    "iou": 0.30828055394743775
+   },
+   "patches": {
+    "isabet": 0.6888888888888889,
+    "enerji_kazanci": 0.15796843170060054,
+    "iou": 0.40227378896543037
+   },
+   "pitted_surface": {
+    "isabet": 0.3111111111111111,
+    "enerji_kazanci": 0.028923842210769646,
+    "iou": 0.7027216723360244
+   },
+   "rolled-in_scale": {
+    "isabet": 0.2222222222222222,
+    "enerji_kazanci": 0.0653375510459476,
+    "iou": 0.34117972711816164
+   },
+   "scratches": {
+    "isabet": 0.4222222222222222,
+    "enerji_kazanci": 0.17363048597017924,
+    "iou": 0.2876044065407891
+   }
+  },
+  "isabet": 0.337037037037037,
+  "enerji": 0.49309789508029267,
+  "sans": 0.3986500925925926,
+  "iou": 0.42103393844660253
+ },
+ {
+  "model": "efficientnet_b0",
+  "seed": 3,
+  "yontem": "Grad-CAM",
+  "katman": "blocks[-1]",
+  "iou_esigi": 0.1,
+  "sinif": {
+   "crazing": {
+    "isabet": 0.28888888888888886,
+    "enerji_kazanci": 0.01823300207270516,
+    "iou": 0.49093446840340227
+   },
+   "inclusion": {
+    "isabet": 0.3333333333333333,
+    "enerji_kazanci": 0.0925362708375189,
+    "iou": 0.2350282903712498
+   },
+   "patches": {
+    "isabet": 0.8444444444444444,
+    "enerji_kazanci": 0.1125648786518309,
+    "iou": 0.37578352849306634
+   },
+   "pitted_surface": {
+    "isabet": 0.4888888888888889,
+    "enerji_kazanci": 0.03643300622622171,
+    "iou": 0.7973029837493636
+   },
+   "rolled-in_scale": {
+    "isabet": 0.6888888888888889,
+    "enerji_kazanci": 0.07603762289736006,
+    "iou": 0.3238918248504547
+   },
+   "scratches": {
+    "isabet": 0.6,
+    "enerji_kazanci": 0.11036362320688035,
+    "iou": 0.2210443319302198
+   }
+  },
+  "isabet": 0.5407407407407407,
+  "enerji": 0.47301149324134545,
+  "sans": 0.3986500925925926,
+  "iou": 0.4073309046329595
+ },
+ {
+  "model": "efficientnet_b0",
+  "seed": 4,
+  "yontem": "Grad-CAM",
+  "katman": "conv_head",
+  "iou_esigi": 0.3,
+  "sinif": {
+   "crazing": {
+    "isabet": 0.6,
+    "enerji_kazanci": 0.02618782952043745,
+    "iou": 0.47487839713600755
+   },
+   "inclusion": {
+    "isabet": 0.17777777777777778,
+    "enerji_kazanci": 0.028736329877244105,
+    "iou": 0.24141225678575387
+   },
+   "patches": {
+    "isabet": 0.9111111111111111,
+    "enerji_kazanci": 0.1689376148806678,
+    "iou": 0.5087130104356976
+   },
+   "pitted_surface": {
+    "isabet": 0.7555555555555555,
+    "enerji_kazanci": 0.03259021994060939,
+    "iou": 0.7470279526529494
+   },
+   "rolled-in_scale": {
+    "isabet": 0.17777777777777778,
+    "enerji_kazanci": -0.018718613112767537,
+    "iou": 0.2680736307093391
+   },
+   "scratches": {
+    "isabet": 0.37777777777777777,
+    "enerji_kazanci": 0.11868302180210749,
+    "iou": 0.31232357106661846
+   }
+  },
+  "isabet": 0.5,
+  "enerji": 0.4580528264106424,
+  "sans": 0.3986500925925926,
+  "iou": 0.425404803131061
+ },
+ {
+  "model": "efficientnet_b0",
+  "seed": 4,
+  "yontem": "LayerCAM",
+  "katman": "conv_head",
+  "iou_esigi": 0.1,
+  "sinif": {
+   "crazing": {
+    "isabet": 0.2,
+    "enerji_kazanci": -0.0270555479531818,
+    "iou": 0.4631396201858696
+   },
+   "inclusion": {
+    "isabet": 0.4444444444444444,
+    "enerji_kazanci": 0.06652879745152261,
+    "iou": 0.23929947164110105
+   },
+   "patches": {
+    "isabet": 0.8,
+    "enerji_kazanci": 0.16994066700935365,
+    "iou": 0.4138821109207805
+   },
+   "pitted_surface": {
+    "isabet": 0.5333333333333333,
+    "enerji_kazanci": -0.006678177019755052,
+    "iou": 0.7471179127841304
+   },
+   "rolled-in_scale": {
+    "isabet": 0.17777777777777778,
+    "enerji_kazanci": -0.02631156511584918,
+    "iou": 0.30144046766019117
+   },
+   "scratches": {
+    "isabet": 0.37777777777777777,
+    "enerji_kazanci": 0.11299008631547292,
+    "iou": 0.23338120046413025
+   }
+  },
+  "isabet": 0.4222222222222222,
+  "enerji": 0.4468858027071865,
+  "sans": 0.3986500925925926,
+  "iou": 0.39971013060936716
+ },
+ {
+  "model": "efficientnet_b0",
+  "seed": 4,
+  "yontem": "Grad-CAM",
+  "katman": "bn2",
+  "iou_esigi": 0.2,
+  "sinif": {
+   "crazing": {
+    "isabet": 0.5111111111111111,
+    "enerji_kazanci": 0.011793557484414838,
+    "iou": 0.45397643621511496
+   },
+   "inclusion": {
+    "isabet": 0.2222222222222222,
+    "enerji_kazanci": 0.0547281938829687,
+    "iou": 0.2548439360469733
+   },
+   "patches": {
+    "isabet": 0.9333333333333333,
+    "enerji_kazanci": 0.2191107471677992,
+    "iou": 0.5384727741514906
+   },
+   "pitted_surface": {
+    "isabet": 0.6888888888888889,
+    "enerji_kazanci": 0.02371845599598354,
+    "iou": 0.6803638959716387
+   },
+   "rolled-in_scale": {
+    "isabet": 0.2222222222222222,
+    "enerji_kazanci": -0.03239949470573002,
+    "iou": 0.2446234520304771
+   },
+   "scratches": {
+    "isabet": 0.4,
+    "enerji_kazanci": 0.16877522174358367,
+    "iou": 0.3392330793792776
+   }
+  },
+  "isabet": 0.4962962962962963,
+  "enerji": 0.47293787285409594,
+  "sans": 0.3986500925925926,
+  "iou": 0.4185855956324954
+ },
+ {
+  "model": "efficientnet_b0",
+  "seed": 4,
+  "yontem": "Grad-CAM",
+  "katman": "blocks[-1]",
+  "iou_esigi": 0.3,
+  "sinif": {
+   "crazing": {
+    "isabet": 0.6,
+    "enerji_kazanci": 0.026187642924785613,
+    "iou": 0.4748754335114576
+   },
+   "inclusion": {
+    "isabet": 0.17777777777777778,
+    "enerji_kazanci": 0.02873611977087127,
+    "iou": 0.24140351614987254
+   },
+   "patches": {
+    "isabet": 0.9111111111111111,
+    "enerji_kazanci": 0.16893683869573806,
+    "iou": 0.5087073350944853
+   },
+   "pitted_surface": {
+    "isabet": 0.7555555555555555,
+    "enerji_kazanci": 0.03259059015168083,
+    "iou": 0.747031698076252
+   },
+   "rolled-in_scale": {
+    "isabet": 0.17777777777777778,
+    "enerji_kazanci": -0.01871967904249827,
+    "iou": 0.26807776989547627
+   },
+   "scratches": {
+    "isabet": 0.37777777777777777,
+    "enerji_kazanci": 0.11868223502079646,
+    "iou": 0.31231631348298905
+   }
+  },
+  "isabet": 0.5,
+  "enerji": 0.45805238384615493,
+  "sans": 0.3986500925925926,
+  "iou": 0.42540201103508885
+ }
+]

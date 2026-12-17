@@ -1,0 +1,354 @@
+{
+ "en_zor_goruntuler": [
+  {
+   "yol": "D:\\projects\\ymu425-ucak-kusur-tespiti\\veri\\neu_det\\NEU-DET\\train\\images\\scratches\\scratches_18.jpg",
+   "gercek": "scratches",
+   "yanlis_kosu": 16,
+   "toplam_kosu": 45,
+   "tahminler": {
+    "inclusion": 16
+   }
+  },
+  {
+   "yol": "D:\\projects\\ymu425-ucak-kusur-tespiti\\veri\\neu_det\\NEU-DET\\train\\images\\inclusion\\inclusion_234.jpg",
+   "gercek": "inclusion",
+   "yanlis_kosu": 15,
+   "toplam_kosu": 45,
+   "tahminler": {
+    "scratches": 6,
+    "pitted_surface": 9
+   }
+  },
+  {
+   "yol": "D:\\projects\\ymu425-ucak-kusur-tespiti\\veri\\neu_det\\NEU-DET\\train\\images\\inclusion\\inclusion_240.jpg",
+   "gercek": "inclusion",
+   "yanlis_kosu": 13,
+   "toplam_kosu": 45,
+   "tahminler": {
+    "pitted_surface": 13
+   }
+  },
+  {
+   "yol": "D:\\projects\\ymu425-ucak-kusur-tespiti\\veri\\neu_det\\NEU-DET\\train\\images\\inclusion\\inclusion_235.jpg",
+   "gercek": "inclusion",
+   "yanlis_kosu": 11,
+   "toplam_kosu": 45,
+   "tahminler": {
+    "pitted_surface": 10,
+    "scratches": 1
+   }
+  },
+  {
+   "yol": "D:\\projects\\ymu425-ucak-kusur-tespiti\\veri\\neu_det\\NEU-DET\\validation\\images\\inclusion\\inclusion_247.jpg",
+   "gercek": "inclusion",
+   "yanlis_kosu": 11,
+   "toplam_kosu": 45,
+   "tahminler": {
+    "scratches": 11
+   }
+  },
+  {
+   "yol": "D:\\projects\\ymu425-ucak-kusur-tespiti\\veri\\neu_det\\NEU-DET\\validation\\images\\scratches\\scratches_246.jpg",
+   "gercek": "scratches",
+   "yanlis_kosu": 10,
+   "toplam_kosu": 45,
+   "tahminler": {
+    "rolled-in_scale": 7,
+    "inclusion": 3
+   }
+  },
+  {
+   "yol": "D:\\projects\\ymu425-ucak-kusur-tespiti\\veri\\neu_det\\NEU-DET\\train\\images\\pitted_surface\\pitted_surface_234.jpg",
+   "gercek": "pitted_surface",
+   "yanlis_kosu": 9,
+   "toplam_kosu": 45,
+   "tahminler": {
+    "inclusion": 9
+   }
+  },
+  {
+   "yol": "D:\\projects\\ymu425-ucak-kusur-tespiti\\veri\\neu_det\\NEU-DET\\train\\images\\pitted_surface\\pitted_surface_89.jpg",
+   "gercek": "pitted_surface",
+   "yanlis_kosu": 9,
+   "toplam_kosu": 45,
+   "tahminler": {
+    "inclusion": 9
+   }
+  },
+  {
+   "yol": "D:\\projects\\ymu425-ucak-kusur-tespiti\\veri\\neu_det\\NEU-DET\\train\\images\\inclusion\\inclusion_228.jpg",
+   "gercek": "inclusion",
+   "yanlis_kosu": 8,
+   "toplam_kosu": 45,
+   "tahminler": {
+    "pitted_surface": 7,
+    "scratches": 1
+   }
+  },
+  {
+   "yol": "D:\\projects\\ymu425-ucak-kusur-tespiti\\veri\\neu_det\\NEU-DET\\train\\images\\pitted_surface\\pitted_surface_134.jpg",
+   "gercek": "pitted_surface",
+   "yanlis_kosu": 8,
+   "toplam_kosu": 45,
+   "tahminler": {
+    "inclusion": 2,
+    "crazing": 6
+   }
+  },
+  {
+   "yol": "D:\\projects\\ymu425-ucak-kusur-tespiti\\veri\\neu_det\\NEU-DET\\train\\images\\pitted_surface\\pitted_surface_235.jpg",
+   "gercek": "pitted_surface",
+   "yanlis_kosu": 8,
+   "toplam_kosu": 45,
+   "tahminler": {
+    "inclusion": 8
+   }
+  },
+  {
+   "yol": "D:\\projects\\ymu425-ucak-kusur-tespiti\\veri\\neu_det\\NEU-DET\\validation\\images\\inclusion\\inclusion_283.jpg",
+   "gercek": "inclusion",
+   "yanlis_kosu": 8,
+   "toplam_kosu": 45,
+   "tahminler": {
+    "scratches": 6,
+    "pitted_surface": 2
+   }
+  },
+  {
+   "yol": "D:\\projects\\ymu425-ucak-kusur-tespiti\\veri\\neu_det\\NEU-DET\\train\\images\\inclusion\\inclusion_230.jpg",
+   "gercek": "inclusion",
+   "yanlis_kosu": 7,
+   "toplam_kosu": 45,
+   "tahminler": {
+    "scratches": 2,
+    "pitted_surface": 5
+   }
+  },
+  {
+   "yol": "D:\\projects\\ymu425-ucak-kusur-tespiti\\veri\\neu_det\\NEU-DET\\train\\images\\patches\\patches_225.jpg",
+   "gercek": "patches",
+   "yanlis_kosu": 7,
+   "toplam_kosu": 45,
+   "tahminler": {
+    "crazing": 7
+   }
+  },
+  {
+   "yol": "D:\\projects\\ymu425-ucak-kusur-tespiti\\veri\\neu_det\\NEU-DET\\train\\images\\inclusion\\inclusion_238.jpg",
+   "gercek": "inclusion",
+   "yanlis_kosu": 6,
+   "toplam_kosu": 45,
+   "tahminler": {
+    "pitted_surface": 6
+   }
+  },
+  {
+   "yol": "D:\\projects\\ymu425-ucak-kusur-tespiti\\veri\\neu_det\\NEU-DET\\train\\images\\patches\\patches_14.jpg",
+   "gercek": "patches",
+   "yanlis_kosu": 6,
+   "toplam_kosu": 45,
+   "tahminler": {
+    "crazing": 6
+   }
+  },
+  {
+   "yol": "D:\\projects\\ymu425-ucak-kusur-tespiti\\veri\\neu_det\\NEU-DET\\train\\images\\scratches\\scratches_103.jpg",
+   "gercek": "scratches",
+   "yanlis_kosu": 6,
+   "toplam_kosu": 45,
+   "tahminler": {
+    "inclusion": 3,
+    "pitted_surface": 3
+   }
+  },
+  {
+   "yol": "D:\\projects\\ymu425-ucak-kusur-tespiti\\veri\\neu_det\\NEU-DET\\validation\\images\\inclusion\\inclusion_246.jpg",
+   "gercek": "inclusion",
+   "yanlis_kosu": 6,
+   "toplam_kosu": 45,
+   "tahminler": {
+    "pitted_surface": 1,
+    "scratches": 5
+   }
+  },
+  {
+   "yol": "D:\\projects\\ymu425-ucak-kusur-tespiti\\veri\\neu_det\\NEU-DET\\train\\images\\pitted_surface\\pitted_surface_184.jpg",
+   "gercek": "pitted_surface",
+   "yanlis_kosu": 5,
+   "toplam_kosu": 45,
+   "tahminler": {
+    "crazing": 5
+   }
+  },
+  {
+   "yol": "D:\\projects\\ymu425-ucak-kusur-tespiti\\veri\\neu_det\\NEU-DET\\train\\images\\pitted_surface\\pitted_surface_57.jpg",
+   "gercek": "pitted_surface",
+   "yanlis_kosu": 5,
+   "toplam_kosu": 45,
+   "tahminler": {
+    "crazing": 5
+   }
+  },
+  {
+   "yol": "D:\\projects\\ymu425-ucak-kusur-tespiti\\veri\\neu_det\\NEU-DET\\train\\images\\pitted_surface\\pitted_surface_126.jpg",
+   "gercek": "pitted_surface",
+   "yanlis_kosu": 4,
+   "toplam_kosu": 45,
+   "tahminler": {
+    "inclusion": 2,
+    "rolled-in_scale": 2
+   }
+  },
+  {
+   "yol": "D:\\projects\\ymu425-ucak-kusur-tespiti\\veri\\neu_det\\NEU-DET\\train\\images\\scratches\\scratches_128.jpg",
+   "gercek": "scratches",
+   "yanlis_kosu": 4,
+   "toplam_kosu": 45,
+   "tahminler": {
+    "inclusion": 4
+   }
+  },
+  {
+   "yol": "D:\\projects\\ymu425-ucak-kusur-tespiti\\veri\\neu_det\\NEU-DET\\train\\images\\scratches\\scratches_98.jpg",
+   "gercek": "scratches",
+   "yanlis_kosu": 4,
+   "toplam_kosu": 45,
+   "tahminler": {
+    "patches": 1,
+    "rolled-in_scale": 1,
+    "pitted_surface": 1,
+    "inclusion": 1
+   }
+  },
+  {
+   "yol": "D:\\projects\\ymu425-ucak-kusur-tespiti\\veri\\neu_det\\NEU-DET\\train\\images\\crazing\\crazing_151.jpg",
+   "gercek": "crazing",
+   "yanlis_kosu": 3,
+   "toplam_kosu": 45,
+   "tahminler": {
+    "patches": 3
+   }
+  },
+  {
+   "yol": "D:\\projects\\ymu425-ucak-kusur-tespiti\\veri\\neu_det\\NEU-DET\\train\\images\\pitted_surface\\pitted_surface_103.jpg",
+   "gercek": "pitted_surface",
+   "yanlis_kosu": 3,
+   "toplam_kosu": 45,
+   "tahminler": {
+    "inclusion": 3
+   }
+  },
+  {
+   "yol": "D:\\projects\\ymu425-ucak-kusur-tespiti\\veri\\neu_det\\NEU-DET\\train\\images\\pitted_surface\\pitted_surface_130.jpg",
+   "gercek": "pitted_surface",
+   "yanlis_kosu": 3,
+   "toplam_kosu": 45,
+   "tahminler": {
+    "inclusion": 3
+   }
+  },
+  {
+   "yol": "D:\\projects\\ymu425-ucak-kusur-tespiti\\veri\\neu_det\\NEU-DET\\train\\images\\pitted_surface\\pitted_surface_219.jpg",
+   "gercek": "pitted_surface",
+   "yanlis_kosu": 3,
+   "toplam_kosu": 45,
+   "tahminler": {
+    "inclusion": 2,
+    "scratches": 1
+   }
+  },
+  {
+   "yol": "D:\\projects\\ymu425-ucak-kusur-tespiti\\veri\\neu_det\\NEU-DET\\train\\images\\scratches\\scratches_84.jpg",
+   "gercek": "scratches",
+   "yanlis_kosu": 3,
+   "toplam_kosu": 45,
+   "tahminler": {
+    "inclusion": 3
+   }
+  },
+  {
+   "yol": "D:\\projects\\ymu425-ucak-kusur-tespiti\\veri\\neu_det\\NEU-DET\\validation\\images\\patches\\patches_252.jpg",
+   "gercek": "patches",
+   "yanlis_kosu": 3,
+   "toplam_kosu": 45,
+   "tahminler": {
+    "crazing": 3
+   }
+  },
+  {
+   "yol": "D:\\projects\\ymu425-ucak-kusur-tespiti\\veri\\neu_det\\NEU-DET\\train\\images\\inclusion\\inclusion_37.jpg",
+   "gercek": "inclusion",
+   "yanlis_kosu": 2,
+   "toplam_kosu": 45,
+   "tahminler": {
+    "scratches": 1,
+    "pitted_surface": 1
+   }
+  }
+ ],
+ "karisiklik_ciftleri": {
+  "efficientnet_b0_imagenet_dondur": {
+   "inclusion -> scratches": 16,
+   "scratches -> inclusion": 11,
+   "inclusion -> pitted_surface": 6,
+   "scratches -> patches": 3,
+   "scratches -> pitted_surface": 3,
+   "scratches -> rolled-in_scale": 1,
+   "crazing -> patches": 1
+  },
+  "efficientnet_b0_imagenet_guclu": {
+   "crazing -> patches": 1,
+   "scratches -> inclusion": 1
+  },
+  "efficientnet_b0_imagenet": {
+   "scratches -> inclusion": 4,
+   "inclusion -> pitted_surface": 2,
+   "pitted_surface -> inclusion": 2,
+   "inclusion -> scratches": 2,
+   "crazing -> patches": 1,
+   "pitted_surface -> crazing": 1
+  },
+  "resnet18_imagenet_artirmasiz": {
+   "inclusion -> pitted_surface": 1,
+   "scratches -> inclusion": 1,
+   "inclusion -> scratches": 1
+  },
+  "resnet18_imagenet_dondur": {
+   "pitted_surface -> crazing": 17,
+   "inclusion -> scratches": 12,
+   "patches -> crazing": 10,
+   "inclusion -> pitted_surface": 5,
+   "scratches -> inclusion": 5,
+   "scratches -> rolled-in_scale": 5,
+   "inclusion -> crazing": 1
+  },
+  "resnet18_imagenet_guclu": {
+   "scratches -> inclusion": 2,
+   "inclusion -> pitted_surface": 1,
+   "scratches -> rolled-in_scale": 1
+  },
+  "resnet18_imagenet": {
+   "inclusion -> pitted_surface": 1,
+   "inclusion -> scratches": 1,
+   "inclusion -> patches": 1
+  },
+  "resnet18_scratch": {
+   "inclusion -> pitted_surface": 26,
+   "pitted_surface -> inclusion": 23,
+   "scratches -> inclusion": 6,
+   "pitted_surface -> rolled-in_scale": 3,
+   "patches -> crazing": 3,
+   "pitted_surface -> patches": 2,
+   "pitted_surface -> scratches": 1,
+   "scratches -> rolled-in_scale": 1
+  },
+  "simplecnn_scratch": {
+   "inclusion -> pitted_surface": 18,
+   "pitted_surface -> inclusion": 15,
+   "scratches -> inclusion": 3,
+   "patches -> crazing": 3,
+   "scratches -> pitted_surface": 2,
+   "inclusion -> scratches": 2
+  }
+ }
+}

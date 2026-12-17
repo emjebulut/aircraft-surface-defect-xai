@@ -1,0 +1,96 @@
+[1/45] simplecnn_scratch_s0 zaten var, atlandı
+[2/45] simplecnn_scratch_s1 zaten var, atlandı
+[3/45] simplecnn_scratch_s2 zaten var, atlandı
+[4/45] simplecnn_scratch_s3 zaten var, atlandı
+[5/45] simplecnn_scratch_s4 zaten var, atlandı
+[6/45] resnet18_imagenet_s0 zaten var, atlandı
+[7/45] resnet18_imagenet_s1 zaten var, atlandı
+[8/45] resnet18_imagenet_s2 zaten var, atlandı
+[9/45] resnet18_imagenet_s3 zaten var, atlandı
+[10/45] resnet18_imagenet_s4 zaten var, atlandı
+[11/45] efficientnet_b0_imagenet_s0 zaten var, atlandı
+[12/45] efficientnet_b0_imagenet_s1 zaten var, atlandı
+[13/45] efficientnet_b0_imagenet_s2 zaten var, atlandı
+[14/45] efficientnet_b0_imagenet_s3 zaten var, atlandı
+[15/45] efficientnet_b0_imagenet_s4 zaten var, atlandı
+[16/45] resnet18_scratch_s0 zaten var, atlandı
+[17/45] resnet18_scratch_s1 zaten var, atlandı
+[18/45] resnet18_scratch_s2 zaten var, atlandı
+[19/45] resnet18_scratch_s3 zaten var, atlandı
+[20/45] resnet18_scratch_s4 zaten var, atlandı
+[21/45] resnet18_imagenet_dondur_s0 zaten var, atlandı
+[22/45] resnet18_imagenet_dondur_s1 zaten var, atlandı
+[23/45] resnet18_imagenet_dondur_s2 zaten var, atlandı
+[24/45] resnet18_imagenet_dondur_s3 zaten var, atlandı
+[25/45] resnet18_imagenet_dondur_s4 zaten var, atlandı
+[26/45] efficientnet_b0_imagenet_dondur_s0 zaten var, atlandı
+[27/45] efficientnet_b0_imagenet_dondur_s1 zaten var, atlandı
+[28/45] efficientnet_b0_imagenet_dondur_s2 zaten var, atlandı
+[29/45] efficientnet_b0_imagenet_dondur_s3 zaten var, atlandı
+[30/45] efficientnet_b0_imagenet_dondur_s4 zaten var, atlandı
+[31/45] resnet18_imagenet_artirmasiz_s0 zaten var, atlandı
+[32/45] resnet18_imagenet_artirmasiz_s1 zaten var, atlandı
+[33/45] resnet18_imagenet_artirmasiz_s2 zaten var, atlandı
+[34/45] resnet18_imagenet_artirmasiz_s3 zaten var, atlandı
+[35/45] resnet18_imagenet_artirmasiz_s4 zaten var, atlandı
+[36/45] resnet18_imagenet_guclu_s0 başlıyor
+resnet18_imagenet_guclu_s0: test macro-F1=0.9963 acc=0.9963 epoch=4 süre=102s
+[37/45] resnet18_imagenet_guclu_s1 başlıyor
+resnet18_imagenet_guclu_s1: test macro-F1=1.0000 acc=1.0000 epoch=7 süre=195s
+[38/45] resnet18_imagenet_guclu_s2 başlıyor
+resnet18_imagenet_guclu_s2: test macro-F1=0.9963 acc=0.9963 epoch=9 süre=240s
+[39/45] resnet18_imagenet_guclu_s3 başlıyor
+resnet18_imagenet_guclu_s3: test macro-F1=0.9963 acc=0.9963 epoch=5 süre=403s
+[40/45] resnet18_imagenet_guclu_s4 başlıyor
+[1/45] simplecnn_scratch_s0 zaten var, atlandı
+[2/45] simplecnn_scratch_s1 zaten var, atlandı
+[3/45] simplecnn_scratch_s2 zaten var, atlandı
+[4/45] simplecnn_scratch_s3 zaten var, atlandı
+[5/45] simplecnn_scratch_s4 zaten var, atlandı
+[6/45] resnet18_imagenet_s0 zaten var, atlandı
+[7/45] resnet18_imagenet_s1 zaten var, atlandı
+[8/45] resnet18_imagenet_s2 zaten var, atlandı
+[9/45] resnet18_imagenet_s3 zaten var, atlandı
+[10/45] resnet18_imagenet_s4 zaten var, atlandı
+[11/45] efficientnet_b0_imagenet_s0 zaten var, atlandı
+[12/45] efficientnet_b0_imagenet_s1 zaten var, atlandı
+[13/45] efficientnet_b0_imagenet_s2 zaten var, atlandı
+[14/45] efficientnet_b0_imagenet_s3 zaten var, atlandı
+[15/45] efficientnet_b0_imagenet_s4 zaten var, atlandı
+[16/45] resnet18_scratch_s0 zaten var, atlandı
+[17/45] resnet18_scratch_s1 zaten var, atlandı
+[18/45] resnet18_scratch_s2 zaten var, atlandı
+[19/45] resnet18_scratch_s3 zaten var, atlandı
+[20/45] resnet18_scratch_s4 zaten var, atlandı
+[21/45] resnet18_imagenet_dondur_s0 zaten var, atlandı
+[22/45] resnet18_imagenet_dondur_s1 zaten var, atlandı
+[23/45] resnet18_imagenet_dondur_s2 zaten var, atlandı
+[24/45] resnet18_imagenet_dondur_s3 zaten var, atlandı
+[25/45] resnet18_imagenet_dondur_s4 zaten var, atlandı
+[26/45] efficientnet_b0_imagenet_dondur_s0 zaten var, atlandı
+[27/45] efficientnet_b0_imagenet_dondur_s1 zaten var, atlandı
+[28/45] efficientnet_b0_imagenet_dondur_s2 zaten var, atlandı
+[29/45] efficientnet_b0_imagenet_dondur_s3 zaten var, atlandı
+[30/45] efficientnet_b0_imagenet_dondur_s4 zaten var, atlandı
+[31/45] resnet18_imagenet_artirmasiz_s0 zaten var, atlandı
+[32/45] resnet18_imagenet_artirmasiz_s1 zaten var, atlandı
+[33/45] resnet18_imagenet_artirmasiz_s2 zaten var, atlandı
+[34/45] resnet18_imagenet_artirmasiz_s3 zaten var, atlandı
+[35/45] resnet18_imagenet_artirmasiz_s4 zaten var, atlandı
+[36/45] resnet18_imagenet_guclu_s0 zaten var, atlandı
+[37/45] resnet18_imagenet_guclu_s1 zaten var, atlandı
+[38/45] resnet18_imagenet_guclu_s2 zaten var, atlandı
+[39/45] resnet18_imagenet_guclu_s3 zaten var, atlandı
+[40/45] resnet18_imagenet_guclu_s4 başlıyor
+resnet18_imagenet_guclu_s4: test macro-F1=0.9963 acc=0.9963 epoch=6 süre=128s
+[41/45] efficientnet_b0_imagenet_guclu_s0 başlıyor
+efficientnet_b0_imagenet_guclu_s0: test macro-F1=1.0000 acc=1.0000 epoch=3 süre=191s
+[42/45] efficientnet_b0_imagenet_guclu_s1 başlıyor
+efficientnet_b0_imagenet_guclu_s1: test macro-F1=1.0000 acc=1.0000 epoch=7 süre=214s
+[43/45] efficientnet_b0_imagenet_guclu_s2 başlıyor
+efficientnet_b0_imagenet_guclu_s2: test macro-F1=0.9963 acc=0.9963 epoch=3 süre=215s
+[44/45] efficientnet_b0_imagenet_guclu_s3 başlıyor
+efficientnet_b0_imagenet_guclu_s3: test macro-F1=1.0000 acc=1.0000 epoch=7 süre=212s
+[45/45] efficientnet_b0_imagenet_guclu_s4 başlıyor
+efficientnet_b0_imagenet_guclu_s4: test macro-F1=0.9963 acc=0.9963 epoch=6 süre=195s
+BİTTİ

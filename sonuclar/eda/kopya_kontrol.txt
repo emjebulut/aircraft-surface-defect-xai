@@ -1,0 +1,19 @@
+# Kopya kontrolü
+
+Birebir aynı dosya grupları: [['patches_101.jpg', 'patches_105.jpg']]
+  bölümler: patches_101.jpg->egitim, patches_105.jpg->dogrulama
+aHash aday çift sayısı: 496
+  ortalama piksel farkı < 1: 1
+  ortalama piksel farkı < 5: 2
+  ortalama piksel farkı < 15: 75
+En benzer 10 çift (fark, a, b, bölümler):
+  0.00  patches_101.jpg  patches_105.jpg  (egitim/dogrulama)
+  3.32  inclusion_24.jpg  inclusion_39.jpg  (egitim/dogrulama)
+  5.70  inclusion_189.jpg  inclusion_4.jpg  (egitim/egitim)
+  6.13  inclusion_76.jpg  inclusion_270.jpg  (dogrulama/egitim)
+  6.82  scratches_73.jpg  inclusion_263.jpg  (egitim/egitim)
+  6.86  inclusion_2.jpg  inclusion_4.jpg  (egitim/egitim)
+  6.87  inclusion_41.jpg  scratches_74.jpg  (egitim/egitim)
+  7.20  inclusion_189.jpg  inclusion_2.jpg  (egitim/egitim)
+  8.15  inclusion_100.jpg  inclusion_132.jpg  (egitim/egitim)
+  8.67  inclusion_53.jpg  inclusion_263.jpg  (test/egitim)

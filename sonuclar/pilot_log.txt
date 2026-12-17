@@ -1,0 +1,116 @@
+SimpleCNN ep01 egitim_kayip=0.860 dogr_kayip=2.425 dogr_f1=0.2316
+SimpleCNN ep02 egitim_kayip=0.527 dogr_kayip=0.605 dogr_f1=0.7346
+SimpleCNN ep03 egitim_kayip=0.436 dogr_kayip=0.707 dogr_f1=0.7010
+SimpleCNN ep04 egitim_kayip=0.372 dogr_kayip=0.417 dogr_f1=0.8124
+SimpleCNN ep05 egitim_kayip=0.322 dogr_kayip=0.832 dogr_f1=0.6787
+SimpleCNN ep06 egitim_kayip=0.264 dogr_kayip=0.199 dogr_f1=0.9224
+SimpleCNN ep07 egitim_kayip=0.239 dogr_kayip=0.143 dogr_f1=0.9551
+SimpleCNN ep08 egitim_kayip=0.183 dogr_kayip=0.128 dogr_f1=0.9555
+SimpleCNN ep09 egitim_kayip=0.169 dogr_kayip=0.129 dogr_f1=0.9445
+SimpleCNN ep10 egitim_kayip=0.162 dogr_kayip=0.107 dogr_f1=0.9665
+SimpleCNN ep11 egitim_kayip=0.136 dogr_kayip=0.091 dogr_f1=0.9778
+SimpleCNN ep12 egitim_kayip=0.118 dogr_kayip=0.074 dogr_f1=0.9814
+SimpleCNN ep13 egitim_kayip=0.108 dogr_kayip=0.073 dogr_f1=0.9814
+SimpleCNN ep14 egitim_kayip=0.099 dogr_kayip=0.068 dogr_f1=0.9740
+SimpleCNN ep15 egitim_kayip=0.108 dogr_kayip=0.062 dogr_f1=0.9888
+ResNet18 ep01 egitim_kayip=1.205 dogr_kayip=0.562 dogr_f1=0.9072
+ResNet18 ep02 egitim_kayip=0.309 dogr_kayip=0.123 dogr_f1=0.9812
+ResNet18 ep03 egitim_kayip=0.102 dogr_kayip=0.025 dogr_f1=1.0000
+ResNet18 ep04 egitim_kayip=0.066 dogr_kayip=0.017 dogr_f1=1.0000
+ResNet18 ep05 egitim_kayip=0.062 dogr_kayip=0.015 dogr_f1=1.0000
+ResNet18 ep06 egitim_kayip=0.031 dogr_kayip=0.011 dogr_f1=0.9963
+ResNet18 ep07 egitim_kayip=0.043 dogr_kayip=0.007 dogr_f1=1.0000
+ResNet18 ep08 egitim_kayip=0.032 dogr_kayip=0.005 dogr_f1=1.0000
+ResNet18 ep09 egitim_kayip=0.019 dogr_kayip=0.004 dogr_f1=1.0000
+ResNet18 ep10 egitim_kayip=0.016 dogr_kayip=0.003 dogr_f1=1.0000
+ResNet18 ep11 egitim_kayip=0.022 dogr_kayip=0.003 dogr_f1=1.0000
+ResNet18 ep12 egitim_kayip=0.029 dogr_kayip=0.003 dogr_f1=1.0000
+ResNet18 ep13 egitim_kayip=0.023 dogr_kayip=0.002 dogr_f1=1.0000
+ResNet18 ep14 egitim_kayip=0.016 dogr_kayip=0.002 dogr_f1=1.0000
+ResNet18 ep15 egitim_kayip=0.019 dogr_kayip=0.002 dogr_f1=1.0000
+EfficientNet-B0 ep01 egitim_kayip=0.381 dogr_kayip=0.017 dogr_f1=0.9925
+EfficientNet-B0 ep02 egitim_kayip=0.037 dogr_kayip=0.008 dogr_f1=0.9963
+EfficientNet-B0 ep03 egitim_kayip=0.043 dogr_kayip=0.029 dogr_f1=0.9963
+EfficientNet-B0 ep04 egitim_kayip=0.021 dogr_kayip=0.040 dogr_f1=0.9925
+EfficientNet-B0 ep05 egitim_kayip=0.026 dogr_kayip=0.010 dogr_f1=0.9963
+EfficientNet-B0 ep06 egitim_kayip=0.002 dogr_kayip=0.001 dogr_f1=1.0000
+EfficientNet-B0 ep07 egitim_kayip=0.037 dogr_kayip=0.001 dogr_f1=1.0000
+EfficientNet-B0 ep08 egitim_kayip=0.011 dogr_kayip=0.000 dogr_f1=1.0000
+EfficientNet-B0 ep09 egitim_kayip=0.005 dogr_kayip=0.002 dogr_f1=1.0000
+EfficientNet-B0 ep10 egitim_kayip=0.002 dogr_kayip=0.004 dogr_f1=0.9963
+EfficientNet-B0 ep11 egitim_kayip=0.001 dogr_kayip=0.001 dogr_f1=1.0000
+EfficientNet-B0 ep12 egitim_kayip=0.004 dogr_kayip=0.001 dogr_f1=1.0000
+EfficientNet-B0 ep13 egitim_kayip=0.007 dogr_kayip=0.000 dogr_f1=1.0000
+EfficientNet-B0 ep14 egitim_kayip=0.004 dogr_kayip=0.001 dogr_f1=1.0000
+EfficientNet-B0 ep15 egitim_kayip=0.008 dogr_kayip=0.003 dogr_f1=0.9963
+
+=== TEST ===
+HOG+SVM          acc=0.9111 macroF1=0.9094
+SimpleCNN        acc=0.9815 macroF1=0.9813
+ResNet18         acc=0.9963 macroF1=0.9963
+EfficientNet-B0  acc=1.0000 macroF1=1.0000
+{
+  "SimpleCNN": {
+    "pointing_game": 0.7111,
+    "kutu_ici_enerji_orani": 0.456,
+    "sans_duzeyi_kutu_alani": 0.3987,
+    "sinif_bazli_isabet": {
+      "crazing": 0.778,
+      "inclusion": 0.044,
+      "patches": 0.933,
+      "pitted_surface": 1.0,
+      "rolled-in_scale": 0.6,
+      "scratches": 0.911
+    },
+    "sinif_bazli_enerji_kazanci": {
+      "crazing": 0.052,
+      "inclusion": -0.143,
+      "patches": 0.155,
+      "pitted_surface": 0.066,
+      "rolled-in_scale": 0.018,
+      "scratches": 0.195
+    }
+  },
+  "ResNet18": {
+    "pointing_game": 0.7593,
+    "kutu_ici_enerji_orani": 0.5153,
+    "sans_duzeyi_kutu_alani": 0.3987,
+    "sinif_bazli_isabet": {
+      "crazing": 0.667,
+      "inclusion": 0.756,
+      "patches": 0.911,
+      "pitted_surface": 0.911,
+      "rolled-in_scale": 0.689,
+      "scratches": 0.622
+    },
+    "sinif_bazli_enerji_kazanci": {
+      "crazing": 0.086,
+      "inclusion": 0.116,
+      "patches": 0.158,
+      "pitted_surface": 0.072,
+      "rolled-in_scale": 0.104,
+      "scratches": 0.164
+    }
+  },
+  "EfficientNet-B0": {
+    "pointing_game": 0.6259,
+    "kutu_ici_enerji_orani": 0.4849,
+    "sans_duzeyi_kutu_alani": 0.3987,
+    "sinif_bazli_isabet": {
+      "crazing": 0.667,
+      "inclusion": 0.889,
+      "patches": 0.844,
+      "pitted_surface": 0.467,
+      "rolled-in_scale": 0.4,
+      "scratches": 0.489
+    },
+    "sinif_bazli_enerji_kazanci": {
+      "crazing": 0.049,
+      "inclusion": 0.138,
+      "patches": 0.149,
+      "pitted_surface": 0.033,
+      "rolled-in_scale": 0.042,
+      "scratches": 0.106
+    }
+  }
+}

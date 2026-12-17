@@ -1,0 +1,1119 @@
+{
+ "ozet": {
+  "hog_svm": {
+   "etiket": "HOG+SVM (referans)",
+   "C": 100,
+   "n": 1,
+   "test_accuracy": [
+    0.9111111111111111,
+    0.0
+   ],
+   "test_macroF1": [
+    0.9094000924177662,
+    0.0
+   ]
+  },
+  "efficientnet_b0_imagenet": {
+   "etiket": "EfficientNet-B0 (ImageNet, tüm katmanlar)",
+   "n": 5,
+   "test_accuracy": [
+    0.9911111111111112,
+    0.006728111897994412
+   ],
+   "test_macroF1": [
+    0.9911103853898187,
+    0.006745383755079724
+   ],
+   "test_rocauc_ovr": [
+    0.9997366255144033,
+    0.0003513159830520546
+   ],
+   "dogrulama_macroF1": [
+    1.0,
+    0.0
+   ],
+   "egitim_suresi_sn": [
+    158.93661460876464,
+    0.8912947536267065
+   ],
+   "cikarim_ms_goruntu": [
+    2.876397768656413,
+    0.09246484466244484
+   ],
+   "parametre_M": 4.015234,
+   "egitilen_parametre_M": 4.015234,
+   "secilen_epoch": [
+    1,
+    1,
+    4,
+    6,
+    4
+   ]
+  },
+  "efficientnet_b0_imagenet_dondur": {
+   "etiket": "EfficientNet-B0 (dondurulmuş gövde)",
+   "n": 5,
+   "test_accuracy": [
+    0.9696296296296296,
+    0.004057204129667918
+   ],
+   "test_macroF1": [
+    0.9693355789020597,
+    0.004224456514246668
+   ],
+   "test_rocauc_ovr": [
+    0.9988016460905351,
+    0.000407785500243141
+   ],
+   "dogrulama_macroF1": [
+    0.9760768954538858,
+    0.005621861111079879
+   ],
+   "egitim_suresi_sn": [
+    104.26083455085754,
+    3.37957251310433
+   ],
+   "cikarim_ms_goruntu": [
+    3.088864043906883,
+    0.08739150065937826
+   ],
+   "parametre_M": 4.015234,
+   "egitilen_parametre_M": 0.007686,
+   "secilen_epoch": [
+    11,
+    11,
+    10,
+    9,
+    11
+   ]
+  },
+  "efficientnet_b0_imagenet_guclu": {
+   "etiket": "EfficientNet-B0 (gürültü + bulanıklık artırması)",
+   "n": 5,
+   "test_accuracy": [
+    0.9985185185185186,
+    0.0020286020648339212
+   ],
+   "test_macroF1": [
+    0.9985183355969873,
+    0.002028852540456226
+   ],
+   "test_rocauc_ovr": [
+    0.9999736625514404,
+    5.88923253333164e-05
+   ],
+   "dogrulama_macroF1": [
+    1.0,
+    0.0
+   ],
+   "egitim_suresi_sn": [
+    205.34549984931945,
+    11.683251361009654
+   ],
+   "cikarim_ms_goruntu": [
+    3.0210668069344977,
+    0.6842489639624232
+   ],
+   "parametre_M": 4.015234,
+   "egitilen_parametre_M": 4.015234,
+   "secilen_epoch": [
+    3,
+    7,
+    3,
+    7,
+    6
+   ]
+  },
+  "resnet18_imagenet": {
+   "etiket": "ResNet18 (ImageNet, tüm katmanlar)",
+   "n": 5,
+   "test_accuracy": [
+    0.9977777777777778,
+    0.003312693299999687
+   ],
+   "test_macroF1": [
+    0.9977689913083172,
+    0.0033297694798125584
+   ],
+   "test_rocauc_ovr": [
+    0.9999901234567901,
+    1.4723081333372547e-05
+   ],
+   "dogrulama_macroF1": [
+    1.0,
+    0.0
+   ],
+   "egitim_suresi_sn": [
+    119.09670796394349,
+    7.451576831882018
+   ],
+   "cikarim_ms_goruntu": [
+    2.2749016020033093,
+    0.03135613132118794
+   ],
+   "parametre_M": 11.17959,
+   "egitilen_parametre_M": 11.17959,
+   "secilen_epoch": [
+    4,
+    4,
+    6,
+    3,
+    3
+   ]
+  },
+  "resnet18_imagenet_artirmasiz": {
+   "etiket": "ResNet18 (veri artırmasız)",
+   "n": 5,
+   "test_accuracy": [
+    0.9977777777777778,
+    0.0020286020648339212
+   ],
+   "test_macroF1": [
+    0.997777503395481,
+    0.002028852540456226
+   ],
+   "test_rocauc_ovr": [
+    0.9999506172839506,
+    0.00011042310999996826
+   ],
+   "dogrulama_macroF1": [
+    1.0,
+    0.0
+   ],
+   "egitim_suresi_sn": [
+    96.36233677864075,
+    2.042928748102815
+   ],
+   "cikarim_ms_goruntu": [
+    2.58787402400264,
+    0.056699053121327024
+   ],
+   "parametre_M": 11.17959,
+   "egitilen_parametre_M": 11.17959,
+   "secilen_epoch": [
+    5,
+    2,
+    3,
+    7,
+    5
+   ]
+  },
+  "resnet18_imagenet_dondur": {
+   "etiket": "ResNet18 (dondurulmuş gövde)",
+   "n": 5,
+   "test_accuracy": [
+    0.9592592592592591,
+    0.0037037037037036535
+   ],
+   "test_macroF1": [
+    0.9593668801262538,
+    0.00366592614251263
+   ],
+   "test_rocauc_ovr": [
+    0.9983637860082304,
+    0.00019705016956895877
+   ],
+   "dogrulama_macroF1": [
+    0.9686143229522746,
+    0.002096159377500058
+   ],
+   "egitim_suresi_sn": [
+    90.36665863990784,
+    2.3419690070769943
+   ],
+   "cikarim_ms_goruntu": [
+    2.343044104399504,
+    0.09830578278959702
+   ],
+   "parametre_M": 11.17959,
+   "egitilen_parametre_M": 0.003078,
+   "secilen_epoch": [
+    11,
+    6,
+    7,
+    7,
+    7
+   ]
+  },
+  "resnet18_imagenet_guclu": {
+   "etiket": "ResNet18 (gürültü + bulanıklık artırması)",
+   "n": 5,
+   "test_accuracy": [
+    0.9970370370370372,
+    0.0016563466499998217
+   ],
+   "test_macroF1": [
+    0.9970366711939747,
+    0.0016565511624890396
+   ],
+   "test_rocauc_ovr": [
+    1.0,
+    0.0
+   ],
+   "dogrulama_macroF1": [
+    1.0,
+    0.0
+   ],
+   "egitim_suresi_sn": [
+    213.50926132202147,
+    118.98180816488748
+   ],
+   "cikarim_ms_goruntu": [
+    3.264748608624494,
+    1.944649487303189
+   ],
+   "parametre_M": 11.17959,
+   "egitilen_parametre_M": 11.17959,
+   "secilen_epoch": [
+    4,
+    7,
+    9,
+    5,
+    6
+   ]
+  },
+  "resnet18_scratch": {
+   "etiket": "ResNet18 (sıfırdan)",
+   "n": 5,
+   "test_accuracy": [
+    0.951851851851852,
+    0.003703703703703709
+   ],
+   "test_macroF1": [
+    0.9518757154931524,
+    0.0033616125108320663
+   ],
+   "test_rocauc_ovr": [
+    0.9969053497942386,
+    0.0006964344296726326
+   ],
+   "dogrulama_macroF1": [
+    0.9590466208138831,
+    0.00933084573206761
+   ],
+   "egitim_suresi_sn": [
+    116.8185471534729,
+    0.7225263869801698
+   ],
+   "cikarim_ms_goruntu": [
+    2.396956196537724,
+    0.11239273754376197
+   ],
+   "parametre_M": 11.17959,
+   "egitilen_parametre_M": 11.17959,
+   "secilen_epoch": [
+    14,
+    13,
+    10,
+    13,
+    13
+   ]
+  },
+  "simplecnn_scratch": {
+   "etiket": "SimpleCNN (sıfırdan)",
+   "n": 5,
+   "test_accuracy": [
+    0.968148148148148,
+    0.014005681778658548
+   ],
+   "test_macroF1": [
+    0.9682002207832652,
+    0.013892137580581861
+   ],
+   "test_rocauc_ovr": [
+    0.998874074074074,
+    0.00106758838396533
+   ],
+   "dogrulama_macroF1": [
+    0.9799021480043584,
+    0.007241195497598686
+   ],
+   "egitim_suresi_sn": [
+    113.34643664360047,
+    4.73964176633918
+   ],
+   "cikarim_ms_goruntu": [
+    2.357378712406865,
+    0.03649471731855971
+   ],
+   "parametre_M": 0.390918,
+   "egitilen_parametre_M": 0.390918,
+   "secilen_epoch": [
+    14,
+    13,
+    13,
+    9,
+    15
+   ]
+  }
+ },
+ "mcnemar": [
+  {
+   "deney": "D1",
+   "A": "resnet18_imagenet",
+   "B": "hog_svm",
+   "seed": 0,
+   "yalniz_A_dogru": 24,
+   "yalniz_B_dogru": 2,
+   "p": 1.049041748046875e-05
+  },
+  {
+   "deney": "D1",
+   "A": "resnet18_imagenet",
+   "B": "hog_svm",
+   "seed": 1,
+   "yalniz_A_dogru": 24,
+   "yalniz_B_dogru": 1,
+   "p": 1.5497207641601562e-06
+  },
+  {
+   "deney": "D1",
+   "A": "resnet18_imagenet",
+   "B": "hog_svm",
+   "seed": 2,
+   "yalniz_A_dogru": 24,
+   "yalniz_B_dogru": 0,
+   "p": 1.1920928955078125e-07
+  },
+  {
+   "deney": "D1",
+   "A": "resnet18_imagenet",
+   "B": "hog_svm",
+   "seed": 3,
+   "yalniz_A_dogru": 24,
+   "yalniz_B_dogru": 0,
+   "p": 1.1920928955078125e-07
+  },
+  {
+   "deney": "D1",
+   "A": "resnet18_imagenet",
+   "B": "hog_svm",
+   "seed": 4,
+   "yalniz_A_dogru": 24,
+   "yalniz_B_dogru": 0,
+   "p": 1.1920928955078125e-07
+  },
+  {
+   "deney": "D1",
+   "A": "efficientnet_b0_imagenet",
+   "B": "hog_svm",
+   "seed": 0,
+   "yalniz_A_dogru": 23,
+   "yalniz_B_dogru": 2,
+   "p": 1.9431114196777344e-05
+  },
+  {
+   "deney": "D1",
+   "A": "efficientnet_b0_imagenet",
+   "B": "hog_svm",
+   "seed": 1,
+   "yalniz_A_dogru": 22,
+   "yalniz_B_dogru": 3,
+   "p": 0.00015652179718017578
+  },
+  {
+   "deney": "D1",
+   "A": "efficientnet_b0_imagenet",
+   "B": "hog_svm",
+   "seed": 2,
+   "yalniz_A_dogru": 24,
+   "yalniz_B_dogru": 0,
+   "p": 1.1920928955078125e-07
+  },
+  {
+   "deney": "D1",
+   "A": "efficientnet_b0_imagenet",
+   "B": "hog_svm",
+   "seed": 3,
+   "yalniz_A_dogru": 22,
+   "yalniz_B_dogru": 0,
+   "p": 4.76837158203125e-07
+  },
+  {
+   "deney": "D1",
+   "A": "efficientnet_b0_imagenet",
+   "B": "hog_svm",
+   "seed": 4,
+   "yalniz_A_dogru": 23,
+   "yalniz_B_dogru": 1,
+   "p": 2.9802322387695312e-06
+  },
+  {
+   "deney": "D1",
+   "A": "resnet18_imagenet",
+   "B": "simplecnn_scratch",
+   "seed": 0,
+   "yalniz_A_dogru": 6,
+   "yalniz_B_dogru": 2,
+   "p": 0.2890625
+  },
+  {
+   "deney": "D1",
+   "A": "resnet18_imagenet",
+   "B": "simplecnn_scratch",
+   "seed": 1,
+   "yalniz_A_dogru": 6,
+   "yalniz_B_dogru": 1,
+   "p": 0.125
+  },
+  {
+   "deney": "D1",
+   "A": "resnet18_imagenet",
+   "B": "simplecnn_scratch",
+   "seed": 2,
+   "yalniz_A_dogru": 9,
+   "yalniz_B_dogru": 0,
+   "p": 0.00390625
+  },
+  {
+   "deney": "D1",
+   "A": "resnet18_imagenet",
+   "B": "simplecnn_scratch",
+   "seed": 3,
+   "yalniz_A_dogru": 15,
+   "yalniz_B_dogru": 0,
+   "p": 6.103515625e-05
+  },
+  {
+   "deney": "D1",
+   "A": "resnet18_imagenet",
+   "B": "simplecnn_scratch",
+   "seed": 4,
+   "yalniz_A_dogru": 7,
+   "yalniz_B_dogru": 0,
+   "p": 0.015625
+  },
+  {
+   "deney": "D1",
+   "A": "efficientnet_b0_imagenet",
+   "B": "simplecnn_scratch",
+   "seed": 0,
+   "yalniz_A_dogru": 6,
+   "yalniz_B_dogru": 3,
+   "p": 0.5078125
+  },
+  {
+   "deney": "D1",
+   "A": "efficientnet_b0_imagenet",
+   "B": "simplecnn_scratch",
+   "seed": 1,
+   "yalniz_A_dogru": 6,
+   "yalniz_B_dogru": 5,
+   "p": 1.0
+  },
+  {
+   "deney": "D1",
+   "A": "efficientnet_b0_imagenet",
+   "B": "simplecnn_scratch",
+   "seed": 2,
+   "yalniz_A_dogru": 9,
+   "yalniz_B_dogru": 0,
+   "p": 0.00390625
+  },
+  {
+   "deney": "D1",
+   "A": "efficientnet_b0_imagenet",
+   "B": "simplecnn_scratch",
+   "seed": 3,
+   "yalniz_A_dogru": 15,
+   "yalniz_B_dogru": 2,
+   "p": 0.002349853515625
+  },
+  {
+   "deney": "D1",
+   "A": "efficientnet_b0_imagenet",
+   "B": "simplecnn_scratch",
+   "seed": 4,
+   "yalniz_A_dogru": 7,
+   "yalniz_B_dogru": 2,
+   "p": 0.1796875
+  },
+  {
+   "deney": "D1",
+   "A": "efficientnet_b0_imagenet",
+   "B": "resnet18_imagenet",
+   "seed": 0,
+   "yalniz_A_dogru": 2,
+   "yalniz_B_dogru": 3,
+   "p": 1.0
+  },
+  {
+   "deney": "D1",
+   "A": "efficientnet_b0_imagenet",
+   "B": "resnet18_imagenet",
+   "seed": 1,
+   "yalniz_A_dogru": 1,
+   "yalniz_B_dogru": 5,
+   "p": 0.21875
+  },
+  {
+   "deney": "D1",
+   "A": "efficientnet_b0_imagenet",
+   "B": "resnet18_imagenet",
+   "seed": 2,
+   "yalniz_A_dogru": 0,
+   "yalniz_B_dogru": 0,
+   "p": 1.0
+  },
+  {
+   "deney": "D1",
+   "A": "efficientnet_b0_imagenet",
+   "B": "resnet18_imagenet",
+   "seed": 3,
+   "yalniz_A_dogru": 0,
+   "yalniz_B_dogru": 2,
+   "p": 0.5
+  },
+  {
+   "deney": "D1",
+   "A": "efficientnet_b0_imagenet",
+   "B": "resnet18_imagenet",
+   "seed": 4,
+   "yalniz_A_dogru": 0,
+   "yalniz_B_dogru": 2,
+   "p": 0.5
+  },
+  {
+   "deney": "D2",
+   "A": "resnet18_imagenet",
+   "B": "resnet18_scratch",
+   "seed": 0,
+   "yalniz_A_dogru": 13,
+   "yalniz_B_dogru": 2,
+   "p": 0.00738525390625
+  },
+  {
+   "deney": "D2",
+   "A": "resnet18_imagenet",
+   "B": "resnet18_scratch",
+   "seed": 1,
+   "yalniz_A_dogru": 12,
+   "yalniz_B_dogru": 1,
+   "p": 0.00341796875
+  },
+  {
+   "deney": "D2",
+   "A": "resnet18_imagenet",
+   "B": "resnet18_scratch",
+   "seed": 2,
+   "yalniz_A_dogru": 12,
+   "yalniz_B_dogru": 0,
+   "p": 0.00048828125
+  },
+  {
+   "deney": "D2",
+   "A": "resnet18_imagenet",
+   "B": "resnet18_scratch",
+   "seed": 3,
+   "yalniz_A_dogru": 14,
+   "yalniz_B_dogru": 0,
+   "p": 0.0001220703125
+  },
+  {
+   "deney": "D2",
+   "A": "resnet18_imagenet",
+   "B": "resnet18_scratch",
+   "seed": 4,
+   "yalniz_A_dogru": 14,
+   "yalniz_B_dogru": 0,
+   "p": 0.0001220703125
+  },
+  {
+   "deney": "D3",
+   "A": "resnet18_imagenet",
+   "B": "resnet18_imagenet_dondur",
+   "seed": 0,
+   "yalniz_A_dogru": 9,
+   "yalniz_B_dogru": 1,
+   "p": 0.021484375
+  },
+  {
+   "deney": "D3",
+   "A": "resnet18_imagenet",
+   "B": "resnet18_imagenet_dondur",
+   "seed": 1,
+   "yalniz_A_dogru": 12,
+   "yalniz_B_dogru": 1,
+   "p": 0.00341796875
+  },
+  {
+   "deney": "D3",
+   "A": "resnet18_imagenet",
+   "B": "resnet18_imagenet_dondur",
+   "seed": 2,
+   "yalniz_A_dogru": 10,
+   "yalniz_B_dogru": 0,
+   "p": 0.001953125
+  },
+  {
+   "deney": "D3",
+   "A": "resnet18_imagenet",
+   "B": "resnet18_imagenet_dondur",
+   "seed": 3,
+   "yalniz_A_dogru": 12,
+   "yalniz_B_dogru": 0,
+   "p": 0.00048828125
+  },
+  {
+   "deney": "D3",
+   "A": "resnet18_imagenet",
+   "B": "resnet18_imagenet_dondur",
+   "seed": 4,
+   "yalniz_A_dogru": 11,
+   "yalniz_B_dogru": 0,
+   "p": 0.0009765625
+  },
+  {
+   "deney": "D3",
+   "A": "efficientnet_b0_imagenet",
+   "B": "efficientnet_b0_imagenet_dondur",
+   "seed": 0,
+   "yalniz_A_dogru": 8,
+   "yalniz_B_dogru": 3,
+   "p": 0.2265625
+  },
+  {
+   "deney": "D3",
+   "A": "efficientnet_b0_imagenet",
+   "B": "efficientnet_b0_imagenet_dondur",
+   "seed": 1,
+   "yalniz_A_dogru": 8,
+   "yalniz_B_dogru": 3,
+   "p": 0.2265625
+  },
+  {
+   "deney": "D3",
+   "A": "efficientnet_b0_imagenet",
+   "B": "efficientnet_b0_imagenet_dondur",
+   "seed": 2,
+   "yalniz_A_dogru": 8,
+   "yalniz_B_dogru": 0,
+   "p": 0.0078125
+  },
+  {
+   "deney": "D3",
+   "A": "efficientnet_b0_imagenet",
+   "B": "efficientnet_b0_imagenet_dondur",
+   "seed": 3,
+   "yalniz_A_dogru": 6,
+   "yalniz_B_dogru": 1,
+   "p": 0.125
+  },
+  {
+   "deney": "D3",
+   "A": "efficientnet_b0_imagenet",
+   "B": "efficientnet_b0_imagenet_dondur",
+   "seed": 4,
+   "yalniz_A_dogru": 7,
+   "yalniz_B_dogru": 1,
+   "p": 0.0703125
+  },
+  {
+   "deney": "D4",
+   "A": "resnet18_imagenet",
+   "B": "resnet18_imagenet_artirmasiz",
+   "seed": 0,
+   "yalniz_A_dogru": 1,
+   "yalniz_B_dogru": 2,
+   "p": 1.0
+  },
+  {
+   "deney": "D4",
+   "A": "resnet18_imagenet",
+   "B": "resnet18_imagenet_artirmasiz",
+   "seed": 1,
+   "yalniz_A_dogru": 1,
+   "yalniz_B_dogru": 1,
+   "p": 1.0
+  },
+  {
+   "deney": "D4",
+   "A": "resnet18_imagenet",
+   "B": "resnet18_imagenet_artirmasiz",
+   "seed": 2,
+   "yalniz_A_dogru": 1,
+   "yalniz_B_dogru": 0,
+   "p": 1.0
+  },
+  {
+   "deney": "D4",
+   "A": "resnet18_imagenet",
+   "B": "resnet18_imagenet_artirmasiz",
+   "seed": 3,
+   "yalniz_A_dogru": 0,
+   "yalniz_B_dogru": 0,
+   "p": 1.0
+  },
+  {
+   "deney": "D4",
+   "A": "resnet18_imagenet",
+   "B": "resnet18_imagenet_artirmasiz",
+   "seed": 4,
+   "yalniz_A_dogru": 0,
+   "yalniz_B_dogru": 0,
+   "p": 1.0
+  },
+  {
+   "deney": "D6",
+   "A": "resnet18_imagenet_guclu",
+   "B": "resnet18_imagenet",
+   "seed": 0,
+   "yalniz_A_dogru": 2,
+   "yalniz_B_dogru": 1,
+   "p": 1.0
+  },
+  {
+   "deney": "D6",
+   "A": "resnet18_imagenet_guclu",
+   "B": "resnet18_imagenet",
+   "seed": 1,
+   "yalniz_A_dogru": 1,
+   "yalniz_B_dogru": 0,
+   "p": 1.0
+  },
+  {
+   "deney": "D6",
+   "A": "resnet18_imagenet_guclu",
+   "B": "resnet18_imagenet",
+   "seed": 2,
+   "yalniz_A_dogru": 0,
+   "yalniz_B_dogru": 1,
+   "p": 1.0
+  },
+  {
+   "deney": "D6",
+   "A": "resnet18_imagenet_guclu",
+   "B": "resnet18_imagenet",
+   "seed": 3,
+   "yalniz_A_dogru": 0,
+   "yalniz_B_dogru": 1,
+   "p": 1.0
+  },
+  {
+   "deney": "D6",
+   "A": "resnet18_imagenet_guclu",
+   "B": "resnet18_imagenet",
+   "seed": 4,
+   "yalniz_A_dogru": 0,
+   "yalniz_B_dogru": 1,
+   "p": 1.0
+  },
+  {
+   "deney": "D6",
+   "A": "efficientnet_b0_imagenet_guclu",
+   "B": "efficientnet_b0_imagenet",
+   "seed": 0,
+   "yalniz_A_dogru": 3,
+   "yalniz_B_dogru": 0,
+   "p": 0.25
+  },
+  {
+   "deney": "D6",
+   "A": "efficientnet_b0_imagenet_guclu",
+   "B": "efficientnet_b0_imagenet",
+   "seed": 1,
+   "yalniz_A_dogru": 5,
+   "yalniz_B_dogru": 0,
+   "p": 0.0625
+  },
+  {
+   "deney": "D6",
+   "A": "efficientnet_b0_imagenet_guclu",
+   "B": "efficientnet_b0_imagenet",
+   "seed": 2,
+   "yalniz_A_dogru": 0,
+   "yalniz_B_dogru": 1,
+   "p": 1.0
+  },
+  {
+   "deney": "D6",
+   "A": "efficientnet_b0_imagenet_guclu",
+   "B": "efficientnet_b0_imagenet",
+   "seed": 3,
+   "yalniz_A_dogru": 2,
+   "yalniz_B_dogru": 0,
+   "p": 0.5
+  },
+  {
+   "deney": "D6",
+   "A": "efficientnet_b0_imagenet_guclu",
+   "B": "efficientnet_b0_imagenet",
+   "seed": 4,
+   "yalniz_A_dogru": 1,
+   "yalniz_B_dogru": 0,
+   "p": 1.0
+  }
+ ],
+ "hog_svm_test_tahmin": [
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  2,
+  2,
+  2,
+  2,
+  2,
+  2,
+  2,
+  0,
+  3,
+  5,
+  5,
+  2,
+  2,
+  2,
+  2,
+  2,
+  2,
+  2,
+  2,
+  2,
+  2,
+  2,
+  2,
+  2,
+  2,
+  2,
+  2,
+  2,
+  5,
+  2,
+  0,
+  0,
+  2,
+  2,
+  2,
+  0,
+  3,
+  3,
+  3,
+  3,
+  3,
+  3,
+  3,
+  5,
+  2,
+  3,
+  3,
+  3,
+  3,
+  2,
+  2,
+  3,
+  3,
+  3,
+  3,
+  3,
+  3,
+  3,
+  3,
+  2,
+  3,
+  1,
+  3,
+  3,
+  3,
+  3,
+  3,
+  3,
+  3,
+  3,
+  3,
+  3,
+  1,
+  3,
+  4,
+  4,
+  4,
+  4,
+  4,
+  4,
+  4,
+  4,
+  4,
+  4,
+  4,
+  4,
+  4,
+  4,
+  4,
+  4,
+  4,
+  4,
+  4,
+  4,
+  4,
+  4,
+  4,
+  4,
+  4,
+  4,
+  4,
+  4,
+  4,
+  4,
+  4,
+  4,
+  4,
+  4,
+  4,
+  4,
+  5,
+  5,
+  5,
+  5,
+  5,
+  5,
+  5,
+  5,
+  5,
+  5,
+  5,
+  5,
+  5,
+  5,
+  5,
+  5,
+  5,
+  1,
+  5,
+  5,
+  5,
+  5,
+  5,
+  5,
+  5,
+  5,
+  1,
+  5,
+  5,
+  5,
+  3,
+  1,
+  5,
+  4,
+  5,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  5,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  2,
+  0,
+  2,
+  2,
+  2,
+  2,
+  2,
+  2,
+  5,
+  3,
+  3,
+  3,
+  5,
+  3,
+  3,
+  3,
+  4,
+  4,
+  4,
+  4,
+  4,
+  4,
+  4,
+  4,
+  4,
+  5,
+  5,
+  5,
+  5,
+  5,
+  5,
+  5,
+  5,
+  5,
+  5
+ ]
+}

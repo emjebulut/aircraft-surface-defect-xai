@@ -1,0 +1,34 @@
+# Veri setleri (lisansları gereği ve boyut nedeniyle depoya konmaz; indirme talimatı README'de)
+veri/*
+!veri/README.md
+
+# Eğitilmiş model ağırlıkları ve deney çıktıları
+*.pt
+*.pth
+*.ckpt
+wandb/
+runs/
+
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# Office geçici dosyaları
+~$*
+
+# Ders içi çalışma notları ve belgeler (yerelde tutulur, depoya konmaz)
+notlar/
+belgeler/
+PROJE_NOTLARI.md
+.claude/
+
+# Kişisel bilgi içeren teslim dosyaları (üreticileri depoda; çıktılar yerelde kalır)
+ogrenci_no.json
+rapor/*.docx
+oneri_formu/*.docx
+sunum/*.pptx
+sunum/*.pdf
+sunum/konusma_metni.md
