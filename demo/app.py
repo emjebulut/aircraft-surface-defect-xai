@@ -35,11 +35,12 @@ _yuklu = {}
 
 def model_getir(ad):
     if ad not in _yuklu:
-        m, init, onek = MODELLER[ad]
-        kosular = [json.loads(p.read_text(encoding="utf-8")) for p in DENEY.glob(f"{onek}_s*.json")]
+        m, _, onek = MODELLER[ad]
+        kosular = [json.loads(p.read_text(encoding="utf-8")) for p in sorted(DENEY.glob(f"{onek}_s*.json"))]
         en_iyi = max(kosular, key=lambda r: r["dogrulama_macroF1"])
-        net = model_kur(m, init).to(CIHAZ)
-        net.load_state_dict(torch.load(AGIRLIK / f"{en_iyi['ad']}.pt", weights_only=True)); net.eval()
+        net = model_kur(m, "scratch").to(CIHAZ)  # ağırlıklar aşağıda yükleniyor; ImageNet indirmesine gerek yok
+        net.load_state_dict(torch.load(AGIRLIK / f"{en_iyi['ad']}.pt", map_location=CIHAZ, weights_only=True))
+        net.eval()
         _yuklu[ad] = (net, m, en_iyi)
     return _yuklu[ad]
 
