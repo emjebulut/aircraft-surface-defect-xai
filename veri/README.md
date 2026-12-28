@@ -20,3 +20,9 @@ Bilinen sorunlar (bizim tespitimiz): `crazing_240.jpg` için XML yok; `patches_1
 Roboflow Universe: https://universe.roboflow.com/ddiisc/aircraft_skin_defects (CC BY 4.0)
 
 Sürüm v21, Pascal VOC formatında indirilir. Beklenen yapı: `veri/ucak/v21/{train,valid,test}/*.jpg + *.xml`
+
+## Aircraft Skin Defects, ek fotoğraflar (D9)
+
+Roboflow Universe: https://universe.roboflow.com/dibya-dillip/aircraft-skin-defects-new-dataset (CC BY 4.0)
+
+Sürüm v1, Pascal VOC formatında indirilir ve `veri/ucak/ek_v1/` altına açılır. Yalnızca eğitime eklenir.

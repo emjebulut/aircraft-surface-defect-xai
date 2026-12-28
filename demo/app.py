@@ -66,7 +66,7 @@ def calistir(goruntu, model_ad, yontem_ad, sigma=0.0):
     yontem = {"Grad-CAM": GradCAM, "LayerCAM": LayerCAM}[yontem_ad]
     harita = yontem(model=net, target_layers=[hedef_katman(net, m)])(input_tensor=x,
                                                                        targets=[ClassifierOutputTarget(tahmin)])[0]
-    arka = np.asarray(img.resize((224, 224)), dtype=np.float32) / 255
+    arka = np.asarray(img.resize((x.shape[3], x.shape[2])), dtype=np.float32) / 255  # kare olmayan görüntüde de ısı haritasıyla aynı boyut
     ust = show_cam_on_image(arka, harita, use_rgb=True, image_weight=0.55)
     etiketler = {TR[s]: float(p) for s, p in zip(SINIFLAR, olas)}
     not_ = (f"**Tahmin:** {TR[SINIFLAR[tahmin]]} (%{100 * olas[tahmin]:.1f})  \n"
@@ -82,8 +82,8 @@ ornekler = [[r.yol, "ResNet18", "Grad-CAM", 0.0] for s in SINIFLAR
 # Sunumdaki iki bulgu için hazır örnekler: inclusion'da SimpleCNN arka plana bakıyor; σ=0,03'te EfficientNet çöküyor
 _inc = df[(df.bolum == "test") & (df.sinif == "inclusion")].iloc[0].yol
 _scr = df[(df.bolum == "test") & (df.sinif == "rolled-in_scale")].iloc[0].yol  # gürültüde "pitted surface" deniyor
-ornekler += [[_inc, "SimpleCNN", "Grad-CAM", 0.0], [_scr, "EfficientNet-B0", "Grad-CAM", 0.03],
-             [_scr, "EfficientNet-B0 +gürültü art.", "Grad-CAM", 0.03]]
+ornekler = [[_inc, "SimpleCNN", "Grad-CAM", 0.0], [_scr, "EfficientNet-B0", "Grad-CAM", 0.03],
+            [_scr, "EfficientNet-B0 +gürültü art.", "Grad-CAM", 0.03]] + ornekler  # sunumda gösterilenler en başta
 
 with gr.Blocks(title="Yüzey Kusuru Tespiti") as demo:
     gr.Markdown("## Metal Yüzey Kusuru Sınıflandırma ve Açıklama\nYMÜ425 Grup 8 · NEU-DET üzerinde eğitilmiş modeller")
@@ -100,7 +100,7 @@ with gr.Blocks(title="Yüzey Kusuru Tespiti") as demo:
             bilgi = gr.Markdown()
     dugme.click(calistir, [giris, model_sec, yontem_sec, sigma_sec], [olasilik, isi, bilgi])
     gr.Examples(ornekler, [giris, model_sec, yontem_sec, sigma_sec],
-                label="Test kümesinden örnekler (her sınıftan bir + son üçü: inclusion/SimpleCNN, σ=0,03 gürültü)")
+                label="Test kümesinden örnekler (ilk üçü: inclusion/SimpleCNN, σ=0,03 gürültü; sonra her sınıftan bir)")
 
 if __name__ == "__main__":
     import sys

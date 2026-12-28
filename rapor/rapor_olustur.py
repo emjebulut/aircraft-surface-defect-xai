@@ -41,6 +41,9 @@ EDA = yukle(S / "eda" / "eda_rapor.json")
 UC = yukle(S / "ucak" / "ozet.json")
 XAI = yukle(S / "xai" / "xai_sonuclari.json")
 SAG = yukle(S / "saglamlik" / "saglamlik.json")
+ODAK = yukle(S / "odakli" / "test_resnet18_lam0.3.json")  # D8
+ODAK_K = yukle(S / "odakli" / "kontrol.json")
+EK = yukle(S / "ucak" / "ek_veri" / "ozet.json")  # D9
 
 YAZI = "Arial"
 SIYAH, SIYAH_HEX = RGBColor(0, 0, 0), "000000"
@@ -78,6 +81,22 @@ def sag(k, kosul):
     return float(np.mean(SAG[k][kosul]))
 
 
+def odak(tur, *yol):
+    """D8 ile aynı tohumlu D1 modelleri: beş tohumun ortalaması ve standart sapması."""
+    r = []
+    for x in ODAK:
+        if x["tur"] == tur:
+            for k in yol:
+                x = x[k]
+            r.append(x)
+    return float(np.mean(r)), float(np.std(r, ddof=1))
+
+
+def os_(tur, *yol, n=3):
+    m, s = odak(tur, *yol)
+    return f"{v(m, n)} ± {v(s, n)}"
+
+
 SANS = float(np.mean([x["sans"] for x in XAI]))
 UO = UC["ozet"]
 
@@ -92,7 +111,7 @@ def fark_ga(a, b):
 
 UM = {(t["A"], t["B"]): t for t in UC["mcnemar"]}
 
-# ------------------------------------------------------------------ kaynaklar (tamamı doğrulandı; öneri formundakiler + 2 yeni)
+# ------------------------------------------------------------------ kaynaklar (tamamı doğrulandı; hepsi 2020 ve sonrası, 2025–2026 taraması Aralık 2026)
 KAYNAK = {
     "avdelidis": 'N. P. Avdelidis, A. Tsourdos, P. Lafiosca, R. Plaster, A. Plaster, and M. Droznika, "Defects recognition algorithm development from visual UAV inspections," Sensors, vol. 22, no. 13, Art. no. 4682, 2022, doi: 10.3390/s22134682.',
     "plastropoulos": 'A. Plastropoulos et al., "Aircraft skin machine learning-based defect detection and size estimation in visual inspections," Technologies, vol. 12, no. 9, Art. no. 158, 2024, doi: 10.3390/technologies12090158.',
@@ -117,6 +136,20 @@ KAYNAK = {
     "wightman": 'R. Wightman, H. Touvron, and H. Jégou, "ResNet strikes back: An improved training procedure in timm," in NeurIPS 2021 Workshop on ImageNet: Past, Present, and Future, 2021, arXiv:2110.00476.',
     "efficientnetv2": 'M. Tan and Q. V. Le, "EfficientNetV2: Smaller models and faster training," in Proc. 38th Int. Conf. Machine Learning (ICML), PMLR, vol. 139, 2021, pp. 10096–10106.',
     "rainio": 'O. Rainio, J. Teuho, and R. Klén, "Evaluation metrics and statistical tests for machine learning," Scientific Reports, vol. 14, Art. no. 6086, 2024, doi: 10.1038/s41598-024-56706-x.',
+    "suvittawat": 'N. Suvittawat et al., "Advances in aircraft skin defect detection using computer vision: A survey and comparison of YOLOv9 and RT-DETR performance," Aerospace, vol. 12, no. 4, Art. no. 356, 2025, doi: 10.3390/aerospace12040356.',
+    "ishak": 'F. Ishak, M. Awad, and F. Awwad, "Recent advances in deep learning for aircraft surface defect detection: A comprehensive survey," Engineering Research Express, vol. 8, no. 16, Art. no. 162201, 2026, doi: 10.1088/2631-8695/ae94ed.',
+    "hqca": 'S. Jiang, H. Peng, D. Zhang, and Y. Zhu, "A simulation-based hybrid quantum-classical channel attention network for reliable aircraft skin defect recognition," Technologies, vol. 14, no. 6, Art. no. 361, 2026, doi: 10.3390/technologies14060361.',
+    "wen2026": 'X. Wen, Z. Yu, Y. He, Z. Wang, X. Chen, and K. Song, "Deep learning-based steel surface defect detection: A survey," Coatings, vol. 16, no. 9, Art. no. 1040, 2026, doi: 10.3390/coatings16091040.',
+    "gungor": 'M. A. Gungor, "Performance evaluation and misclassification distribution analysis of pre-trained lightweight CNN models for hot-rolled steel strip surface defect classification under degraded imaging conditions," Applied Sciences, vol. 15, no. 18, Art. no. 10176, 2025, doi: 10.3390/app151810176.',
+    "sharma": 'N. Sharma et al., "Robustness-aware transfer learning for steel surface defect classification under visual perturbations," Engineering, Technology & Applied Science Research, vol. 16, no. 5, pp. 39061–39067, 2026, doi: 10.48084/etasr.20357.',
+    "dudeja": 'T. Dudeja and P. Sharma, "Geometry-aware localization evaluation of grad-CAM for wafer map defect classification," Scientific Reports, vol. 16, Art. no. 23691, 2026, doi: 10.1038/s41598-026-52885-x.',
+    "nurdiyanto": 'H. Nurdiyanto and N. A. S. Domingues, "Do saliency maps find the defect? A ground-truth evaluation of explainable AI for safety-critical magnetic tile inspection," Journal of Artificial Intelligence, Machine Learning and Neural Network, pp. 56–72, 2026, doi: 10.55529/jaimlnn.62.56.72.',
+    "rao": 'S. Rao, M. Böhle, A. Parchami-Araghi, and B. Schiele, "Studying how to efficiently and effectively guide models with explanations," in Proc. IEEE/CVF Int. Conf. Computer Vision (ICCV), 2023, pp. 1922–1933.',
+    "gao": 'Y. Gao, S. Gu, J. Jiang, S. R. Hong, D. Yu, and L. Zhao, "Going beyond XAI: A systematic survey for explanation-guided learning," ACM Computing Surveys, vol. 56, no. 7, pp. 1–39, 2024, doi: 10.1145/3644073.',
+    "dembinsky": 'D. Dembinsky, A. Lucieri, and A. Dengel, "Right for the wrong reasons? Evaluating plausibility and behavioral change in explanation-guided learning," arXiv preprint arXiv:2611.14134, 2026.',
+    "compton": 'R. Compton, L. Zhang, A. Puli, and R. Ranganath, "When more is less: Incorporating additional datasets can hurt performance by introducing spurious correlations," in Proc. 8th Machine Learning for Healthcare Conf., PMLR, vol. 219, 2023, pp. 110–127.',
+    "shen": 'J. H. Shen, I. D. Raji, and I. Y. Chen, "The data addition dilemma," in Proc. 9th Machine Learning for Healthcare Conf., PMLR, vol. 252, 2024.',
+    "roboflow_ek": 'dibya-dillip, "aircraft-skin-defects-new-dataset," Roboflow Universe, veri seti (sürüm 1), CC BY 4.0, erişim: Aralık 2026. [Online]. Available: https://universe.roboflow.com/dibya-dillip/aircraft-skin-defects-new-dataset',
 }
 SIRA = []
 
@@ -345,17 +378,20 @@ OZET = (
     "HOG+SVM, sıfırdan eğitilen basit bir ağ, ResNet18 ve EfficientNet-B0 beşer farklı tohumla eğitilmiştir. ImageNet ile "
     f"önceden eğitilmiş ResNet18 test kümesinde {v(ort('resnet18_imagenet'))} macro-F1 değerine ulaşmış ve HOG+SVM'yi "
     f"({v(OZ['hog_svm']['test_macroF1'][0])}) bütün tohumlarda anlamlı biçimde geçmiştir. Grad-CAM ısı haritaları, "
-    "eğitimde hiç kullanılmayan kusur kutularıyla isabet oranı, kutu içi enerji ve IoU ölçütleri üzerinden "
+    "bu modellerin eğitiminde kullanılmayan kusur kutularıyla isabet oranı, kutu içi enerji ve IoU ölçütleri üzerinden "
     "karşılaştırılmıştır. Sınıflandırma başarısı ile açıklama kalitesinin aynı sıralamayı izlemediği görülmüştür: "
     f"EfficientNet-B0'ın isabet oranı {yz(xai('efficientnet_b0', 'Grad-CAM', 'conv_head'))} ile şans düzeyine "
     f"({yz(SANS)}) yakın kalmış, sıfırdan eğitilen ağ ise inclusion sınıfında çoğunlukla arka plana odaklanmıştır. "
+    f"Kutuların eğitime ek kayıp terimi olarak verildiği ResNet18'de isabet oranı {yz(odak('D1', 'gradcam', 'isabet')[0])} "
+    f"düzeyinden {yz(odak('D8', 'gradcam', 'isabet')[0])} düzeyine çıkmış, sınıflandırma başarısı korunmuştur. "
     "Sağlamlık testinde hafif Gauss gürültüsü bile modellerin başarısını büyük ölçüde düşürmüş; eğitime gürültü ve "
     "bulanıklık artırması eklendiğinde temiz görüntülerdeki başarı korunurken gürültülü görüntülerde macro-F1 "
     f"{v(sag('efficientnet_b0_imagenet', 'gurultu|0.03'))} düzeyinden {v(sag('efficientnet_b0_imagenet_guclu', 'gurultu|0.03'))} "
     "düzeyine yükselmiştir. Son olarak NEU-DET üzerinde öğrenilen temsillerin uçak gövdesi kusurlarına aktarımı, kaynak "
     "fotoğrafa göre gruplanmış beş katlı çapraz doğrulamayla incelenmiştir. Çelik kusurlarında ince ayar yapılmış "
     "modelden başlamak, doğrudan ImageNet ağırlıklarından başlamaya göre bir yarar sağlamamış, az veri koşulunda "
-    "başarıyı anlamlı biçimde düşürmüştür. Çalışmanın kodu, sonuçları ve canlı demo uygulaması yeniden üretilebilir "
+    "başarıyı anlamlı biçimde düşürmüştür. Başka kaynaktan 1115 fotoğraf eklemek de uçak verisinde ölçülebilir bir kazanç "
+    "getirmemiştir. Çalışmanın kodu, sonuçları ve canlı demo uygulaması yeniden üretilebilir "
     "biçimde paylaşılmıştır."
 )
 R.p(OZET)
@@ -368,13 +404,15 @@ R.p("Visual inspection of aircraft skin is slow and depends on inspector experie
     "defect region. On a leakage-free split of the six-class NEU-DET dataset, HOG+SVM, a small CNN trained from scratch, "
     "ResNet18 and EfficientNet-B0 were each trained with five seeds. ImageNet-pretrained ResNet18 reached a test macro-F1 "
     f"of {ort('resnet18_imagenet'):.3f} and significantly outperformed HOG+SVM ({OZ['hog_svm']['test_macroF1'][0]:.3f}) on "
-    "every seed (McNemar). Grad-CAM maps were scored against bounding boxes that were never used for training. "
+    "every seed (McNemar). Grad-CAM maps were scored against bounding boxes that were not used to train these models. "
     "Classification accuracy and explanation quality did not rank the models in the same order: EfficientNet-B0 hit the "
     f"defect box in only {100 * xai('efficientnet_b0', 'Grad-CAM', 'conv_head'):.1f}% of test images, close to the "
-    f"{100 * SANS:.1f}% chance level. Mild Gaussian noise collapsed all models; adding noise and blur augmentation restored "
+    f"{100 * SANS:.1f}% chance level. Adding a box-guided loss term to ResNet18 raised its hit rate from "
+    f"{100 * odak('D1', 'gradcam', 'isabet')[0]:.1f}% to {100 * odak('D8', 'gradcam', 'isabet')[0]:.1f}% without losing "
+    "accuracy. Mild Gaussian noise collapsed all models; adding noise and blur augmentation restored "
     "robustness without hurting clean accuracy. Finally, intermediate fine-tuning on steel defects did not improve "
     "transfer to aircraft skin defects and significantly hurt performance in the low-data regime, compared with starting "
-    "directly from ImageNet.", italik=False)
+    "directly from ImageNet, and adding 1115 aircraft photographs from another source brought no measurable gain.", italik=False)
 R.p("**Keywords:** surface defect classification, CNN, explainable AI, Grad-CAM, transfer learning, robustness",
     hiza=WD_ALIGN_PARAGRAPH.LEFT, once=3)
 R.sayfa_sonu()
@@ -384,9 +422,9 @@ R.bolum("Giriş")
 R.metin("Hava araçlarının güvenli işletimi, gövde ve kanat yüzeylerinin düzenli olarak muayene edilmesine dayanır. Bakım "
         "hangarlarında bu muayene büyük ölçüde gözle yapılmakta; süreç zaman alıcı, maliyetli ve sonucu denetçinin deneyimine "
         "bağlıdır [@avdelidis]. İnsansız hava araçlarıyla görüntü toplanıp evrişimsel sinir ağlarıyla (CNN) kusur tanınması bu "
-        "nedenle son yıllarda yoğun ilgi görmektedir [@avdelidis,plastropoulos,brandoli]. Ancak bu çalışmalarda kullanılan uçak "
+        "nedenle son yıllarda yoğun ilgi görmektedir [@avdelidis,plastropoulos,brandoli,suvittawat,ishak]. Ancak bu çalışmalarda kullanılan uçak "
         "verilerinin çoğu kamuya açık değildir ve az sayıda görüntüden oluşur. Kamuya açık ve kutu etiketli endüstriyel metal yüzey "
-        "veri setleri ise bu alandaki yöntemlerin denetlenebilir biçimde geliştirilmesine imkân verir [@wen,he_det].")
+        "veri setleri ise bu alandaki yöntemlerin denetlenebilir biçimde geliştirilmesine imkân verir [@wen,wen2026,he_det].")
 R.metin("Metal yüzey kusuru sınıflandırmasında CNN'lerle çok yüksek doğruluklar raporlanmaktadır [@fu,aboulhosn]. Fakat yüksek "
         "doğruluk, modelin kararını kusurun kendisine dayandırdığını göstermez. Derin ağlar arka plan dokusu veya genel parlaklık "
         "gibi görevle ilgisiz ipuçlarından da yararlanabilir; bu tür sahte ilişkiler yeni koşullara genellemeyi bozar "
@@ -402,12 +440,15 @@ R.p("Çalışmanın katkıları şöyle özetlenebilir:", girinti=True, sonra=3)
 R.madde("NEU-DET'te kümeler arasına dağılmış kopya görüntüler tespit edilip giderilmiş, tüm modeller aynı sızıntısız bölme "
         "üzerinde beşer tohumla eğitilip McNemar testiyle karşılaştırılmıştır (toplam "
         f"{T['sayilar']['n_kosu_neu']} eğitim koşusu).")
-R.madde("Grad-CAM ve LayerCAM haritaları, eğitimde kullanılmayan kusur kutularıyla üç ölçüt ve şans düzeyine göre nicel olarak "
+R.madde("Grad-CAM ve LayerCAM haritaları, bu modellerin eğitiminde kullanılmayan kusur kutularıyla üç ölçüt ve şans düzeyine göre nicel olarak "
         "değerlendirilmiş; hedef katman seçiminin etkisi ayrıca sınanmıştır.")
+R.madde("Ölçülen açıklama zayıflığına karşı kusur kutuları eğitime ek kayıp terimi olarak verilmiş ve isabet oranı "
+        f"{yz(odak('D1', 'gradcam', 'isabet')[0])} düzeyinden {yz(odak('D8', 'gradcam', 'isabet')[0])} düzeyine çıkarılmıştır.")
 R.madde("Gürültü, bulanıklık ve parlaklık değişimine karşı sağlamlık ölçülmüş ve bulunan zayıflık hedefli veri artırmayla "
         "giderilmiştir.")
 R.madde("Çelik kusurlarından uçak gövdesi kusurlarına aktarım, fotoğraf düzeyinde gruplanmış çapraz doğrulamayla "
-        f"{T['sayilar']['n_kosu_ucak']} koşuda incelenmiştir.")
+        f"{T['sayilar']['n_kosu_ucak']} koşuda incelenmiş; başka kaynaktan fotoğraf eklemenin "
+        "etkisi ayrıca ölçülmüştür.")
 R.madde("Görüntü yüklendiğinde sınıf, olasılıklar ve ısı haritası gösteren bir web arayüzü geliştirilmiştir.")
 
 # ================================================================== 2. İLGİLİ ÇALIŞMALAR
@@ -415,29 +456,47 @@ R.bolum("İlgili Çalışmalar")
 R.metin("**Uçak yüzeyi muayenesi.** Avdelidis vd. [@avdelidis] bakım hangarında İHA ile topladıkları görüntülerde önceden "
         "eğitilmiş CNN'leri yeniden eğitmiş ve kusur tanımada %81,82 doğruluk elde etmiştir. Plastropoulos vd. "
         "[@plastropoulos] gövde görüntülerinde kusur tespitiyle birlikte boyut tahmini yapmış, Brandoli vd. [@brandoli] ise az "
-        "veriyle korozyon tespitinde transfer öğrenmenin yararını göstermiştir. Bu çalışmaların ortak sınırlılığı verilerin "
-        "kamuya kapalı olması ve kararların açıklanmamasıdır.")
+        "veriyle korozyon tespitinde transfer öğrenmenin yararını göstermiştir. Suvittawat vd. [@suvittawat] alanı "
+        "derledikten sonra kullanım dışı bir uçaktan İHA ile topladıkları görüntülerde YOLOv9 ve RT-DETR modellerini "
+        "karşılaştırmış, ikisinde de 0,70–0,75 mAP50 elde etmiştir. Jiang vd. [@hqca] ResNet18 gövdesine eklenen bir kanal "
+        "dikkat modülüyle altı sınıflı uçak yüzeyi verisinde %97,93 doğruluk bildirmiş, gürültü testi ve Grad-CAM "
+        "görselleri de sunmuştur. Ishak vd. [@ishak] ise 2019–2026 çalışmalarını tarayarak veri kalitesi, farklı gövdelere "
+        "genelleme, aydınlatmaya karşı sağlamlık ve yeniden üretilebilirliği alanın süregelen sorunları olarak sıralamıştır.")
 R.metin("**Metal yüzey kusurları.** NEU veri seti [@he_det] bu alanın en çok kullanılan kamuya açık veri setidir ve üzerinde "
-        "klasik öznitelik tabanlı yöntemlerden derin ağlara kadar geniş bir yöntem yelpazesi çalışılmıştır [@wen]. Fu vd. "
+        "klasik öznitelik tabanlı yöntemlerden derin ağlara kadar geniş bir yöntem yelpazesi çalışılmıştır [@wen,wen2026]. Fu vd. "
         "[@fu] çok ölçekli havuzlamalı bir CNN ile yüksek doğruluk elde etmiş ve sınıf aktivasyon haritalarıyla kusur "
         "bölgelerini göstermiştir. Aboulhosn vd. [@aboulhosn] çelik kusurlarında CNN'leri açıklanabilir YZ yöntemleriyle "
         "birlikte kullanmıştır. Her iki çalışmada da açıklamalar örnek görüntüler üzerinden nitel olarak incelenmiştir.")
 R.metin("**Açıklamaların değerlendirilmesi.** Nauta vd. [@nauta] XAI çalışmalarının önemli bir kısmının açıklamaları yalnızca "
         "örneklerle değerlendirdiğini göstermiştir. Yer gerçeği bulunan veri setlerinde açıklamaların nicel olarak "
         "doğrulanması önerilmekte [@clevrxai] ve isabet oranı (pointing game) gibi yerelleştirme ölçütleri Quantus gibi araç "
-        "setlerinde tanımlanmaktadır [@quantus]. Bu çalışma söz konusu yaklaşımı metal yüzey kusuru alanına uyarlamaktadır.")
+        "setlerinde tanımlanmaktadır [@quantus]. Endüstriyel kusurlarda bu tür nicel denetimler çok yenidir: Dudeja ve Sharma "
+        "[@dudeja] yarı iletken plaka haritalarında Grad-CAM'in kusurla örtüşmesini 0,129 IoU olarak ölçmüş, Nurdiyanto ve "
+        "Domingues [@nurdiyanto] manyetik karolarda en sıcak noktanın görüntülerin yaklaşık %60'ında kusura düştüğünü "
+        "bulmuştur. İncelenen çalışmalar arasında, NEU-DET üzerinde kusur kutularıyla, birden çok mimari ve tohumla ve şans "
+        "düzeyine göre yapılmış bir karşılaştırmaya rastlanmamıştır; bu çalışma bu boşluğu hedeflemektedir.")
+R.metin("**Açıklamayla yönlendirilen eğitim.** Açıklamaları yalnızca ölçmek yerine eğitimde kısıt olarak kullanan yöntemler "
+        "açıklama rehberli öğrenme adıyla derlenmiştir [@gao]. Rao vd. [@rao] pahalı piksel maskeleri yerine sınırlayıcı "
+        "kutularla da modelin yönlendirilebildiğini göstermiştir. Dembinsky vd. [@dembinsky] ise haritanın düzelmesinin tek "
+        "başına karar biçiminin değiştiğini kanıtlamadığını, davranışın ayrıca sınanması gerektiğini bildirmiştir.")
 R.metin("**Transfer öğrenme ve sağlamlık.** ImageNet ile önceden eğitilmiş ağların küçük veri setlerine aktarılması yaygın bir "
         "uygulamadır [@zhuang]. Kaynak ve hedef alanlar yeterince benzer olmadığında aktarımın başarıyı düşürebildiği "
         "(negatif aktarım) da bilinmektedir [@negtransfer]. Görüntü sınıflandırıcıların gürültü ve bulanıklık gibi yaygın "
-        "bozulmalara karşı kırılgan olduğu ve bunun veri artırmayla azaltılabileceği gösterilmiştir [@corruption,mumuni].")
+        "bozulmalara karşı kırılgan olduğu ve bunun veri artırmayla azaltılabileceği gösterilmiştir [@corruption,mumuni]. Çelik "
+        "kusurlarında Gungor [@gungor] ve Sharma vd. [@sharma] önceden eğitilmiş ağları gürültü, bulanıklık ve aydınlatma "
+        "değişimi altında karşılaştırmış; ikinci çalışma, yalnızca temiz test başarısının modelin uygunluğunu olduğundan iyi "
+        "gösterebileceğini vurgulamıştır. Başka kaynaktan veri eklemenin her zaman yararlı olmadığı da bilinmektedir: Compton "
+        "vd. [@compton] göğüs röntgeni deneylerinin %43'ünde ikinci bir hastanenin verisini eklemenin en kötü grup başarısını "
+        "düşürdüğünü, Shen vd. [@shen] ise veri miktarının kazancı ile dağılım kaymasının zararı arasında bir ödünleşme "
+        "olduğunu göstermiştir.")
 
 # ================================================================== 3. VERİ
 R.bolum("Veri Setleri ve Ön İşleme")
 R.alt("NEU-DET")
 R.metin("NEU-DET [@he_det], sıcak haddelenmiş çelik şerit yüzeylerinden alınmış 200×200 piksel boyutunda 1800 gri düzey "
         "görüntü içerir. Altı sınıfın her birinde 300 görüntü bulunur ve her görüntüdeki kusurlar sınırlayıcı kutularla "
-        "işaretlenmiştir (Şekil 1). Bu çalışmada kutular sınıflandırma eğitiminde kullanılmamış, yalnızca açıklama "
-        "haritalarını doğrulamak için ayrılmıştır.")
+        "işaretlenmiştir (Şekil 1). D1–D7 deneylerinde kutular eğitimde kullanılmamış, yalnızca açıklama haritalarını "
+        "doğrulamak için ayrılmıştır; yalnızca D8 deneyinde eğitim görüntülerinin kutuları eğitime verilmiştir.")
 R.sekil("sekil01_neu_ornekler.png", "NEU-DET sınıflarından örnek görüntüler. Turuncu çerçeveler kusur kutularını gösterir.")
 R.metin("Veri incelemesinde üç önemli bulgu elde edilmiştir. Birincisi, MD5 özetiyle yapılan kontrolde patches_101 ve "
         "patches_105 görüntülerinin birebir aynı olduğu; ortalama özet (aHash) ve piksel farkıyla yapılan kontrolde ise "
@@ -504,7 +563,8 @@ R.tablo([["Ayar", "Değer"],
         [3.5, 10], "Derin modellerin eğitim ayarları", hiza=["L", "L"], kalin_ilk=True)
 
 R.alt("Deney tasarımı")
-R.metin("Deneyler öneri formunda planlandığı biçimde yürütülmüştür (Tablo 4). D1–D4 sınıflandırma deneyleri ve D6'daki ek "
+R.metin("D1–D7 deneyleri öneri formunda planlandığı biçimde yürütülmüştür (Tablo 4). D8 ve D9, ilk sonuçlar görüldükten "
+        "sonra eklenen keşif amaçlı deneylerdir. D1–D4 sınıflandırma deneyleri ve D6'daki ek "
         "artırma deneyi beşer tohumla tekrarlanmış; böylece her yapılandırma için ortalama ve standart sapma raporlanabilmiştir. "
         "İki yapılandırmanın aynı test görüntülerindeki hataları her tohum için kesin (binom) McNemar testiyle "
         "karşılaştırılmıştır [@rainio]. Bu test, yalnızca birinin doğru sınıflandırdığı örnek sayılarını (b ve c) kullanır ve "
@@ -516,7 +576,9 @@ R.tablo([["Deney", "Bağımsız değişken", "Sabit tutulanlar", "Soru"],
          ["D4 Veri artırma ablasyonu", "Artırma var / yok", "ResNet18, ImageNet", "AS1"],
          ["D5 Açıklama kalitesi", "Yöntem (Grad-CAM, LayerCAM) × model × hedef katman", "D1 modelleri (5 tohum)", "AS2"],
          ["D6 Sağlamlık", "Bozulma türü ve şiddeti; gürültü/bulanıklık artırması", "D1 modelleri", "AS2"],
-         ["D7 Uçak verisine aktarım", "Başlangıç ağırlığı × eğitim verisi miktarı", "ResNet18, çapraz doğrulama katları", "AS3"]],
+         ["D7 Uçak verisine aktarım", "Başlangıç ağırlığı × eğitim verisi miktarı", "ResNet18, çapraz doğrulama katları", "AS3"],
+         ["D8 Kutu rehberli eğitim", "Odak kaybı var / yok (λ doğrulamada seçildi)", "ResNet18, bölme, tohumlar", "AS2"],
+         ["D9 Ek uçak fotoğrafı", "Eğitime eklenen fotoğraf sayısı; eğitim süresi", "ResNet18, D7 doğrulama ve test katları", "AS3"]],
         [3.6, 5.6, 4.2, 1.2], "Deney tasarımı", hiza=["L", "L", "L", "C"], kalin_ilk=True)
 
 R.alt("Açıklamaların nicel değerlendirilmesi")
@@ -539,6 +601,17 @@ R.madde("**IoU:** eşiklenmiş haritanın kutu maskesiyle kesişim/birleşim ora
 R.metin("Bu ölçütler Quantus [@quantus] gibi araç setlerindeki yerelleştirme ölçütleriyle aynı tanımlara sahiptir; "
         "hesaplamanın şeffaf olması için doğrudan uygulanmıştır.")
 
+R.alt("Kutu rehberli eğitim (D8)")
+R.metin("D5'te ölçülen isabet oranını yükseltmek için ResNet18, kayıp fonksiyonuna bir odak terimi eklenerek yeniden "
+        "eğitilmiştir [@rao,gao]:")
+R.denklem("Kayıp = Çapraz entropi + λ · [ −log( Σ L·M / Σ L ) ]", 2)
+R.metin("Burada L gerçek sınıfın layer4 Grad-CAM haritası, M ise eğitim görüntüsünün kutu maskesidir; harita kutunun dışına "
+        "taştıkça ceza artar. λ değeri {0,3; 1; 3} arasından yalnızca doğrulama kümesinde seçilmiştir (λ = 0,3). Test "
+        "görüntülerinin kutuları eğitimde kullanılmamıştır. Haritanın düzelmesi tek başına karar biçiminin değiştiğini "
+        "göstermediğinden [@dembinsky], kusuru görüntünün yarısından azını kaplayan "
+        f"{ODAK_K['n_kucuk']} test görüntüsünde kusur bölgesi ya da kusurun dışı düz griyle kapatılarak doğruluk ayrıca "
+        "ölçülmüştür.")
+
 R.alt("Sağlamlık testi")
 R.metin("Muayene sırasında karşılaşılabilecek kamera koşulları, test görüntülerine üç bozulma uygulanarak taklit edilmiştir "
         "[@corruption]: Gauss gürültüsü (σ = 0,03; 0,06; 0,10, piksel değerleri [0, 1] aralığında), Gauss bulanıklığı "
@@ -559,6 +632,11 @@ R.metin("Aktarım deneyinde ResNet18 üç farklı başlangıçla eğitilmiştir:
         "ağırlıklandırma kullanılmıştır. Küçük alt kümelerde güncelleme sayısı en az 300 olacak şekilde epoch sayısı "
         "artırılmıştır. Her kesit her koşulda tam olarak bir kez test edildiği için koşullar, birleştirilmiş katlar dışı "
         "tahminler üzerinde McNemar testiyle karşılaştırılmıştır.")
+R.metin("D9'da başka bir kaynaktan alınan 1115 uçak fotoğrafı [@roboflow_ek] kullanılmıştır. Kusur kutuları kesilip gri düzeye "
+        "çevrilmiş, ilk veri setindekine benzer uyarlamalı kontrast eşitleme uygulanmış ve elde edilen 1662 kesit yalnızca "
+        "eğitime eklenmiştir; doğrulama ve test katları D7 ile aynıdır. İki veri setinde ortak fotoğraf bulunmadığı dosya "
+        "adı ve algısal özetle (dHash) kontrol edilmiştir. Veri arttıkça güncelleme sayısı da arttığından, ek veri içermeyen "
+        "ama 1115 fotoğraflı koşulla yaklaşık eşit sayıda güncelleme yapan (26 epoch) bir kontrol koşulu eklenmiştir.")
 
 # ================================================================== 5. SONUÇLAR
 R.bolum("Deneysel Sonuçlar")
@@ -650,10 +728,11 @@ R.metin("Tablo 9 ve Şekil 10, bozulmuş test görüntülerindeki başarıyı g�
         "modeller oldukça sağlamdır; HOG+SVM ise ×1,4 parlaklıkta "
         f"{v(sag('hog_svm', 'parlaklik|1.4'))} değerine düşmüştür. Buna karşın gürültü ve bulanıklık bütün modeller için "
         f"yıkıcıdır: σ = 0,03 gibi gözle zor fark edilen bir gürültüde EfficientNet-B0'ın macro-F1 değeri "
-        f"{v(sag('efficientnet_b0_imagenet', 'gurultu|0.03'))} düzeyine, yani rastgele tahmin düzeyine inmiştir. Tahminlerin "
-        "dağılımı incelendiğinde gürültü arttıkça modellerin görüntülerin büyük kısmını pitted_surface sınıfına atadığı "
-        "görülmüştür; σ = 0,10'da tohum 0 ResNet18 modeli 270 test görüntüsünün tamamını bu sınıfa atamıştır. Noktasal "
-        "gürültünün yüzeydeki küçük oyuklara benzemesi bu davranışı açıklamaktadır.")
+        f"{v(sag('efficientnet_b0_imagenet', 'gurultu|0.03'))} düzeyine, yani rastgele tahmin düzeyine inmiştir. Yanlış "
+        "tahminler bütün modellerde aynı sınıfta toplanmamaktadır: beş tohumun toplamında EfficientNet-B0'ın tahminleri "
+        "dağınıktır (σ = 0,03'te en çok scratches, %34), SimpleCNN σ = 0,03'te rolled-in_scale (%48), ResNet18 ise "
+        "σ = 0,10'da pitted_surface (%59) sınıfına kaymaktadır. Ayrıca EfficientNet-B0 σ = 0,03'te yanlış tahminlerinde "
+        "ortalama %94 güven bildirmektedir; yani softmax güveni bu durumda uyarı vermemektedir.")
 R.metin("Bu zayıflığa karşı gürültü ve bulanıklık artırmasıyla yeniden eğitilen modeller (D6) bütün gürültü düzeylerinde ve "
         "hafif-orta bulanıklıkta 0,95'in üzerinde macro-F1 korumuştur (Şekil 10'da kesikli çizgiler). Temiz test kümesindeki "
         f"başarı düşmemiştir (ResNet18 {v(ort('resnet18_imagenet_guclu'))}, EfficientNet-B0 "
@@ -705,6 +784,50 @@ R.tablo(tab("karisiklik_ciftleri"), [6, 5], "D1 derin modellerinde en sık karı
 R.sekil("sekil12_zor_ornekler.png", "En çok koşuda yanlış sınıflandırılan NEU-DET test görüntüleri. Başlıkta gerçek sınıf ve "
         "en sık verilen yanlış tahmin, altta yanlış sınıflandırıldığı koşu sayısı yer alır.", oran=0.9)
 
+R.alt("Kutu rehberli eğitim (D8)")
+R.metin(f"Tablo 12, kutu rehberli eğitimin sonuçlarını göstermektedir. ResNet18'in Grad-CAM isabet oranı "
+        f"{yz(odak('D1', 'gradcam', 'isabet')[0])} düzeyinden {yz(odak('D8', 'gradcam', 'isabet')[0])} düzeyine çıkmış, "
+        "sınıflandırma başarısı düşmemiştir. Eğitimde kullanılmayan LayerCAM ile ölçüldüğünde de benzer bir artış görülmesi, "
+        "kazancın tek bir açıklama yöntemine özgü olmadığını düşündürmektedir. Her sınıfta kutuların en sık bulunduğu noktayı "
+        f"gösteren sabit bir harita yalnızca {yz(ODAK_K['sabit_harita_isabet'])} isabet almaktadır; dolayısıyla sonuç tek başına kutu "
+        "konumlarının ezberlenmesiyle açıklanamaz.")
+R.tablo([["Ölçüt (test)", "D1 ResNet18", "D8 kutu rehberli"],
+         ["Macro-F1", os_("D1", "f1"), os_("D8", "f1")],
+         ["Grad-CAM isabet oranı", os_("D1", "gradcam", "isabet"), os_("D8", "gradcam", "isabet")],
+         ["Grad-CAM kutu içi enerji", os_("D1", "gradcam", "enerji"), os_("D8", "gradcam", "enerji")],
+         ["LayerCAM isabet oranı", os_("D1", "layercam", "isabet"), os_("D8", "layercam", "isabet")],
+         ["Doğruluk, yalnız kusur görünürken", *(f"{v(ODAK_K[k]['yalniz_kusur'][0])} ± {v(ODAK_K[k]['yalniz_kusur'][1])}" for k in ("D1", "D8"))],
+         ["Doğruluk, kusur kapatılınca", *(f"{v(ODAK_K[k]['kusur_gizli'][0])} ± {v(ODAK_K[k]['kusur_gizli'][1])}" for k in ("D1", "D8"))],
+         ["Macro-F1, σ = 0,03 gürültü", os_("D1", "f1_gurultu"), os_("D8", "f1_gurultu")]],
+        [6, 4, 4], f"Kutu rehberli eğitimin etkisi (beş tohum ortalaması ± std; kapatma testi {ODAK_K['n_kucuk']} görüntüde)")
+R.metin(f"Kapatma testi davranışın da kısmen değiştiğini göstermektedir: kusur kapatıldığında doğruluk "
+        f"{yz(ODAK_K['D1']['kusur_gizli'][0])} yerine {yz(ODAK_K['D8']['kusur_gizli'][0])}, yalnız kusur göründüğünde "
+        f"{yz(ODAK_K['D1']['yalniz_kusur'][0])} yerine {yz(ODAK_K['D8']['yalniz_kusur'][0])} olmuştur. Yani model kusura daha "
+        "çok, çevreye daha az dayanmaktadır; ancak kusur kapatıldığında bile tahminlerin yarısından fazlası doğru kaldığından "
+        "çevre dokusunun etkisi tamamen ortadan kalkmamıştır. Gürültüye karşı sağlamlıkta belirgin bir değişim yoktur; bunun "
+        "için D6'daki artırma gerekmektedir. Deney yalnızca ResNet18 ile yapılmıştır.")
+R.sekil("sekil13_odakli.png", "Kutu rehberli eğitimden önce (D1) ve sonra (D8) ResNet18 Grad-CAM haritaları. Yıldız haritanın "
+        "en sıcak noktasıdır: yeşil kutunun içinde, kırmızı dışında.")
+
+R.alt("Ek uçak fotoğraflarının etkisi (D9)")
+R.metin(f"Eğitim fotoğraflarını artırmak uçak verisinde beklenen kazancı sağlamamıştır (Tablo 13). 1115 fotoğraf eklendiğinde "
+        f"macro-F1 pratikte değişmemiş ({v(EK['taban']['macroF1_ort'])} ve {v(EK['ek1115']['macroF1_ort'])}), crack sınıfının duyarlılığı "
+        f"{yz(EK['taban']['duyarlilik']['crack'])} düzeyinden {yz(EK['ek1115']['duyarlilik']['crack'])} düzeyine inmiştir. 200 "
+        "fotoğrafla görülen küçük artış, fotoğraf sayısı büyüdükçe kaybolmaktadır. Buna karşılık ek veri kullanmadan daha uzun "
+        f"eğitmek {v(EK['uzun']['macroF1_ort'])} vermiş ve başlangıç sonucunu beş katın beşinde geçmiştir. Yaklaşık eşit "
+        "güncelleme sayısında ek verili koşul beş katın dördünde bu kontrolün gerisinde kalmıştır.")
+R.tablo([["Koşul", "Eğitim fotoğrafı (ort.)", "Epoch", "Macro-F1", "crack duyarlılığı", "Başlangıcı geçtiği kat"]] +
+        [[ad, f"{EK[k]['n_foto']:.0f}", ep, f"{v(EK[k]['macroF1_ort'])} ± {v(EK[k]['macroF1_std'])}",
+          v(EK[k]["duyarlilik"]["crack"], 2), "–" if k == "taban" else f"{EK[k + '_vs_taban']['kazanan_kat']}/5"]
+         for ad, k, ep in [("Başlangıç (D7, ImageNet)", "taban", 15), ("+200 fotoğraf", "ek200", 15),
+                           ("+400 fotoğraf", "ek400", 15), ("+1115 fotoğraf", "ek1115", 15),
+                           ("Ek veri yok, uzun eğitim", "uzun", 26)]],
+        [4.6, 2.6, 1.4, 3, 2.4, 2.6], "Ek uçak fotoğraflarının ve eğitim süresinin etkisi (ResNet18, D7 ile aynı beş kat)", punto=8)
+R.metin("Bu bulgu, farklı kaynaktan veri eklemenin dağılım kayması nedeniyle yarar sağlamayabileceğini bildiren çalışmalarla "
+        "uyumludur [@compton,shen]. Yeni kesitlerin daha küçük olması ve başka kişilerce etiketlenmesi olası nedenlerdir, ancak "
+        "bu nedenler ayrıca sınanmamıştır. Uzun eğitim tek tohumla ve yalnız ImageNet başlangıcı için denenmiştir; Tablo 10'daki "
+        "başlangıçların adil karşılaştırılabilmesi için ana sonuç olarak 15 epoch'luk değerler korunmuştur.")
+
 R.alt("Demo uygulaması")
 R.metin("Sonuçların uygulamada gösterilebilmesi için Gradio ile bir web arayüzü geliştirilmiştir (demo/app.py). Kullanıcı bir "
         "yüzey görüntüsü yükler, modeli (ResNet18, EfficientNet-B0, SimpleCNN veya gürültü artırmalı EfficientNet-B0) ve "
@@ -735,8 +858,9 @@ R.tablo([["Hedef", "Öneri formundaki ölçüt", "Gerçekleşen", "Durum"],
          ["H-2 Model karşılaştırması", "Macro-F1 ≥ 0,95 ve referansları anlamlı geçme",
           f"{v(ort(r18))}; HOG+SVM'ye karşı 5/5, SimpleCNN'e karşı 3/5 tohum", "Büyük ölçüde sağlandı"],
          ["H-3 Açıklama doğrulaması", "İsabet oranı ≥ %80; enerji > şans (tüm sınıflar)",
-          f"En yüksek isabet {yz(xai('simplecnn', 'Grad-CAM', 'son_conv'))}; bir model-sınıf çiftinde enerji şansın altında",
-          "Sağlanamadı"],
+          f"D1 modellerinde en yüksek isabet {yz(xai('simplecnn', 'Grad-CAM', 'son_conv'))}, bir model-sınıf çiftinde enerji "
+          f"şansın altında; kutu rehberli ResNet18'de (D8) isabet {yz(odak('D8', 'gradcam', 'isabet')[0])}",
+          "Standart eğitimle sağlanamadı; isabet hedefi D8 ile aşıldı"],
          ["H-4 Uçak verisine aktarım", "Farkın %95 güven aralığıyla raporlanması",
           f"Tam veride fark {v(g100[0])} [{v(g100[1])}; {v(g100[2])}]", "Sağlandı (hipotez reddedildi)"],
          ["H-5 Çalışır sistem", "Görüntü başına çıkarım < 1 s", "Gradio arayüzü; ≈ 20–30 ms", "Sağlandı"],
@@ -744,11 +868,14 @@ R.tablo([["Hedef", "Öneri formundaki ölçüt", "Gerçekleşen", "Durum"],
           "Betikler, sabit tohumlar, belirlenimci eğitim; Ek A", "Sağlandı"]],
         [3.2, 4.0, 6.2, 2.4], "Öneri formundaki başarı ölçütlerinin karşılanma durumu", hiza=["L", "L", "L", "C"],
         kalin_ilk=True, punto=8)
-R.metin("H-3'teki %80'lik isabet hedefine ulaşılamaması bu çalışmanın en önemli bulgularından birini yansıtmaktadır. Öneri "
+R.metin("H-3'teki %80'lik isabet hedefine standart eğitimle ulaşılamaması bu çalışmanın en önemli bulgularından birini yansıtmaktadır. Öneri "
         "aşamasında hedef, modellerin kusura baktığı varsayımıyla belirlenmişti. Sonuçlar ise yüksek doğruluğun bu varsayımı "
         "doğrulamadığını göstermiştir. Bu durum, kusur tespiti çalışmalarında açıklama haritalarının yalnızca seçilmiş "
         "örneklerle sunulmasının yanıltıcı olabileceğini göstermektedir [@nauta]. Uygulamada bir muayene sisteminin yalnızca "
-        "doğruluğa göre seçilmesi, kararlarını arka plan dokusuna dayandıran bir modelin seçilmesine yol açabilir.")
+        "doğruluğa göre seçilmesi, kararlarını arka plan dokusuna dayandıran bir modelin seçilmesine yol açabilir. D8, "
+        "kutu etiketi varsa bu sorunun eğitim sırasında büyük ölçüde azaltılabildiğini göstermiştir. Bununla birlikte D8'de "
+        "isabet oranı doğrudan eğitilen hedefe yakın bir ölçüttür ve deney D5 sonuçları görüldükten sonra tasarlanmıştır; bu "
+        "nedenle D8'in başarısı, modellerin kendiliğinden kusura baktığı anlamına gelmez.")
 R.alt("Bulguların yorumu")
 R.metin("**Neden EfficientNet-B0'ın haritaları kusuru daha az gösteriyor?** Katman deneyi, sorunun tek bir katman seçiminden "
         "kaynaklanmadığını göstermiştir. Olası bir açıklama, EfficientNet-B0'ın son katmanlarının 7×7 gibi çok kaba bir uzamsal "
@@ -781,6 +908,8 @@ R.madde("Uçak veri seti küçüktür, üç uçaktan alınmıştır ve sınıfla
         "temsil etmez; sonuçlar başlangıç ağırlıklarının göreli karşılaştırması olarak yorumlanmalıdır.")
 R.madde("Çalışmada yalnızca sınıflandırma yapılmıştır. Gerçek muayenede kusurların konumlarının da bulunması gerekir; bu, "
         "nesne tespiti modelleriyle ele alınabilir.")
+R.madde("D8 yalnızca ResNet18 ile, D9 ise her katta tek tohumla yapılmıştır; bu iki deneyin sonuçları ana deneylerden daha "
+        "temkinli yorumlanmalıdır.")
 
 # ================================================================== 7. SONUÇ
 R.bolum("Sonuç ve Gelecek Çalışmalar")
@@ -789,12 +918,13 @@ R.metin("Bu çalışmada metal yüzey kusurlarının sınıflandırılması içi
         "eğitilmiş ağlar NEU-DET'te neredeyse hatasız sınıflandırma yapmış ve klasik yöntemi açık farkla geçmiştir. Ancak "
         "kusur kutularıyla yapılan nicel değerlendirme, yüksek doğruluğun modelin kusura baktığı anlamına gelmediğini "
         "göstermiştir: en doğru modellerden birinin açıklamaları şans düzeyine yakın kalmış, sıfırdan eğitilen ağ ise bir "
-        "sınıfta arka plana dayanmıştır. Modellerin yaygın kamera bozulmalarına karşı kırılgan olduğu, bu kırılganlığın hedefli "
+        "sınıfta arka plana dayanmıştır. Kusur kutularını eğitime katmak ResNet18'in isabet oranını başarı kaybı olmadan "
+        f"{yz(odak('D8', 'gradcam', 'isabet')[0])} düzeyine çıkarmıştır. Modellerin yaygın kamera bozulmalarına karşı kırılgan olduğu, bu kırılganlığın hedefli "
         "artırmayla temiz başarı kaybı olmadan giderilebildiği gösterilmiştir. Son olarak çelik kusurlarında öğrenilen "
         "temsillerin uçak gövdesi kusurlarına doğrudan aktarılamadığı; az veri koşulunda genel ImageNet ağırlıklarının daha iyi "
-        "bir başlangıç olduğu bulunmuştur.")
-R.metin("Gelecek çalışmalarda (i) açıklama kalitesinin eğitim sırasında bir kısıt olarak kullanılması (örneğin kutu içi "
-        "enerjiyi artıran bir kayıp terimi), (ii) uçak verisinde kesit yerine tam fotoğraflar üzerinde nesne tespiti modellerinin "
+        "bir başlangıç olduğu, başka kaynaktan fotoğraf eklemenin ise ölçülebilir bir kazanç getirmediği bulunmuştur.")
+R.metin("Gelecek çalışmalarda (i) kutu rehberli eğitimin EfficientNet-B0 gibi başka mimarilerde ve gürültü artırmasıyla "
+        "birlikte denenmesi, (ii) uçak verisinde kesit yerine tam fotoğraflar üzerinde nesne tespiti modellerinin "
         "eğitilmesi, (iii) MVTec AD [@mvtec] gibi veri setlerinde yalnızca kusursuz örneklerle eğitilen anomali tespiti "
         "yöntemlerinin denenmesi ve (iv) gerçek muayene koşullarında toplanmış bozulmalarla sağlamlığın sınanması "
         "planlanmaktadır.")
@@ -816,6 +946,10 @@ R.tablo([["Adım", "Komut", "Çıktı"],
          ["Açıklama değerlendirmesi (D5)", "py -3.10 kod/xai_degerlendir.py", "sonuclar/xai/xai_sonuclari.json"],
          ["Sağlamlık ve hata analizi (D6)", "py -3.10 kod/saglamlik.py", "sonuclar/saglamlik/"],
          ["Uçak aktarımı (D7; 55 koşu)", "py -3.10 kod/ucak_aktarim.py", "sonuclar/ucak/ozet.json"],
+         ["Kutu rehberli eğitim (D8; λ seçimi dahil 7 koşu)", "py -3.10 kod/odakli_egitim.py egit | olc; py -3.10 kod/odakli_kontrol.py",
+          "sonuclar/odakli/"],
+         ["Ek uçak fotoğrafı (D9; 20 koşu)", "py -3.10 kod/ucak_ek_veri.py ek1115 uzun ek400 ek200; ardından ozet",
+          "sonuclar/ucak/ek_veri/"],
          ["Tablolar ve şekiller", "py -3.10 kod/rapor_tablolari.py; py -3.10 kod/rapor_sekilleri.py",
           "sonuclar/rapor/, sonuclar/rapor_sekilleri/"],
          ["Rapor", "py -3.10 rapor/rapor_olustur.py", "rapor/YMU425_Grup8_ProjeRaporu.docx"],
@@ -824,11 +958,11 @@ R.tablo([["Adım", "Komut", "Çıktı"],
 R.bolum("Ek B. İş Dağılımı", numarasiz=True)
 R.tablo([["Öğrenci", "Sorumlu olduğu işler"],
          [f"Mustafa Emre Bulut{parantez(NO_E)}", "Derin modellerin eğitimi ve ablasyon deneyleri (D1–D4, D6 artırma deneyi); "
-          "Grad-CAM/LayerCAM nicel değerlendirmesi (D5); uçak veri setine aktarım deneyi (D7); demo uygulaması; sunum"],
+          "Grad-CAM/LayerCAM nicel değerlendirmesi (D5); uçak veri setine aktarım deneyi (D7); kutu rehberli eğitim ve ek fotoğraf deneyleri (D8, D9); demo uygulaması; sunum"],
          [f"Muhammed Hasan Kurt{parantez(NO_H)}", "HOG+SVM referans modeli; hata ve sağlamlık analizi (D6); proje raporu ve "
           "kaynakça; kod deposunun düzeni ve yeniden üretilebilirlik kontrolü"],
          ["Ortak", "Literatür taraması, veri inceleme ve ön işleme, deney tasarımı ve sonuçların yorumlanması"]],
-        [4.5, 11.3], "Proje ekibinin görev dağılımı (öneri formundaki dağılımla aynı)", hiza=["L", "L"], kalin_ilk=True)
+        [4.5, 11.3], "Proje ekibinin görev dağılımı (öneri formundaki dağılım; D8 ve D9 sonradan eklenmiştir)", hiza=["L", "L"], kalin_ilk=True)
 
 assert len(SIRA) == len(KAYNAK), set(KAYNAK) - set(SIRA)
 CIKTI.parent.mkdir(exist_ok=True)

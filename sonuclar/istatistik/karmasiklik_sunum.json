@@ -1,0 +1,34 @@
+{
+ "HOG+SVM": {
+  "kosu": 1,
+  "toplam": 270,
+  "hata": 24,
+  "inc_pit": 2,
+  "patches_dogru": 35,
+  "patches_toplam": 45
+ },
+ "SimpleCNN": {
+  "kosu": 5,
+  "toplam": 1350,
+  "hata": 43,
+  "inc_pit": 33,
+  "patches_dogru": 222,
+  "patches_toplam": 225
+ },
+ "ResNet18": {
+  "kosu": 5,
+  "toplam": 1350,
+  "hata": 3,
+  "inc_pit": 1,
+  "patches_dogru": 225,
+  "patches_toplam": 225
+ },
+ "EfficientNet-B0": {
+  "kosu": 5,
+  "toplam": 1350,
+  "hata": 12,
+  "inc_pit": 4,
+  "patches_dogru": 225,
+  "patches_toplam": 225
+ }
+}

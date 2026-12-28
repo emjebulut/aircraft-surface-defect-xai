@@ -36,6 +36,10 @@ SAG = yukle(S / "saglamlik" / "saglamlik.json")
 UC = yukle(S / "ucak" / "ozet.json")
 UO = UC["ozet"]
 T = yukle(S / "rapor" / "tablolar.json")
+ODAK = yukle(S / "odakli" / "test_resnet18_lam0.3.json")  # D8
+ODAK_K = yukle(S / "odakli" / "kontrol.json")
+EK = yukle(S / "ucak" / "ek_veri" / "ozet.json")  # D9
+odak = lambda tur, k: float(np.mean([x["gradcam"][k] for x in ODAK if x["tur"] == tur]))
 
 
 def v(x, n=3):
@@ -302,25 +306,27 @@ def tablo(sl, x, y, genislik, satirlar, sutun_w, boyut=12, satir_h=0.42, ilk_kal
 
 
 sl = slayt("Literatür (2020 sonrası) ve boşluk", notlar=(
-    "Literatürü 2020 sonrası çalışmalarla taradık, raporda 23 kaynak var. Uçak tarafında Brandoli 2021 korozyon, Avdelidis "
-    "2022 İHA görüntüleri, Plastropoulos 2024 kusur tespiti ve boyut tahmini yapmış; üçünde de veri kapalı ve modelin "
-    "kararı açıklanmıyor. Çelik tarafında Fu 2023 ve Aboulhosn 2024 ısı haritası da göstermiş ama birkaç örnek üzerinden, "
-    "gözle. Nauta 2023 derlemesi de XAI çalışmalarının çoğunun açıklamayı böyle anekdotla değerlendirdiğini söylüyor. "
-    "Bizim boşluk dediğimiz yer bu: haritaların kusurun gerçek konumuyla sayısal karşılaştırılması ve çelikten uçağa "
-    "aktarımın sınanması."))
-tablo(sl, 0.6, 1.4, 12.1, [
-    ["Çalışma", "Veri", "Ne yaptı", "Eksik kalan"],
-    ["Brandoli vd., 2021", "Uçak gövdesi korozyonu", "Az veride transfer öğrenmeyle korozyon tespiti", "Veri kapalı, karar açıklanmıyor"],
-    ["Avdelidis vd., 2022", "İHA ile hangar görüntüleri", "Önceden eğitilmiş CNN, %81,8 doğruluk", "Veri kapalı, karar açıklanmıyor"],
-    ["Plastropoulos vd., 2024", "Uçak gövdesi", "Kusur tespiti ve boyut tahmini", "Karar açıklanmıyor"],
-    ["Fu vd., 2023", "NEU (çelik)", "Çok ölçekli CNN, yüksek doğruluk, CAM", "Isı haritası birkaç örnekle, gözle"],
-    ["Aboulhosn vd., 2024", "Çelik kusurları", "CNN + açıklanabilir YZ", "Açıklamalar nitel"],
-    ["Nauta vd., 2023", "XAI derlemesi", "Açıklamalar çoğunlukla örnekle değerlendiriliyor", "Nicel değerlendirme öneriyor"],
-], [2.4, 2.6, 4.0, 3.1], boyut=13, satir_h=0.5, ilk_kalin=True)
-kutu(sl, 0.6, 5.35, 12.1, 1.25, dolgu=KOYU)
-metin(sl, 0.9, 5.35, 11.5, 1.25, [[("Boşluk: ", {"kalin": True, "renk": BEYAZ}),
-                                   ("ısı haritaları kusurun gerçek konumuyla sayısal olarak doğrulanmıyor; çelikten uçak "
-                                    "gövdesine aktarım incelediğimiz çalışmalarda sınanmamış.",
+    "Literatürü 2020 sonrası çalışmalarla, 2026 sonuna kadar taradık; raporda 37 kaynak var. Uçak tarafında 2025'te "
+    "Suvittawat İHA görüntülerinde YOLOv9 ile RT-DETR'yi karşılaştırmış, 2026'da Jiang ResNet18'e dikkat modülü ekleyip "
+    "yüzde 98 doğruluk bildirmiş. Çelikte 2026'da Sharma, temiz test başarısının tek başına yanıltabileceğini göstermiş. "
+    "Açıklama tarafında Nauta, haritaların çoğunlukla örnekle değerlendirildiğini söylüyor. Haritaları sayıyla denetleyen "
+    "endüstriyel çalışmalar çok yeni: 2026'da Dudeja yarı iletkende, Nurdiyanto manyetik karoda yapmış. Bizim boşluğumuz: "
+    "bunu NEU çelik verisinde kusur kutularıyla, birden çok model ve tohumla, şans düzeyine göre yapmak ve çelikten uçağa "
+    "aktarımı sınamak."))
+tablo(sl, 0.6, 1.3, 12.1, [
+    ["Çalışma", "Veri", "Ne yaptı / ne buldu", "Bizimle ilişkisi"],
+    ["Suvittawat vd., 2025", "Uçak, İHA görüntüsü", "YOLOv9 ve RT-DETR: 0,70–0,75 mAP50", "Uçakta tespit; biz sınıflandırma"],
+    ["Jiang vd., 2026", "Uçak yüzeyi, 6 sınıf", "ResNet18 + dikkat modülü: %97,9 doğruluk", "Aynı omurga (ResNet18)"],
+    ["Aboulhosn vd., 2024", "Çelik kusurları", "CNN + açıklanabilir YZ", "Açıklamalar nitel; biz ölçüyoruz"],
+    ["Sharma vd., 2026", "NEU (çelik)", "Gürültü, bulanıklık, parlaklık altında test", "Aynı soru; biz artırmayla düzelttik"],
+    ["Nauta vd., 2023", "XAI derlemesi", "Açıklamalar çoğunlukla örnekle değerlendiriliyor", "Nicel ölçüm gerekçemiz"],
+    ["Dudeja ve Sharma, 2026", "Yarı iletken plaka", "Grad-CAM–kusur örtüşmesi: 0,129 IoU", "Nicel denetim, başka alan"],
+    ["Nurdiyanto vd., 2026", "Manyetik karo", "En sıcak nokta ≈ %60 kusurda", "Nicel denetim, başka alan"],
+], [2.6, 2.4, 4.1, 3.0], boyut=13, satir_h=0.47, ilk_kalin=True)
+kutu(sl, 0.6, 5.45, 12.1, 1.25, dolgu=KOYU)
+metin(sl, 0.9, 5.45, 11.5, 1.25, [[("Boşluk: ", {"kalin": True, "renk": BEYAZ}),
+                                   ("incelediğimiz çalışmalarda ısı haritaları NEU'da kusur kutularıyla, çok model ve tohumla, "
+                                    "şans düzeyine göre ölçülmemiş; çelikten uçağa aktarım sınanmamış.",
                                     {"renk": RGBColor(0xE6, 0xE8, 0xEB)})]], boyut=17, dikey=MSO_ANCHOR.MIDDLE)
 
 # ================================================================== 3. Veri
@@ -328,7 +334,7 @@ sl = slayt("İki veri seti: çelik yüzeyler ve uçak gövdesi", notlar=(
     "Ana veri setimiz NEU-DET: Northeastern Üniversitesi'nin sıcak haddelenmiş çelik şerit veri seti, Kaggle'dan indirdik. "
     "Gri tonlu JPG görüntüler ve her görüntü için Pascal VOC biçiminde XML kutu dosyası var. 1800 görüntü, 6 sınıf, her "
     "sınıfta 300 görüntü, yani dengeli. Tabakalı bölmeyle 1262 eğitim, 268 doğrulama, 270 test. Önemli olan, "
-    "her görüntüde kusurun yerini gösteren kutu etiketlerinin olması. Biz bu kutuları eğitimde hiç kullanmadık, sadece "
+    "her görüntüde kusurun yerini gösteren kutu etiketlerinin olması. Ana deneylerde bu kutuları eğitimde kullanmadık, "
     "Grad-CAM haritalarını denetlemek için sakladık. Veriyi incelerken iki kopya görüntü çifti bulduk; rastgele bölmede "
     "bunlar eğitim ve teste ayrılıp sızıntıya yol açacaktı, aynı kümeye taşıdık. İkinci veri seti Roboflow'daki uçak "
     "gövdesi kusurları: 306 fotoğraftan kesilmiş 3379 kusur, 5 sınıf. Kesitler çok küçük, medyanı 41'e 33 piksel, ve "
@@ -337,7 +343,7 @@ resim(sl, "sekil01_neu_ornekler.png", 0.6, 1.45, w=6.2, h=2.6)
 metin(sl, 0.6, 4.25, 6.2, 0.4, "NEU-DET (çelik şerit)", boyut=15, kalin=True)
 maddeler(sl, 0.6, 4.7, 6.2, 2.3, ["1800 gri JPG + XML kutu (Kaggle) · 6 sınıf × 300 · 200×200 px",
                                      "Bölme (tabakalı): 1262 eğitim · 268 doğrulama · 270 test",
-                                     "Kutular eğitimde kullanılmadı, yalnızca açıklamaları denetlemek için",
+                                     "Ana deneylerde kutular eğitimde yok; yalnızca açıklamayı denetler",
                                      "2 kopya çifti aynı kümeye taşındı (sızıntı önlendi)"], boyut=13, aralik=4)
 resim(sl, "sekil02_ucak_veri.png", 7.2, 1.45, w=5.5, h=2.6)
 metin(sl, 7.2, 4.25, 5.5, 0.4, "Uçak gövdesi kusurları (Roboflow, CC BY 4.0)", boyut=15, kalin=True)
@@ -352,7 +358,7 @@ sl = slayt("Deney düzeni", notlar=(
     "Deney düzenimiz soldan sağa: veriyi sabit tohumla yüzde 70, 15, 15 böldük; dört model, her derin model beş tohumla. "
     "Şans eseri bir sonuç değil, ortalama ve sapma raporluyoruz ve modelleri McNemar testiyle karşılaştırıyoruz. Sonra "
     "Grad-CAM haritalarını kusur kutularıyla puanladık: en sıcak nokta kutuda mı, haritanın ne kadarı kutuda, ve bunu "
-    "rastgele bir haritayla yani şans düzeyiyle kıyasladık. Toplam 100 eğitim koşusu var; test kümesine en sonda bir kez "
+    "rastgele bir haritayla yani şans düzeyiyle kıyasladık. Ana deneylerde toplam 100 eğitim koşusu var; test kümesine en sonda bir kez "
     "bakıldı."))
 adim = [("Veri", "Kopyasız bölme\n%70 / 15 / 15\nsabit tohum"),
         ("Modeller", "HOG+SVM · SimpleCNN\nResNet18 · EffNet-B0\n5 tohum · 45 eğitim"),
@@ -419,24 +425,49 @@ istatistik(sl, 9.2, 4.85, 3.55, f"{v(F('resnet18_scratch'))}", "ImageNet olmadan
            TURUNCU)
 
 # ================================================================== 5b. Karmaşıklık matrisi
-KC = T["karisiklik_ciftleri"]["satirlar"]
+KM = yukle(S / "istatistik" / "karmasiklik_sunum.json")  # kod/sunum_karmasiklik.py üretir
+KU = UO["imagenet_p100"]["havuz_karisiklik"]  # satır/sütun sırası: UC["siniflar"]
+UI = {s: i for i, s in enumerate(UC["siniflar"])}
+
+
+def uyz(gercek, tahmin):
+    satir = KU[UI[gercek]]
+    return yz(satir[UI[tahmin]] / sum(satir))
+
+
+_h, _c = KM["HOG+SVM"], KM["SimpleCNN"]
+_cift = sum(KM[m]["inc_pit"] for m in ("SimpleCNN", "ResNet18", "EfficientNet-B0"))
 sl = slayt("Karmaşıklık matrisi: hatalar nerede?", notlar=(
     "F1 tek bir sayı; hangi sınıfların birbirine karıştığını göstermez. Bunun için karmaşıklık matrisine bakıyoruz: "
-    "satırlar gerçek sınıf, sütunlar tahmin; köşegen doğru tahminler, köşegen dışı hatalar. Değerler satır yüzdesi, yani "
-    "her gerçek sınıfın yüzde kaçı nereye gitmiş. Derin modellerde beş tohumu birleştirdik. HOG artı SVM'de hatalar "
-    "dağınık; derin modellerde köşegen neredeyse tam. Kalan hataların çoğu tek bir çiftte: inclusion ile pitted surface. "
-    "Bu iki sınıf karanlık noktasal kusurlar, görsel olarak gerçekten benziyor. Bu çift birazdan açıklama sonuçlarında da "
-    "karşımıza çıkacak."))
-resim(sl, "sekil05_karmasiklik.png", 0.5, 1.35, w=8.9, h=5.6)
-kutu(sl, 9.7, 1.45, 3.05, 2.3)
-metin(sl, 9.95, 1.6, 2.6, 2.1, [[("Nasıl okunur?", {"kalin": True})],
-                                "Satır: gerçek sınıf", "Sütun: tahmin", "Köşegen: doğru", "Satır yüzdesi"],
-      boyut=14, aralik=4)
-kutu(sl, 9.7, 3.95, 3.05, 2.6)
-metin(sl, 9.95, 4.1, 2.6, 2.4, [[("En sık hatalar", {"kalin": True})], [("3 derin model × 5 tohum toplamı", {"boyut": 11,
-                                 "renk": IKINCIL})]] +
-      [[(r[0].replace(" -> ", " → ").replace("_", " "), {}), (f"   {r[1]}", {"kalin": True})] for r in KC[:3]],
-      boyut=13, aralik=5)
+    "satırlar gerçek sınıf, sütunlar tahmin, köşegen doğru tahminler. Sayılar satır yüzdesi. Örneğin turuncu çerçeveli "
+    f"{100 * _h['patches_dogru'] / _h['patches_toplam']:.0f}: test kümesindeki {_h['patches_toplam']} lekenin "
+    f"{_h['patches_dogru']}'i doğru bulunmuş. HOG artı SVM'de hatalar dağınık. Derin modellerde beş koşuyu topladık; "
+    f"hataların çoğu sıfırdan eğittiğimiz SimpleCNN'de, ResNet18'de yalnızca {KM['ResNet18']['hata']} hata var. En çok "
+    "karışan çift inclusion ile pitted surface; ikisi de karanlık, noktasal kusurlar ve görsel olarak benziyor. Uçak "
+    f"verisi daha zor: çatlakların yalnızca {uyz('crack', 'crack').replace('%', 'yüzde ')} kadarı doğru bulunuyor. "
+    "Uçağın matrisi Ek 4'te."))
+resim(sl, "sekil05b_karmasiklik_sunum.png", 0.6, 1.25, w=12.1, h=3.55)
+KY, KH, KW = 4.98, 1.9, 3.9
+for kx, bas, satirlar_ in [
+    (0.6, "Nasıl okunur?", [
+        "Satır: gerçek sınıf · Sütun: tahmin",
+        "Köşegen: doğru · Sayılar: satır yüzdesi",
+        f"Her sınıfta {_h['patches_toplam']} test görüntüsü var",
+        [(f"{_h['patches_toplam']} lekenin {_h['patches_dogru']}'i doğru → "
+                                            f"{yz(_h['patches_dogru'] / _h['patches_toplam'])}", {"kalin": True, "renk": TURUNCU})]]),
+    (4.7, "Hatalar hangi modelde?", [
+        "En çok SimpleCNN'de (sıfırdan eğitildi)",
+        "Derin modeller: 5 koşunun toplamı",
+        "En çok karışan: inclusion ↔ pitted surface",
+        [(f"Bu {_cift} hatanın {_c['inc_pit']}'ü SimpleCNN'de", {"kalin": True, "renk": TURUNCU})]]),
+    (8.8, "Uçak verisi daha zor", [
+        f"En iyi: missing-head {uyz('missing-head', 'missing-head')}",
+        f"En zor: crack {uyz('crack', 'crack')}",
+        f"Çatlakların {uyz('crack', 'paint-peel-off')}'si boya soyulması sanılıyor",
+        [("Matrisin tamamı: Ek 4", {"kalin": True, "renk": MAVI})]]),
+]:
+    kutu(sl, kx, KY, KW, KH)
+    metin(sl, kx + 0.2, KY + 0.15, KW - 0.35, KH - 0.25, [[(bas, {"kalin": True, "boyut": 15})]] + satirlar_, boyut=13, aralik=5)
 
 # ================================================================== 6. Grad-CAM örnekleri
 sl = slayt("Isı haritaları kusuru gösteriyor mu?", notlar=(
@@ -493,12 +524,32 @@ metin(sl, 0.85, 5.95, 11.6, 0.8, [[("SimpleCNN · inclusion: ", {"kalin": True, 
                                      "En sık hata çifti de inclusion ↔ pitted surface.", {})]],
       boyut=16, dikey=MSO_ANCHOR.MIDDLE)
 
+# ================================================================== 8b. Kutu rehberli eğitim (D8)
+o1, o8 = odak("D1", "isabet"), odak("D8", "isabet")
+sl = slayt("Modele nereye bakacağını öğretebilir miyiz?", notlar=(
+    f"Sorunu bulduk, düzeltmeyi de denedik. ResNet18'i yeniden eğittik; bu kez ısı haritası kusur kutusunun dışına taşınca "
+    f"ek ceza verdik. Test kutularını yine eğitimde kullanmadık. İsabet yüzde {100 * o1:.0f}'den {100 * o8:.0f}'a çıktı, "
+    "doğruluk düşmedi. Harita mı güzelleşti, model mi değişti diye de baktık: kusuru gizleyince doğruluk yüzde "
+    f"{100 * ODAK_K['D1']['kusur_gizli'][0]:.0f}'den {100 * ODAK_K['D8']['kusur_gizli'][0]:.0f}'e iniyor, yani model kusura "
+    "daha çok dayanıyor. Ama çevrenin etkisi tamamen bitmedi."))
+resim(sl, "sekil13_odakli.png", 0.5, 1.4, w=8.5, h=3.6)
+metin(sl, 0.6, 5.2, 8.3, 1.6, [
+    [("Fikir: ", {"kalin": True}), ("ısı haritası kutunun dışına taştıkça kayba ek ceza (λ doğrulamada seçildi)", {})],
+    [("Yıldız: ", {"kalin": True}), ("haritanın en sıcak noktası; yeşil kutunun içinde, kırmızı dışında", {})],
+    [("Sınır: ", {"kalin": True, "renk": KIRMIZI}), ("yalnız ResNet18; eğitim kutusu gerekir; gürültüye karşı fark yok", {})]],
+      boyut=14, aralik=6)
+istatistik(sl, 9.2, 1.45, 3.55, f"{yz(o1)} → {yz(o8)}", "ResNet18 isabet oranı (5 tohum ort.)", YESIL, boyut=32)
+istatistik(sl, 9.2, 3.15, 3.55, v(float(np.mean([x["f1"] for x in ODAK if x["tur"] == "D8"]))),
+           f"macro-F1; önce {v(float(np.mean([x['f1'] for x in ODAK if x['tur'] == 'D1'])))}: başarı korunuyor", MAVI)
+istatistik(sl, 9.2, 4.85, 3.55, f"{yz(ODAK_K['D1']['kusur_gizli'][0])} → {yz(ODAK_K['D8']['kusur_gizli'][0])}",
+           "Kusur gizlenince doğruluk: model kusura daha çok dayanıyor", TURUNCU, boyut=32)
+
 # ================================================================== 9. Sağlamlık
 sl = slayt("Gürültü modelleri çökertiyor, artırma düzeltiyor", notlar=(
     "Gerçek muayenede kamera gürültüsü ve odak hatası olur. Test görüntülerine gürültü, bulanıklık ve parlaklık değişimi "
     f"uyguladık. Parlaklığa derin modeller dayanıklı. Ama gözle zor fark edilen 0,03'lük gürültüde EfficientNet "
-    f"{v(sag('efficientnet_b0_imagenet', 'gurultu|0.03'), 2)}'e, yani rastgele tahmin düzeyine düşüyor. Tahminlere "
-    "baktığımızda gürültü arttıkça modeller her şeye pitted surface diyor; noktasal gürültü yüzeydeki oyuklara benziyor. "
+    f"{v(sag('efficientnet_b0_imagenet', 'gurultu|0.03'), 2)}'e, yani rastgele tahmin düzeyine düşüyor. Üstelik "
+    "yanlış cevaplarında ortalama yüzde 94 emin, yani modelin güveni bizi uyarmıyor. "
     "Bunun üzerine modelleri eğitimde gürültü ve bulanıklık ekleyerek yeniden eğittik: kesikli çizgiler. Gürültüde "
     f"başarı {v(sag('efficientnet_b0_imagenet_guclu', 'gurultu|0.03'), 2)}'ye çıktı, temiz görüntülerde hiçbir kayıp yok. "
     "Dürüst olmak gerekirse eğitimdeki aralığın dışındaki en güçlü bulanıklıkta yine düşüş var."))
@@ -517,7 +568,8 @@ sl = slayt("Çelikten uçağa aktarım: beklenenin tersi", notlar=(
     "ImageNet, ve ImageNet'ten sonra çelikte ince ayar yapılmış hâli. Verinin yüzde 10'u, 25'i ve tamamıyla denedik. "
     "Hipotezimiz çelik kusurlarını görmüş modelin daha iyi olacağıydı. Sonuç tersi: ImageNet her durumda rastgeleden çok "
     "iyi, ama çelik ara eğitimi yarar sağlamadı; az veride anlamlı biçimde zarar verdi. Bunun literatürde adı negatif "
-    "aktarım. Nedeni muhtemelen alan farkı: çelik görüntüleri geniş dokular, uçak kesitleri 40 piksellik küçük nesneler."))
+    "aktarım. Nedeni muhtemelen alan farkı: çelik görüntüleri geniş dokular, uçak kesitleri 40 piksellik küçük nesneler. "
+    f"Başka kaynaktan 1115 uçak fotoğrafı da ekledik; sonuç yine {v(EK['ek1115']['macroF1_ort'], 2)}'de kaldı. Ayrıntısı Ek 5'te."))
 resim(sl, "sekil10_ucak_aktarim.png", 0.5, 1.4, w=8.6, h=5.5)
 istatistik(sl, 9.35, 1.45, 3.4, f"{v(g('imagenet_p100'), 2)}", "ImageNet başlangıcı, tüm veri (5 kat ort.)", MAVI)
 istatistik(sl, 9.35, 3.15, 3.4, f"{v(g('neu_p100'), 2)}", "ImageNet → NEU-DET: tam veride fark anlamsız", TURUNCU)
@@ -526,19 +578,20 @@ istatistik(sl, 9.35, 4.85, 3.4, "p < 0,001", "%10 veride NEU ara eğitimi zarar 
 
 # ================================================================== 10b. Katkımız
 sl = slayt("Bu projeye ne ekledik?", notlar=(
-    "Hazır modelleri kullandık, peki biz ne ekledik? Dört şey. Bir: literatürde ısı haritaları birkaç örnekle gözle "
-    "gösteriliyor; biz eğitimde hiç kullanmadığımız kusur kutularıyla bütün test kümesinde, şans düzeyine göre ölçtük ve "
-    "yüzde 99 doğru bir modelin şans düzeyine yakın yere baktığını gösterdik. İki: hazır modellerin hafif gürültüde "
-    "çöktüğünü bulduk, nedenini tahminlerden çıkardık ve hedefli artırmayla temiz başarıyı kaybetmeden düzelttik. Üç: "
+    "Hazır modelleri kullandık, peki biz ne ekledik? Dört şey. Bir: ısı haritaları çoğunlukla birkaç örnekle "
+    "gösteriliyor; biz kusur kutularıyla bütün test kümesinde, şans düzeyine göre ölçtük; yüzde 99 doğru bir modelin "
+    "şansa yakın isabet aldığını gösterdik ve kutu rehberli eğitimle ResNet18'i yüzde 89'a çıkardık. İki: hazır modellerin "
+    "hafif gürültüde çöktüğünü bulduk ve hedefli artırmayla temiz başarıyı kaybetmeden düzelttik. Üç: "
     "çelikten uçak gövdesine aktarımı fotoğraf düzeyinde gruplu çapraz doğrulamayla sınadık; işe yaramadığını, az veride "
     "zarar verdiğini istatistiksel olarak gösterdik. Dört: kopya görüntüleri bulup sızıntıyı önledik, beş tohum ve "
     "McNemar testiyle sonuçların şans eseri olmadığını gösterdik."))
 for i, (b, once, biz, renk) in enumerate([
-        ("Açıklamayı ölçtük", "Isı haritaları birkaç örnekle, gözle gösteriliyor",
-         f"Kusur kutularıyla tüm test kümesinde ölçüldü: %99 doğru model, isabet {yz(eff_pg)} (şans {yz(SANS)})", TURUNCU),
-        ("Zayıflığı bulup giderdik", "Temiz test başarısı raporlanıyor",
+        ("Açıklamayı ölçtük ve düzelttik", "Isı haritaları çoğunlukla birkaç örnekle gösteriliyor",
+         f"Kutularla ölçüldü: %99 doğru EfficientNet'te isabet {yz(eff_pg)} (şans {yz(SANS)}). Kutu rehberli eğitim: "
+         f"ResNet18 {yz(o1)} → {yz(o8)}", TURUNCU),
+        ("Zayıflığı bulup giderdik", "Çoğunlukla temiz test başarısı raporlanıyor",
          "σ = 0,03 gürültüde 0,13'e düşüş bulundu; hedefli artırmayla 0,99, temiz başarı kaybı yok", KIRMIZI),
-        ("Uçağa aktarımı sınadık", "Çelik → uçak aktarımı incelenmemiş",
+        ("Uçağa aktarımı sınadık", "İncelediğimiz çalışmalarda çelik → uçak yok",
          "55 koşu, fotoğrafa göre gruplu 5 kat: çelik ara eğitimi yararsız, az veride zararlı", YESIL),
         ("Güvenilir deney düzeni", "Sızıntı ve tek koşu sık görülen sorunlar (Kapoor, 2023)",
          "Kopya çiftleri bulundu (sızıntı önlendi), 5 tohum, McNemar testi, 100 eğitim koşusu", MAVI)]):
@@ -560,9 +613,9 @@ for i, (b, once, biz, renk) in enumerate([
 sl = slayt("Tartışma: hipotezler ve başarı ölçütleri", notlar=(
     "Öneri formundaki hipotezlere dönersek: H1 kısmen desteklendi; klasik yöntemi her tohumda geçtik, sıfırdan eğitilen "
     "ağa karşı fark hep aynı yönde ama her tohumda anlamlı değil, çünkü test kümesinde ayrıştıkları örnek çok az. H2 "
-    "desteklendi: doğruluk ile açıklama kalitesi aynı sıralamayı izlemiyor. H3 reddedildi. Başarı ölçütlerinden birini "
-    "tutturamadık: yüzde 80 isabet oranı hedefi. En iyi model yüzde 71'de. Bunu saklamıyoruz; aksine bu, çalışmanın asıl "
-    "mesajı. Hedefi modellerin kusura baktığı varsayımıyla koymuştuk, veri bu varsayımı doğrulamadı."))
+    "desteklendi: doğruluk ile açıklama kalitesi aynı sıralamayı izlemiyor. H3 reddedildi. Yüzde 80 isabet "
+    "hedefini standart eğitimle tutturamadık, en iyi model yüzde 71'de. Hedefi modellerin kusura baktığı varsayımıyla "
+    f"koymuştuk, veri bunu doğrulamadı; asıl mesajımız bu. Hedefi ancak kutuları eğitime katınca, yüzde {100 * o8:.0f} ile aştık."))
 rows = [("H1", "Önceden eğitilmiş modeller referansları anlamlı biçimde geçer", "Kısmen", "HOG+SVM'ye 5/5, SimpleCNN'e 2–3/5 tohum", TURUNCU),
         ("H2", "Doğruluk ile açıklama kalitesi aynı sıralamayı izlemez", "Desteklendi", "EfficientNet %99 doğru, isabet ≈ şans", YESIL),
         ("H3", "Çelik ara eğitimi uçak verisinde daha iyidir", "Reddedildi", "Az veride zararlı, tam veride fark yok", KIRMIZI)]
@@ -577,8 +630,8 @@ metin(sl, 0.6, 5.1, 12, 0.4, "Başarı ölçütleri", boyut=18, kalin=True)
 maddeler(sl, 0.6, 5.6, 12.1, 1.4, [
     [("Sağlandı: ", {"kalin": True, "renk": YESIL}), ("sızıntısız veri · macro-F1 ≥ 0,95 · çıkarım < 1 s · yeniden "
                                                       "üretilebilirlik · aktarım farkı güven aralığıyla", {})],
-    [("Sağlanamadı: ", {"kalin": True, "renk": KIRMIZI}), (f"isabet oranı ≥ %80 hedefi (en iyi {yz(cnn_pg)}) "
-                                                          "→ çalışmanın asıl bulgusu", {})]], boyut=15, aralik=8)
+    [("Standart eğitimle sağlanamadı: ", {"kalin": True, "renk": KIRMIZI}),
+     (f"isabet oranı ≥ %80 (en iyi {yz(cnn_pg)}). Kutu rehberli eğitimle {yz(o8)}", {})]], boyut=15, aralik=8)
 
 # ================================================================== 12. Demo
 sl = slayt("Canlı demo", notlar=(
@@ -607,14 +660,14 @@ else:
 
 # ================================================================== 13. Sonuç
 sl = slayt("Sonuç", notlar=(
-    "Özetle: ön eğitim belirleyici; yüksek doğruluk modelin kusura baktığını garanti etmiyor; gürültü zayıflığı hedefli "
+    "Özetle: ön eğitim belirleyici; yüksek doğruluk modelin kusura baktığını garanti etmiyor ama kutularla öğretilebiliyor; gürültü zayıflığı hedefli "
     "artırmayla gideriliyor; çelikten uçağa aktarım işe yaramıyor. Sınırlılıklarımız sağda: küçük test kümesi, yaklaşık "
-    "kutular, yapay bozulmalar ve küçük uçak verisi. Gelecekte açıklama kalitesini eğitime bir kayıp terimi olarak "
-    "eklemek ve uçak fotoğraflarında doğrudan nesne tespiti yapmak istiyoruz. Bu proje bize tek bir doğruluk sayısına "
+    "kutular, yapay bozulmalar ve küçük uçak verisi. Gelecekte kutu rehberli eğitimi başka modellerde "
+    "denemek ve uçak fotoğraflarında doğrudan nesne tespiti yapmak istiyoruz. Bu proje bize tek bir doğruluk sayısına "
     "güvenmemeyi; veriyi, istatistiği ve modelin neye baktığını birlikte kontrol etmeyi öğretti."))
 for i, (no, b, a) in enumerate([
         ("1", "Ön eğitim belirleyici", f"ResNet18 {v(F('resnet18_imagenet'))} macro-F1; ImageNet olmadan {v(F('resnet18_scratch'))}"),
-        ("2", "Doğruluk ≠ açıklama", f"EfficientNet %99 doğru, isabet {yz(eff_pg)} (şans {yz(SANS)})"),
+        ("2", "Doğruluk ≠ açıklama", f"EfficientNet %99 doğru, isabet {yz(eff_pg)} (şans {yz(SANS)}); kutu rehberli ResNet18 {yz(o8)}"),
         ("3", "Sağlamlık artırmayla kazanılıyor", "σ = 0,03 gürültüde 0,13 → 0,99, temiz başarı korunuyor"),
         ("4", "Çelikten uçağa aktarım yok", "ImageNet daha iyi başlangıç; az veride negatif aktarım")]):
     y = 1.5 + i * 1.3
@@ -633,12 +686,12 @@ maddeler(sl, 8.55, 2.2, 3.9, 2.2, ["Küçük test kümesi (270), modeller tavand
                                     "Bozulmalar yapay",
                                     "Uçak verisi küçük ve kırpılmış"], boyut=13, aralik=5)
 metin(sl, 8.55, 4.5, 3.9, 0.4, "Gelecek çalışmalar", boyut=16, kalin=True)
-maddeler(sl, 8.55, 5.0, 3.9, 1.4, ["Açıklamayı eğitimde kısıt olarak kullanmak",
+maddeler(sl, 8.55, 5.0, 3.9, 1.4, ["Kutu rehberli eğitimi başka modellerde denemek",
                                     "Uçak fotoğraflarında nesne tespiti"], boyut=13, aralik=5)
 
 # ================================================================== 14. Teşekkürler
 sl = slayt(koyu=True, notlar="Teşekkürler. Sorularınızı alabilirim. Ek slaytlarda McNemar tablosu, uçak verisi "
-           "karmaşıklık matrisleri, eğitim eğrileri ve hata örnekleri var; soru gelirse oradan gösteririm.")
+           "karmaşıklık matrisleri, eğitim eğrileri ve hata örnekleri ve ek fotoğraf deneyi var; soru gelirse oradan gösteririm.")
 metin(sl, 0.9, 2.4, 11.5, 1.0, "Teşekkürler", boyut=44, kalin=True, renk=BEYAZ)
 metin(sl, 0.9, 3.5, 11.5, 0.6, "Sorular?", boyut=24, renk=RGBColor(0xC9, 0xCD, 0xD3))
 metin(sl, 0.9, 5.6, 11.5, 0.8, ["Kod, sonuçlar ve rapor: GitHub · ymu425-ucak-kusur-tespiti",
@@ -666,6 +719,19 @@ for ad, bas, nt in [("sekil04_egitim_egrileri.png", "Ek: Eğitim eğrileri", "Ö
                     ("sekil11_ucak_karmasiklik.png", "Ek: Uçak verisinde karmaşıklık matrisleri", "Crack en zor sınıf, çoğunlukla paint-peel-off ile karışıyor.")]:
     sl = slayt(bas, ek=True, notlar=nt)
     resim(sl, ad, 0.6, 1.35, w=12.1, h=5.6)
+
+sl = slayt("Ek: Uçak fotoğrafı eklemek işe yaradı mı?", ek=True, notlar="Yeni fotoğraflar yalnız eğitime eklendi, test aynı. "
+           "Kazanç olmadı. Kontrol koşulu, artışın güncelleme sayısından gelebileceğini gösteriyor. Tek tohumla denendi.")
+tablo(sl, 0.6, 1.5, 12.1, [["Koşul", "Toplam fotoğraf", "Test macro-F1", "Çatlak duyarlılığı", "Başlangıcı geçtiği kat"]] +
+      [[ad, n, f"{v(EK[k]['macroF1_ort'])} ± {v(EK[k]['macroF1_std'])}", yz(EK[k]["duyarlilik"]["crack"]),
+        "–" if k == "taban" else f"{EK[k + '_vs_taban']['kazanan_kat']}/5"] for ad, n, k in [
+          ("Başlangıç (15 epoch)", "306", "taban"), ("+200 fotoğraf", "506", "ek200"), ("+400 fotoğraf", "706", "ek400"),
+          ("+1115 fotoğraf", "1421", "ek1115"), ("Ek veri yok, 26 epoch", "306", "uzun")]],
+      [3.7, 2.0, 2.4, 2.0, 2.0], boyut=15, satir_h=0.55, ilk_kalin=True)
+maddeler(sl, 0.6, 5.15, 12.1, 1.6, [
+    "Yeni fotoğraflar başka kaynaktan; yalnız eğitime eklendi, test katları aynı",
+    "Son satır kontrol: 1115 fotoğraflı koşulla yaklaşık eşit güncelleme sayısı, eski veri",
+    "Olası neden (sınanmadı): kesitler daha küçük, etiketleyen farklı. Deney tek tohumlu"], boyut=15, aralik=6)
 
 N_ANA = len(prs.slides) - sum(1 for _, _, ek in NUMARA if ek)
 k_ek = 0

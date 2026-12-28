@@ -13,7 +13,9 @@
 | 1 | ImageNet ön eğitimi açık ara en iyisi | Test macro-F1: HOG+SVM **0,909** · SimpleCNN **0,968** · EfficientNet-B0 **0,991** · ResNet18 **0,998** (5 tohum). ResNet18 > HOG+SVM farkı 5/5 tohumda anlamlı (McNemar, p ≤ 1e-05) |
 | 2 | Yüksek doğruluk ≠ doğru yere bakmak | EfficientNet-B0 %99 doğruluğa rağmen Grad-CAM isabet oranı **0,52**, LayerCAM'de **0,36** (şans düzeyi 0,40). Küçük SimpleCNN ise **0,71** |
 | 3 | %99'luk modeller hafif gürültüde çöküyor | σ = 0,03 Gauss gürültüsünde EfficientNet-B0 macro-F1 **0,991 → 0,133**. Gürültü + bulanıklık artırmasıyla eğitilen model **0,992**'de kalıyor |
-| 4 | Ara alan aktarımı her zaman işe yaramıyor | Uçak verisinde ImageNet ile başlamak (0,677) çelik kusurlarıyla ön ince ayardan (0,667) iyi; az veride (%10) fark anlamlı (p = 4,4e-05) |
+| 4 | Modele nereye bakacağı öğretilebiliyor | Kusur kutuları eğitime ek kayıp terimi olarak verilince ResNet18 isabet oranı **0,68 → 0,89**, macro-F1 korunuyor (5 tohum, yalnız ResNet18) |
+| 5 | Ara alan aktarımı her zaman işe yaramıyor | Uçak verisinde ImageNet ile başlamak (0,677) çelik kusurlarıyla ön ince ayardan (0,667) iyi; az veride (%10) fark anlamlı (p = 4,4e-05) |
+| 6 | Daha çok fotoğraf tek başına yetmiyor | Başka kaynaktan 1115 uçak fotoğrafı eklemek sonucu değiştirmedi (0,677 → 0,677). Ek veri olmadan 26 epoch eğitim 0,706 verdi (tek tohum, keşif deneyi) |
 
 <table>
 <tr>
@@ -29,6 +31,7 @@
 |---|---|---|
 | [NEU-DET](https://www.kaggle.com/datasets/kaustubhdikshit/neu-surface-defect-database) | 1800 gri görüntü, 6 sınıf × 300, 200×200 px, Pascal VOC kusur kutuları | Ana deneyler, XAI doğrulama |
 | [Aircraft Skin Defects v21](https://universe.roboflow.com/ddiisc/aircraft_skin_defects) (CC BY 4.0) | 306 fotoğraftan 3379 kusur kesiti, 5 sınıf (crack, dent, missing-head, paint-peel-off, scratch) | Aktarım deneyi |
+| [Aircraft Skin Defects (new) v1](https://universe.roboflow.com/dibya-dillip/aircraft-skin-defects-new-dataset) (CC BY 4.0) | 1115 fotoğraftan 1662 kusur kesiti | Yalnız eğitime eklenen ek veri (D9) |
 
 Veri setleri lisans ve boyut nedeniyle depoda yok; indirme adımları [veri/README.md](veri/README.md) içinde.
 
@@ -36,7 +39,7 @@ Veri setleri lisans ve boyut nedeniyle depoda yok; indirme adımları [veri/READ
 
 - **Sızıntısız bölme:** tabakalı %70 / 15 / 15 (1262 / 268 / 270), sabit seed. Veri setinde bulduğumuz birebir/yakın kopya çiftleri (`patches_101 = patches_105`, `inclusion_24 ≈ inclusion_39`) aynı kümeye zorlanır ([kod/kopya_kontrol.py](kod/kopya_kontrol.py), [kod/veri.py](kod/veri.py)).
 - **Modeller:** HOG + SVM (klasik referans), SimpleCNN (0,39 M parametre, sıfırdan), ResNet18 (11,2 M), EfficientNet-B0 (4,0 M).
-- **Deney ızgarası:** ön eğitim etkisi, dondurulmuş gövde ve tam ince ayar, veri artırması, gürültü/bulanıklık artırması. Her yapılandırma **5 tohum**, toplam **100 eğitim koşusu** (NEU-DET 45, uçak 55).
+- **Deney ızgarası:** ön eğitim etkisi, dondurulmuş gövde ve tam ince ayar, veri artırması, gürültü/bulanıklık artırması. Her yapılandırma **5 tohum**, toplam **100 eğitim koşusu** (NEU-DET 45, uçak 55). Sonradan eklenen iki deney: kutu rehberli eğitim (7 koşu) ve ek uçak fotoğrafı (20 koşu).
 - **Eğitim:** AdamW, kosinüs öğrenme oranı, 15 epoch, batch 32. Model seçimi yalnızca doğrulama macro-F1'i ile yapılır, test kümesi en sonda bir kez kullanılır.
 - **İstatistik:** ortalama ± std ve aynı test örnekleri üzerinde tohum bazında McNemar testi.
 - **XAI doğrulama:** Grad-CAM ve LayerCAM haritaları kusur kutularıyla karşılaştırılır. Ölçütler: isabet oranı (pointing game), kutu içi enerji, eşiklenmiş IoU. Şans düzeyi kutuların görüntüdeki alan oranıdır (0,40); eşik doğrulama kümesinde seçilir.
@@ -65,7 +68,9 @@ Python 3.10 ve CUDA'lı PyTorch ile denendi.
 | XAI doğrulama | `python kod/xai_degerlendir.py` | `sonuclar/xai/` |
 | Sağlamlık + hata analizi | `python kod/saglamlik.py` | `sonuclar/saglamlik/` |
 | Uçak aktarım deneyi | `python kod/ucak_aktarim.py` | `sonuclar/ucak/` |
-| Tablolar ve şekiller | `python kod/rapor_tablolari.py` · `python kod/rapor_sekilleri.py` | `sonuclar/rapor/`, `sonuclar/rapor_sekilleri/` |
+| Kutu rehberli eğitim (D8) | `python kod/odakli_egitim.py egit --lam 0.3 --seed 0 1 2 3 4` · `… olc --lam 0.3` · `python kod/odakli_kontrol.py` | `sonuclar/odakli/` |
+| Ek uçak fotoğrafı (D9) | `python kod/ucak_ek_veri.py ek1115 uzun ek400 ek200` · `… ozet` | `sonuclar/ucak/ek_veri/` |
+| Tablolar ve şekiller | `python kod/rapor_tablolari.py` · `python kod/rapor_sekilleri.py` · `python kod/sunum_karmasiklik.py` | `sonuclar/rapor/`, `sonuclar/rapor_sekilleri/` |
 
 Rapordaki tüm sayılar sonuç dosyalarından kodla üretilir, elle yazılmış sayı yoktur. Tablo özeti: [sonuclar/rapor/tablolar.md](sonuclar/rapor/tablolar.md).
 
