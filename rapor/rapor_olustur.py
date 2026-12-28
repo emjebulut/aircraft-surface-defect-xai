@@ -824,7 +824,8 @@ R.tablo([["Koşul", "Eğitim fotoğrafı (ort.)", "Epoch", "Macro-F1", "crack du
                            ("Ek veri yok, uzun eğitim", "uzun", 26)]],
         [4.6, 2.6, 1.4, 3, 2.4, 2.6], "Ek uçak fotoğraflarının ve eğitim süresinin etkisi (ResNet18, D7 ile aynı beş kat)", punto=8)
 R.metin("Bu bulgu, farklı kaynaktan veri eklemenin dağılım kayması nedeniyle yarar sağlamayabileceğini bildiren çalışmalarla "
-        "uyumludur [@compton,shen]. Yeni kesitlerin daha küçük olması ve başka kişilerce etiketlenmesi olası nedenlerdir, ancak "
+        "uyumludur [@compton,shen]. Yeni kesitlerin farklı ölçekte olması (medyan 118×106 piksel; "
+        "ilk veri setinde 41×33) ve başka kişilerce etiketlenmesi olası nedenlerdir, ancak "
         "bu nedenler ayrıca sınanmamıştır. Uzun eğitim tek tohumla ve yalnız ImageNet başlangıcı için denenmiştir; Tablo 10'daki "
         "başlangıçların adil karşılaştırılabilmesi için ana sonuç olarak 15 epoch'luk değerler korunmuştur.")
 

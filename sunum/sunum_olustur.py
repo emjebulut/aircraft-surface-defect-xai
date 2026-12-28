@@ -731,7 +731,7 @@ tablo(sl, 0.6, 1.5, 12.1, [["Koşul", "Toplam fotoğraf", "Test macro-F1", "Çat
 maddeler(sl, 0.6, 5.15, 12.1, 1.6, [
     "Yeni fotoğraflar başka kaynaktan; yalnız eğitime eklendi, test katları aynı",
     "Son satır kontrol: 1115 fotoğraflı koşulla yaklaşık eşit güncelleme sayısı, eski veri",
-    "Olası neden (sınanmadı): kesitler daha küçük, etiketleyen farklı. Deney tek tohumlu"], boyut=15, aralik=6)
+    "Olası neden (sınanmadı): yeni kesitler farklı ölçekte (118×106 px; test 41×33), etiketleyen farklı. Tek tohum"], boyut=15, aralik=6)
 
 N_ANA = len(prs.slides) - sum(1 for _, _, ek in NUMARA if ek)
 k_ek = 0
