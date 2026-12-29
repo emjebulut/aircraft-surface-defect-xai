@@ -19,7 +19,7 @@ from pytorch_grad_cam.utils.image import show_cam_on_image
 from pytorch_grad_cam.utils.model_targets import ClassifierOutputTarget
 
 from deney import AGIRLIK, CIHAZ, CIKTI as DENEY, donusumler, hedef_katman, model_kur
-from veri import SINIFLAR, bolmeyi_yukle
+from veri import SINIFLAR, VERI, bolmeyi_yukle
 
 # ad -> (mimari, başlangıç, koşu adı öneki); "+gürültü art." = D6 (gürültü + bulanıklık artırmasıyla eğitilen)
 MODELLER = {"ResNet18": ("resnet18", "imagenet", "resnet18_imagenet"),
@@ -76,14 +76,16 @@ def calistir(goruntu, model_ad, yontem_ad, sigma=0.0):
     return etiketler, ust, not_
 
 
-df = bolmeyi_yukle()
-ornekler = [[r.yol, "ResNet18", "Grad-CAM", 0.0] for s in SINIFLAR
-            for _, r in df[(df.bolum == "test") & (df.sinif == s)].head(1).iterrows()]
-# Sunumdaki iki bulgu için hazır örnekler: inclusion'da SimpleCNN arka plana bakıyor; σ=0,03'te EfficientNet çöküyor
-_inc = df[(df.bolum == "test") & (df.sinif == "inclusion")].iloc[0].yol
-_scr = df[(df.bolum == "test") & (df.sinif == "rolled-in_scale")].iloc[0].yol  # gürültüde "pitted surface" deniyor
-ornekler = [[_inc, "SimpleCNN", "Grad-CAM", 0.0], [_scr, "EfficientNet-B0", "Grad-CAM", 0.03],
-            [_scr, "EfficientNet-B0 +gürültü art.", "Grad-CAM", 0.03]] + ornekler  # sunumda gösterilenler en başta
+ornekler = []
+if any(VERI.rglob("*.jpg")):  # veri seti depoda yok; yoksa hazır örnekler gizlenir, görüntü yükleyerek çalışır
+    df = bolmeyi_yukle()
+    ornekler = [[r.yol, "ResNet18", "Grad-CAM", 0.0] for s in SINIFLAR
+                for _, r in df[(df.bolum == "test") & (df.sinif == s)].head(1).iterrows()]
+    # Sunumdaki iki bulgu için hazır örnekler: inclusion'da SimpleCNN arka plana bakıyor; σ=0,03'te EfficientNet çöküyor
+    _inc = df[(df.bolum == "test") & (df.sinif == "inclusion")].iloc[0].yol
+    _scr = df[(df.bolum == "test") & (df.sinif == "rolled-in_scale")].iloc[0].yol  # gürültüde "pitted surface" deniyor
+    ornekler = [[_inc, "SimpleCNN", "Grad-CAM", 0.0], [_scr, "EfficientNet-B0", "Grad-CAM", 0.03],
+                [_scr, "EfficientNet-B0 +gürültü art.", "Grad-CAM", 0.03]] + ornekler  # sunumda gösterilenler en başta
 
 with gr.Blocks(title="Yüzey Kusuru Tespiti") as demo:
     gr.Markdown("## Metal Yüzey Kusuru Sınıflandırma ve Açıklama\nYMÜ425 Grup 8 · NEU-DET üzerinde eğitilmiş modeller")
@@ -99,8 +101,9 @@ with gr.Blocks(title="Yüzey Kusuru Tespiti") as demo:
             isi = gr.Image(label="Isı haritası (modelin baktığı bölgeler)")
             bilgi = gr.Markdown()
     dugme.click(calistir, [giris, model_sec, yontem_sec, sigma_sec], [olasilik, isi, bilgi])
-    gr.Examples(ornekler, [giris, model_sec, yontem_sec, sigma_sec],
-                label="Test kümesinden örnekler (ilk üçü: inclusion/SimpleCNN, σ=0,03 gürültü; sonra her sınıftan bir)")
+    if ornekler:
+        gr.Examples(ornekler, [giris, model_sec, yontem_sec, sigma_sec],
+                    label="Test kümesinden örnekler (ilk üçü: inclusion/SimpleCNN, σ=0,03 gürültü; sonra her sınıftan bir)")
 
 if __name__ == "__main__":
     import sys

@@ -82,7 +82,9 @@ Rapordaki sonuç tabloları sonuç dosyalarından kodla üretilir. Tablo özeti:
 python demo/app.py --tarayici
 ```
 
-Bir görüntü yükleyip model (SimpleCNN, ResNet18, EfficientNet-B0, gürültü artırmalı EfficientNet-B0) ve açıklama yöntemi seçiyorsunuz. Arayüz tahmin edilen sınıfı, sınıf olasılıklarını ve ısı haritasını gösterir. Gürültü kaydırıcısıyla aynı görüntüde sağlamlık testi yapılabilir. Model ağırlıkları depoda olmadığı için demodan önce deneyleri çalıştırmak gerekir.
+Bir görüntü yükleyip model (SimpleCNN, ResNet18, EfficientNet-B0, gürültü artırmalı EfficientNet-B0) ve açıklama yöntemi seçiyorsunuz. Arayüz tahmin edilen sınıfı, sınıf olasılıklarını ve ısı haritasını gösterir. Gürültü kaydırıcısıyla aynı görüntüde sağlamlık testi yapılabilir. Demonun kullandığı dört model ağırlığı depoda. Veri seti depoda olmadığı için hazır örnekler yalnız `veri/neu_det/` klasörü varsa görünür; yoksa kendi görüntünüzü yükleyebilirsiniz.
+
+Windows'ta `demo_baslat.bat` dosyasına çift tıklamak yeter: Python 3.10+ kurulu olmalı, gerekli paketler ilk açılışta kendiliğinden kurulur (internet gerekir, birkaç dakika sürer). Ekran kartı gerekmez.
 
 ![Demo](sunum/demo_ekran.jpg)
 

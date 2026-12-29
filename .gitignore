@@ -6,6 +6,11 @@ veri/*
 *.pt
 *.pth
 *.ckpt
+# Demonun kullandığı dört ağırlık depoda durur (veri olmadan da çalışsın diye)
+!sonuclar/deneyler/agirliklar/resnet18_imagenet_s0.pt
+!sonuclar/deneyler/agirliklar/efficientnet_b0_imagenet_s0.pt
+!sonuclar/deneyler/agirliklar/efficientnet_b0_imagenet_guclu_s0.pt
+!sonuclar/deneyler/agirliklar/simplecnn_scratch_s0.pt
 wandb/
 runs/
 
